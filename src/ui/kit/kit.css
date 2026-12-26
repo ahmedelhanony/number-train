@@ -1,0 +1,23 @@
+.btn {
+  min-height: var(--tap); padding: 8px 22px; border: 0; border-radius: var(--radius); background: var(--action); color: var(--ink);
+  font: 700 24px/1.15 var(--title); display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow); transition: transform var(--fast);
+}
+.btn:active { transform: translateY(3px); box-shadow: none; }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--primary); color: var(--white); }
+.btn.quiet { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--primary); }
+.btn.wide { width: 100%; }
+.icon-btn { width: 56px; height: 56px; flex: none; border: 0; border-radius: 50%; background: var(--white); color: var(--primary); display: grid; place-items: center; box-shadow: var(--shadow); }
+.icon-btn:active { transform: translateY(2px); box-shadow: none; }
+.equation { display: inline-flex; align-items: center; justify-content: center; gap: 0.22em; font: 700 64px/1.1 var(--num); white-space: nowrap; }
+.equation .slot { min-width: 1.35em; height: 1.2em; padding: 0 0.15em; border: 4px dashed var(--primary); border-radius: 14px; background: var(--white); display: inline-grid; place-items: center; }
+.equation .slot.full { border-style: solid; }
+.equation .glow { background: var(--sun); border-radius: 12px; padding: 0 0.12em; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 340px); margin-inline: auto; direction: ltr; }
+.pad button { height: 58px; border: 0; border-radius: 16px; background: var(--white); font: 700 32px/1 var(--num); box-shadow: var(--shadow); }
+.pad button:active { transform: translateY(2px); box-shadow: none; background: var(--sun); }
+.pad .go { background: var(--ok); color: var(--white); }
+.pad .back { background: #D7E6EC; }
+.caption { font: 600 20px/1.4 var(--body); text-align: center; padding: 6px 14px; border-radius: 14px; background: rgb(255 255 255 / 0.86); }
+.track { height: 14px; border-radius: 7px; background: rgb(18 48 74 / 0.14); overflow: hidden; flex: 1; }
+.track > i { display: block; height: 100%; border-radius: 7px; background: var(--primary); transition: width var(--move); }

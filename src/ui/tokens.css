@@ -1,0 +1,55 @@
+@font-face { font-family: 'Baloo Bhaijaan 2'; font-weight: 500; font-display: swap; src: url('../fonts/baloo-bhaijaan-2-arabic-500-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Baloo Bhaijaan 2'; font-weight: 500; font-display: swap; src: url('../fonts/baloo-bhaijaan-2-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2212, U+2215, U+00D7, U+00F7; }
+@font-face { font-family: 'Baloo Bhaijaan 2'; font-weight: 700; font-display: swap; src: url('../fonts/baloo-bhaijaan-2-arabic-700-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Baloo Bhaijaan 2'; font-weight: 700; font-display: swap; src: url('../fonts/baloo-bhaijaan-2-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2212, U+2215, U+00D7, U+00F7; }
+@font-face { font-family: 'Cairo'; font-weight: 600; font-display: swap; src: url('../fonts/cairo-arabic-600-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Cairo'; font-weight: 600; font-display: swap; src: url('../fonts/cairo-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Cairo'; font-weight: 800; font-display: swap; src: url('../fonts/cairo-arabic-800-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Cairo'; font-weight: 800; font-display: swap; src: url('../fonts/cairo-latin-800-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Baloo 2'; font-weight: 700; font-display: swap; src: url('../fonts/baloo-2-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 600; font-display: swap; src: url('../fonts/nunito-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 800; font-display: swap; src: url('../fonts/nunito-latin-800-normal.woff2') format('woff2'); }
+
+:root {
+  --ink: #12304A;
+  --nile: #0B5C8A;
+  --sun: #FFC93C;
+  --sunset: #F2703D;
+  --ok: #2B7D3B;
+  --try-again: #9A4B12;
+  --bg-train: #E9F5F7;
+  --leaf: #1F7A50;
+  --petal: #FF8FB3;
+  --soil: #7A4B2E;
+  --bg-garden: #EEF8EE;
+  --hundreds: #A8322D;
+  --white: #FFFFFF;
+
+  --primary: var(--nile);
+  --action: var(--sunset);
+  --ground: var(--bg-train);
+  --num: 'Baloo Bhaijaan 2', 'Baloo 2', sans-serif;
+  --title: 'Baloo Bhaijaan 2', 'Baloo 2', sans-serif;
+  --body: 'Cairo', 'Nunito', sans-serif;
+  --tap: 56px;
+  --gap: 12px;
+  --radius: 18px;
+  --shadow: 0 3px 0 rgb(18 48 74 / 0.18);
+  --fast: 200ms;
+  --move: 320ms;
+}
+[data-world='garden'] { --primary: var(--leaf); --action: var(--petal); --ground: var(--bg-garden); --tap: 80px; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink); font: 600 20px/1.45 var(--body); overflow: hidden;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; user-select: none; -webkit-user-select: none;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 4px solid var(--sun); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--title); font-weight: 700; line-height: 1.15; margin: 0; }
+.num { font-family: var(--num); font-weight: 700; unicode-bidi: isolate; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

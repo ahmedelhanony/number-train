@@ -1,0 +1,3225 @@
+[
+ {
+  "id": "g-1-1",
+  "stage": "g-1",
+  "title": {
+   "ar": "زي بعضه ولا مختلف؟",
+   "en": "Same or different?"
+  },
+  "idea": "نحط الورد الأحمر مع بعض والأصفر مع بعض.",
+  "game": "flower-basket",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-1-2",
+  "stage": "g-1",
+  "title": {
+   "ar": "كتير وشوية",
+   "en": "Many and few"
+  },
+  "idea": "شجرة عليها عصافير كتير، وشجرة عليها اتنين.",
+  "game": "who-has-more",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-1-3",
+  "stage": "g-1",
+  "title": {
+   "ar": "واحد لواحد",
+   "en": "One for each one"
+  },
+  "idea": "كل أرنب له جزرة. فيه أرنب من غير؟",
+  "game": "rabbit-carrot",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-1-4",
+  "stage": "g-1",
+  "title": {
+   "ar": "أكتر وأقل وقد بعض من غير عد",
+   "en": "More, fewer, the same"
+  },
+  "idea": "نوصّل ونشوف مين فضل.",
+  "game": "rabbit-carrot",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-1-5",
+  "stage": "g-1",
+  "title": {
+   "ar": "لمحة: واحد واتنين وتلاتة",
+   "en": "Quick look: one, two, three"
+  },
+  "idea": "نعرفهم من شكلهم من غير ما نعد.",
+  "game": "quick-look",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-1-6",
+  "stage": "g-1",
+  "title": {
+   "ar": "كمّل النمط",
+   "en": "What comes next?"
+  },
+  "idea": "أحمر، أصفر، أحمر، وبعدين؟ ونعرف الأول والآخر.",
+  "game": "bead-string",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-1",
+  "stage": "g-2",
+  "title": {
+   "ar": "واحد",
+   "en": "One"
+  },
+  "idea": "وردة واحدة، وصباع واحد، وشكل الرقم.",
+  "game": "plant-flowers",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-2",
+  "stage": "g-2",
+  "title": {
+   "ar": "اتنين",
+   "en": "Two"
+  },
+  "idea": "واحد وواحد كمان. عينين، ودانين.",
+  "game": "plant-flowers",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-3",
+  "stage": "g-2",
+  "title": {
+   "ar": "تلاتة",
+   "en": "Three"
+  },
+  "idea": "اتنين وواحد كمان.",
+  "game": "butterfly-number",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-4",
+  "stage": "g-2",
+  "title": {
+   "ar": "كام كلهم؟",
+   "en": "How many altogether?"
+  },
+  "idea": "آخر رقم قلناه هو المجموع.",
+  "game": "plant-flowers",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-5",
+  "stage": "g-2",
+  "title": {
+   "ar": "أربعة",
+   "en": "Four"
+  },
+  "idea": "رجلين الكرسي أربعة. تلاتة وواحد كمان.",
+  "game": "butterfly-number",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-6",
+  "stage": "g-2",
+  "title": {
+   "ar": "خمسة: إيد كاملة",
+   "en": "Five: a whole hand"
+  },
+  "idea": "الصف الأول من الحوض اتملى.",
+  "game": "fill-bed",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-7",
+  "stage": "g-2",
+  "title": {
+   "ar": "هات لي أربعة",
+   "en": "Give me four"
+  },
+  "idea": "نعد ونقف لوحدنا عند العدد المطلوب.",
+  "game": "flower-basket",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-2-8",
+  "stage": "g-2",
+  "title": {
+   "ar": "الصفر",
+   "en": "Zero"
+  },
+  "idea": "آخر عصفور طار، فضل صفر.",
+  "game": "birds-away",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-1",
+  "stage": "g-3",
+  "title": {
+   "ar": "ستة: خمسة وواحد",
+   "en": "Six is five and one"
+  },
+  "idea": "الصف الأول مليان، ووردة في الصف التاني.",
+  "game": "fill-bed",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-2",
+  "stage": "g-3",
+  "title": {
+   "ar": "سبعة: خمسة واتنين",
+   "en": "Seven is five and two"
+  },
+  "idea": "نشوفها من غير ما نعد من الأول.",
+  "game": "butterfly-number",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-3-3",
+  "stage": "g-3",
+  "title": {
+   "ar": "تمانية: خمسة وتلاتة",
+   "en": "Eight is five and three"
+  },
+  "idea": "باقي مكانين والحوض يتملي.",
+  "game": "fill-bed",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-4",
+  "stage": "g-3",
+  "title": {
+   "ar": "تسعة",
+   "en": "Nine is one less than ten"
+  },
+  "idea": "الحوض ناقصه وردة واحدة.",
+  "game": "fill-bed",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-5",
+  "stage": "g-3",
+  "title": {
+   "ar": "عشرة: الحوض اتملى",
+   "en": "Ten: the full bed"
+  },
+  "idea": "عشر صوابع، وصفين كاملين.",
+  "game": "fill-bed",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-6",
+  "stage": "g-3",
+  "title": {
+   "ar": "نعد المتلخبط",
+   "en": "Counting a messy group"
+  },
+  "idea": "نعلّم على اللي عدّيناه عشان ما يتعدش مرتين.",
+  "game": "flower-basket",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-7",
+  "stage": "g-3",
+  "title": {
+   "ar": "نفس العدد لو اتحرّك",
+   "en": "Same number, moved around"
+  },
+  "idea": "سبعة لازقين أو متفرّقين، هم سبعة.",
+  "game": "plant-flowers",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-3-8",
+  "stage": "g-3",
+  "title": {
+   "ar": "لمحة لحد ١٠",
+   "en": "Quick look up to ten"
+  },
+  "idea": "الصف المليان خمسة، ونبص على الزيادة بس.",
+  "game": "quick-look",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-1",
+  "stage": "g-4",
+  "title": {
+   "ar": "اللي بعده: وردة كمان",
+   "en": "One more: the next number"
+  },
+  "idea": "بعد ٦ ييجي ٧.",
+  "game": "number-path",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-2",
+  "stage": "g-4",
+  "title": {
+   "ar": "اللي قبله: وردة طارت",
+   "en": "One less: the number before"
+  },
+  "idea": "قبل ٦ ييجي ٥.",
+  "game": "number-path",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-3",
+  "stage": "g-4",
+  "title": {
+   "ar": "الصاروخ: نعد لورا",
+   "en": "Rocket: counting back from ten"
+  },
+  "idea": "من ١٠ لصفر.",
+  "game": "number-path",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-4",
+  "stage": "g-4",
+  "title": {
+   "ar": "نبدأ من أي رقم",
+   "en": "Start from any number"
+  },
+  "idea": "من ٤ لحد ٩، من غير ما نرجع لواحد.",
+  "game": "number-path",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-5",
+  "stage": "g-4",
+  "title": {
+   "ar": "مين أكتر بالعد؟",
+   "en": "Which has more? Count and see"
+  },
+  "idea": "٧ أكتر من ٥، حتى لو الخمسة أكبر في الحجم.",
+  "game": "who-has-more",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-6",
+  "stage": "g-4",
+  "title": {
+   "ar": "نرتّب الأعداد",
+   "en": "Putting numbers in order"
+  },
+  "idea": "من الصغير للكبير، ونلاقي الرقم الناقص.",
+  "game": "bead-string",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-7",
+  "stage": "g-4",
+  "title": {
+   "ar": "الأول والتاني لحد العاشر",
+   "en": "First, second, up to tenth"
+  },
+  "idea": "ترتيب الطابور قدام القطر.",
+  "game": "rabbit-carrot",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-4-8",
+  "stage": "g-4",
+  "title": {
+   "ar": "قريب من مين؟",
+   "en": "Closer to which number?"
+  },
+  "idea": "٨ أقرب لـ ١٠ ولا لـ ٥؟ على الطريق.",
+  "game": "number-path",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-5-1",
+  "stage": "g-5",
+  "title": {
+   "ar": "حداشر: عشرة وواحد",
+   "en": "Eleven: ten and one"
+  },
+  "idea": "حوض مليان ووردة في الحوض التاني.",
+  "game": "plant-flowers",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-5-2",
+  "stage": "g-5",
+  "title": {
+   "ar": "اتناشر: عشرة واتنين",
+   "en": "Twelve: ten and two"
+  },
+  "idea": "حوض مليان ووردتين. والدستة كمان اتناشر.",
+  "game": "butterfly-number",
+  "minutes": 4.0
+ },
+ {
+  "id": "g-5-3",
+  "stage": "g-5",
+  "title": {
+   "ar": "تلتاشر وأربعتاشر",
+   "en": "Thirteen and fourteen"
+  },
+  "idea": "عشرة وتلاتة، وعشرة وأربعة.",
+  "game": "butterfly-number",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-5-4",
+  "stage": "g-5",
+  "title": {
+   "ar": "خمستاشر وستاشر",
+   "en": "Fifteen and sixteen"
+  },
+  "idea": "عشرة وصف كامل، وبعدها وردة كمان.",
+  "game": "butterfly-number",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-5-5",
+  "stage": "g-5",
+  "title": {
+   "ar": "سبعتاشر وتمنتاشر",
+   "en": "Seventeen and eighteen"
+  },
+  "idea": "نشوف الناقص للعشرين: تلاتة، واتنين.",
+  "game": "butterfly-number",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-5-6",
+  "stage": "g-5",
+  "title": {
+   "ar": "تسعتاشر وعشرين",
+   "en": "Nineteen and twenty"
+  },
+  "idea": "الحوض التاني اتملى: عشرتين.",
+  "game": "fill-bed",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-5-7",
+  "stage": "g-5",
+  "title": {
+   "ar": "نعد ونجيب لحد ٢٠",
+   "en": "Count out up to twenty"
+  },
+  "idea": "هات ١٤ وردة: حوض كامل وأربعة.",
+  "game": "flower-basket",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-5-8",
+  "stage": "g-5",
+  "title": {
+   "ar": "قبل وبعد ولورا من ٢٠",
+   "en": "Before, after and back from twenty"
+  },
+  "idea": "قبل ١٥ ييجي ١٤، ونعد من ٢٠ لـ ١٠.",
+  "game": "number-path",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-6-1",
+  "stage": "g-6",
+  "title": {
+   "ar": "الكل والأجزاء",
+   "en": "The whole and its parts"
+  },
+  "idea": "أربع وردات: واحدة حمرا وتلاتة صفر.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-6-2",
+  "stage": "g-6",
+  "title": {
+   "ar": "بيوت ٢ و٣ و٤",
+   "en": "Houses of 2, 3 and 4"
+  },
+  "idea": "٣ هي ٢ و١، وهي ٣ و٠.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-6-3",
+  "stage": "g-6",
+  "title": {
+   "ar": "بيت ٥",
+   "en": "The house of 5"
+  },
+  "idea": "سلم الطرق: ٥ و٠، ٤ و١، ٣ و٢.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-6-4",
+  "stage": "g-6",
+  "title": {
+   "ar": "بيوت ٦ و٧",
+   "en": "Houses of 6 and 7"
+  },
+  "idea": "٧ هي ٥ و٢، وهي ٤ و٣، وهي ٦ و١.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-6-5",
+  "stage": "g-6",
+  "title": {
+   "ar": "بيوت ٨ و٩",
+   "en": "Houses of 8 and 9"
+  },
+  "idea": "٨ هي ٤ و٤، وهي ٥ و٣.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-6-6",
+  "stage": "g-6",
+  "title": {
+   "ar": "بيت ١٠: صُحاب العشرة",
+   "en": "The house of 10: friends of ten"
+  },
+  "idea": "٩ و١، ٨ و٢، ٧ و٣، ٦ و٤، ٥ و٥.",
+  "game": "number-house",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-6-7",
+  "stage": "g-6",
+  "title": {
+   "ar": "الجزء المستخبي",
+   "en": "The hidden part"
+  },
+  "idea": "سبع وردات، ظاهر منهم أربعة. كام مستخبي؟",
+  "game": "quick-look",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-1",
+  "stage": "g-7",
+  "title": {
+   "ar": "نضم مجموعتين",
+   "en": "Putting two groups together"
+  },
+  "idea": "تفاحتين وتلاتة يبقوا خمسة.",
+  "game": "join-flowers",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-2",
+  "stage": "g-7",
+  "title": {
+   "ar": "كان عندنا، وجه كمان",
+   "en": "We had some, then more came"
+  },
+  "idea": "كانوا أربعة وجه واحد.",
+  "game": "join-flowers",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-3",
+  "stage": "g-7",
+  "title": {
+   "ar": "علامة + وعلامة =",
+   "en": "The plus sign and the equals sign"
+  },
+  "idea": "نكتب الحكاية: ٢ + ٣ = ٥.",
+  "game": "join-flowers",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-4",
+  "stage": "g-7",
+  "title": {
+   "ar": "نجمع لحد ٥",
+   "en": "Adding up to five"
+  },
+  "idea": "٣ + ١، ٢ + ٢، ٤ + ١.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-5",
+  "stage": "g-7",
+  "title": {
+   "ar": "نبدأ من الكبير ونكمّل",
+   "en": "Start from the bigger number"
+  },
+  "idea": "٢ + ٦: ستة في الجيب، سبعة، تمانية.",
+  "game": "number-path",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-7-6",
+  "stage": "g-7",
+  "title": {
+   "ar": "نقلب الجمع",
+   "en": "Turn it around"
+  },
+  "idea": "٢ + ٥ زي ٥ + ٢.",
+  "game": "join-flowers",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-7",
+  "stage": "g-7",
+  "title": {
+   "ar": "زائد صفر وواحد واتنين",
+   "en": "Adding zero, one and two"
+  },
+  "idea": "٧ + ٠ = ٧، ٧ + ١ = ٨، ٧ + ٢ = ٩.",
+  "game": "number-path",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-7-8",
+  "stage": "g-7",
+  "title": {
+   "ar": "نجمع لحد ١٠، ونملا الحوض",
+   "en": "Adding up to ten"
+  },
+  "idea": "٤ + ٣ = ٧، و٧ وكام يبقوا ١٠؟",
+  "game": "fill-bed",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-8-1",
+  "stage": "g-8",
+  "title": {
+   "ar": "كانوا ومشي منهم",
+   "en": "Some went away"
+  },
+  "idea": "خمس بطات، مشي اتنين، فضل تلاتة.",
+  "game": "birds-away",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-8-2",
+  "stage": "g-8",
+  "title": {
+   "ar": "علامة −",
+   "en": "The minus sign"
+  },
+  "idea": "نكتب الحكاية: ٥ − ٢ = ٣.",
+  "game": "birds-away",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-8-3",
+  "stage": "g-8",
+  "title": {
+   "ar": "نطرح لحد ٥",
+   "en": "Taking away within five"
+  },
+  "idea": "٤ − ١، ٥ − ٣، ٣ − ٢.",
+  "game": "birds-away",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-8-4",
+  "stage": "g-8",
+  "title": {
+   "ar": "نعد لورا",
+   "en": "Counting back"
+  },
+  "idea": "٨ − ٢: سبعة، ستة.",
+  "game": "number-path",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-8-5",
+  "stage": "g-8",
+  "title": {
+   "ar": "الجزء التاني",
+   "en": "The other part"
+  },
+  "idea": "سبع بطات، أربعة بيض، والباقي؟ ٧ − ٤ = ٣.",
+  "game": "number-house",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-8-6",
+  "stage": "g-8",
+  "title": {
+   "ar": "الفرق: مين أكتر بكام؟",
+   "en": "The difference: how many more?"
+  },
+  "idea": "٦ و٤، الفرق ٢.",
+  "game": "rabbit-carrot",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-8-7",
+  "stage": "g-8",
+  "title": {
+   "ar": "نطرح لحد ١٠",
+   "en": "Taking away within ten"
+  },
+  "idea": "٩ − ٤ = ٥، و٦ − ٠ = ٦، و٦ − ٦ = ٠.",
+  "game": "birds-away",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-8-8",
+  "stage": "g-8",
+  "title": {
+   "ar": "نضم ولا نشيل؟",
+   "en": "Add or take away?"
+  },
+  "idea": "نسمع الحكاية ونختار العلامة.",
+  "game": "join-flowers",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-1",
+  "stage": "g-9",
+  "title": {
+   "ar": "من ٢١ لـ ٣٠",
+   "en": "From 21 to 30"
+  },
+  "idea": "الحكاية بتتكرر: واحد وعشرين، اتنين وعشرين.",
+  "game": "plant-flowers",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-2",
+  "stage": "g-9",
+  "title": {
+   "ar": "العشرات",
+   "en": "Counting in tens"
+  },
+  "idea": "حوض، حوضين، تلاتة: عشرة، عشرين، تلاتين، لحد ١٠٠.",
+  "game": "bead-string",
+  "minutes": 4.5
+ },
+ {
+  "id": "g-9-3",
+  "stage": "g-9",
+  "title": {
+   "ar": "الجسر",
+   "en": "Crossing the bridge: 29 to 30"
+  },
+  "idea": "٢٩ ثم ٣٠، و٣٩ ثم ٤٠. نعد من ٣١ لـ ٥٠.",
+  "game": "number-path",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-4",
+  "stage": "g-9",
+  "title": {
+   "ar": "من ٥١ لـ ١٠٠",
+   "en": "From 51 to 100"
+  },
+  "idea": "نفس الجسر كل مرة: ٥٩ ثم ٦٠.",
+  "game": "hundred-board",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-5",
+  "stage": "g-9",
+  "title": {
+   "ar": "نعد الكتير أسرع",
+   "en": "Count big groups faster"
+  },
+  "idea": "تلات حياض وأربع وردات: أربعة وتلاتين.",
+  "game": "fill-bed",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-6",
+  "stage": "g-9",
+  "title": {
+   "ar": "لوحة المية",
+   "en": "The hundred board"
+  },
+  "idea": "خطوة جنب بواحد، وخطوة تحت بعشرة.",
+  "game": "hundred-board",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-7",
+  "stage": "g-9",
+  "title": {
+   "ar": "قبل وبعد ولورا لحد ١٠٠",
+   "en": "Before, after and back to 100"
+  },
+  "idea": "قبل ٧٠ ييجي ٦٩.",
+  "game": "hundred-board",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-8",
+  "stage": "g-9",
+  "title": {
+   "ar": "نط اتنين وخمسة وعشرة",
+   "en": "Jumping by 2, 5 and 10"
+  },
+  "idea": "٥، ١٠، ١٥، ٢٠. و٢، ٤، ٦، ٨.",
+  "game": "bead-string",
+  "minutes": 5.0
+ },
+ {
+  "id": "g-9-9",
+  "stage": "g-9",
+  "title": {
+   "ar": "حوالي كام؟",
+   "en": "About how many?"
+  },
+  "idea": "نقدّر من غير عد: أقرب لـ ١٠ ولا ٥٠؟",
+  "game": "quick-look",
+  "minutes": 4.5
+ },
+ {
+  "id": "a-1-1",
+  "stage": "a-1",
+  "title": {
+   "ar": "لمحة من غير عد",
+   "en": "Quick look, no counting"
+  },
+  "idea": "٧ هي ٥ و٢ من شكل الكراسي.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-2",
+  "stage": "a-1",
+  "title": {
+   "ar": "زائد وناقص واحد واتنين",
+   "en": "One or two more, one or two less"
+  },
+  "idea": "٨ + ٢ = ١٠، و٩ − ١ = ٨.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-3",
+  "stage": "a-1",
+  "title": {
+   "ar": "التوأم الصغير",
+   "en": "Small doubles"
+  },
+  "idea": "٤ + ٤ = ٨، ونص ٨ هو ٤.",
+  "game": "ten-friends",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-4",
+  "stage": "a-1",
+  "title": {
+   "ar": "صُحاب العشرة",
+   "en": "Friends of ten"
+  },
+  "idea": "٩ و١، ٨ و٢، ٧ و٣، ٦ و٤، ٥ و٥.",
+  "game": "ten-friends",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-5",
+  "stage": "a-1",
+  "title": {
+   "ar": "خمسة وكمان",
+   "en": "Five and some more"
+  },
+  "idea": "٥ + ٣ = ٨، و٨ − ٥ = ٣.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-6",
+  "stage": "a-1",
+  "title": {
+   "ar": "جار التوأم",
+   "en": "Near doubles"
+  },
+  "idea": "٣ + ٤ = ٣ + ٣ + ١ = ٧.",
+  "game": "number-workshop",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-7",
+  "stage": "a-1",
+  "title": {
+   "ar": "نطرح من العشرة",
+   "en": "Taking away from ten"
+  },
+  "idea": "١٠ − ٧ هو صاحب السبعة، يعني ٣.",
+  "game": "ten-friends",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-1-8",
+  "stage": "a-1",
+  "title": {
+   "ar": "عيلة الأعداد",
+   "en": "Number families"
+  },
+  "idea": "٤ + ٣ = ٧، يبقى ٧ − ٣ = ٤. كل الجمع والطرح لحد ١٠.",
+  "game": "track-switch",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-2-1",
+  "stage": "a-2",
+  "title": {
+   "ar": "الميزان",
+   "en": "The balance: equal sides"
+  },
+  "idea": "٤ + ٣ = ٥ + ٢.",
+  "game": "station-scale",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-2-2",
+  "stage": "a-2",
+  "title": {
+   "ar": "العدد الناقص في أي مكان",
+   "en": "The missing number, anywhere"
+  },
+  "idea": "؟ + ٤ = ٩، و٩ − ؟ = ٦.",
+  "game": "station-scale",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-2-3",
+  "stage": "a-2",
+  "title": {
+   "ar": "تلات أعداد، وندوّر على العشرة",
+   "en": "Three numbers: find the ten first"
+  },
+  "idea": "٧ + ٥ + ٣ = ١٠ + ٥ = ١٥.",
+  "game": "ten-friends",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-2-4",
+  "stage": "a-2",
+  "title": {
+   "ar": "شريط الكل والأجزاء",
+   "en": "The story bar: whole and parts"
+  },
+  "idea": "معاه ٩ منهم ٤ حمر، والباقي؟",
+  "game": "story-bar",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-2-5",
+  "stage": "a-2",
+  "title": {
+   "ar": "شريط الفرق",
+   "en": "The story bar: comparing"
+  },
+  "idea": "واحد معاه ٩ والتاني ٦، الفرق ٣.",
+  "game": "story-bar",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-2-6",
+  "stage": "a-2",
+  "title": {
+   "ar": "نجمع ولا نطرح؟",
+   "en": "Add or subtract? Draw, then choose"
+  },
+  "idea": "نرسم، وبعدين نختار.",
+  "game": "story-bar",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-3-1",
+  "stage": "a-3",
+  "title": {
+   "ar": "عشرة وكمان",
+   "en": "Ten and some more"
+  },
+  "idea": "١٠ + ٦ = ١٦، و١٦ = ١٠ + ٦.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-3-2",
+  "stage": "a-3",
+  "title": {
+   "ar": "نكمّل العشرة مع ٩",
+   "en": "Make ten with 9"
+  },
+  "idea": "٩ + ٥ = ١٠ + ٤ = ١٤.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-3-3",
+  "stage": "a-3",
+  "title": {
+   "ar": "نكمّل العشرة مع ٨",
+   "en": "Make ten with 8"
+  },
+  "idea": "٨ + ٥ = ١٠ + ٣ = ١٣.",
+  "game": "fill-wagon",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-3-4",
+  "stage": "a-3",
+  "title": {
+   "ar": "نكمّل العشرة مع ٧ و٦",
+   "en": "Make ten with 7 and 6"
+  },
+  "idea": "٧ + ٥ = ١٠ + ٢ = ١٢.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-3-5",
+  "stage": "a-3",
+  "title": {
+   "ar": "التوأم الكبير",
+   "en": "Big doubles"
+  },
+  "idea": "٧ + ٧ = ١٤، و٩ + ٩ = ١٨.",
+  "game": "ten-friends",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-3-6",
+  "stage": "a-3",
+  "title": {
+   "ar": "جار التوأم الكبير",
+   "en": "Near doubles to 20"
+  },
+  "idea": "٦ + ٧ = ٦ + ٦ + ١ = ١٣.",
+  "game": "number-workshop",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-3-7",
+  "stage": "a-3",
+  "title": {
+   "ar": "الخمسات المستخبية",
+   "en": "Hidden fives"
+  },
+  "idea": "٧ + ٦ = ٥ + ٥ + ٢ + ١ = ١٣.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-3-8",
+  "stage": "a-3",
+  "title": {
+   "ar": "أسرع سكة في الجمع",
+   "en": "The fastest way to add"
+  },
+  "idea": "٩ + ٦ بالعشرة، و٧ + ٨ بالتوأم.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-4-1",
+  "stage": "a-4",
+  "title": {
+   "ar": "نشيل الزيادة",
+   "en": "Take off the extra"
+  },
+  "idea": "١٦ − ٦ = ١٠، و١٦ − ١٠ = ٦.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-4-2",
+  "stage": "a-4",
+  "title": {
+   "ar": "الطرح أخو الجمع",
+   "en": "Subtraction is addition's brother"
+  },
+  "idea": "٨ + ٥ = ١٣، يبقى ١٣ − ٥ = ٨.",
+  "game": "number-workshop",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-4-3",
+  "stage": "a-4",
+  "title": {
+   "ar": "نرجع للعشرة",
+   "en": "Back to ten first"
+  },
+  "idea": "١٣ − ٥ = ١٣ − ٣ − ٢ = ٨.",
+  "game": "fill-wagon",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-4-4",
+  "stage": "a-4",
+  "title": {
+   "ar": "ناخد من العشرة",
+   "en": "Take from the ten"
+  },
+  "idea": "١٥ − ٨: ١٠ − ٨ = ٢، و٢ + ٥ = ٧.",
+  "game": "fill-wagon",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-4-5",
+  "stage": "a-4",
+  "title": {
+   "ar": "كام باقي؟",
+   "en": "How far is it?"
+  },
+  "idea": "١٢ − ٩: من ٩ لـ ١٢ تلاتة.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-4-6",
+  "stage": "a-4",
+  "title": {
+   "ar": "نص التوأم وجاره",
+   "en": "Halves and their neighbors"
+  },
+  "idea": "١٤ − ٧ = ٧، و١٣ − ٦ = ٧.",
+  "game": "ten-friends",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-4-7",
+  "stage": "a-4",
+  "title": {
+   "ar": "أسرع سكة في الطرح",
+   "en": "The fastest way to subtract"
+  },
+  "idea": "١٦ − ٨ بالتوأم، و١١ − ٩ بكام باقي.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-4-8",
+  "stage": "a-4",
+  "title": {
+   "ar": "حكايات لحد ٢٠",
+   "en": "Stories to 20"
+  },
+  "idea": "كان ومشي، والجزء الناقص، والفرق.",
+  "game": "story-bar",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-5-1",
+  "stage": "a-5",
+  "title": {
+   "ar": "العشرات",
+   "en": "Tens"
+  },
+  "idea": "٣ عربيات مليانة بتلاتين. ٧ عشرات = ٧٠.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-2",
+  "stage": "a-5",
+  "title": {
+   "ar": "عشرات وآحاد",
+   "en": "Tens and ones"
+  },
+  "idea": "٣٤ = ٣٠ + ٤.",
+  "game": "place-bank",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-3",
+  "stage": "a-5",
+  "title": {
+   "ar": "نفس العدد بكذا شكل",
+   "en": "One number, many ways"
+  },
+  "idea": "٣٤ = ٣٠ + ٤ = ٢٠ + ١٤.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-5-4",
+  "stage": "a-5",
+  "title": {
+   "ar": "نسمع ونكتب",
+   "en": "Hear it, write it"
+  },
+  "idea": "سبعة وأربعين هي ٤٧، مش ٧٤.",
+  "game": "departure-board",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-5",
+  "stage": "a-5",
+  "title": {
+   "ar": "أكبر وأصغر",
+   "en": "Greater than and less than"
+  },
+  "idea": "٤٧ و٧٤: نبص على العشرات الأول. وعلامة > و<.",
+  "game": "track-switch",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-6",
+  "stage": "a-5",
+  "title": {
+   "ar": "مكاني على الخط",
+   "en": "My place on the number line"
+  },
+  "idea": "٧٨ بين ٧٠ و٨٠، وأقرب لـ ٨٠.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-7",
+  "stage": "a-5",
+  "title": {
+   "ar": "عشرة زيادة وعشرة أقل",
+   "en": "Ten more, ten less"
+  },
+  "idea": "٤٧ + ١٠ = ٥٧، و٨٣ − ١٠ = ٧٣.",
+  "game": "hundred-board",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-8",
+  "stage": "a-5",
+  "title": {
+   "ar": "زوجي وفردي",
+   "en": "Even and odd"
+  },
+  "idea": "كل راكب له جار ولا فيه واحد لوحده؟",
+  "game": "share-riders",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-9",
+  "stage": "a-5",
+  "title": {
+   "ar": "نط من أي رقم",
+   "en": "Jumping from any number"
+  },
+  "idea": "٣، ١٣، ٢٣، ٣٣. و٧، ٩، ١١، ١٣.",
+  "game": "hundred-board",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-5-10",
+  "stage": "a-5",
+  "title": {
+   "ar": "نقرّب لأقرب عشرة",
+   "en": "Round to the nearest ten"
+  },
+  "idea": "٤٦ حوالي ٥٠، و٤٣ حوالي ٤٠.",
+  "game": "nearest-station",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-6-1",
+  "stage": "a-6",
+  "title": {
+   "ar": "عشرات مع عشرات",
+   "en": "Tens with tens"
+  },
+  "idea": "٣٠ + ٤٠ = ٧٠.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-6-2",
+  "stage": "a-6",
+  "title": {
+   "ar": "رقمين مع آحاد",
+   "en": "Two digits and some ones"
+  },
+  "idea": "٣٤ + ٥ = ٣٩، من غير ما نعدّي العشرة.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-6-3",
+  "stage": "a-6",
+  "title": {
+   "ar": "نوصل للعشرة اللي بعدها",
+   "en": "Reach the next ten"
+  },
+  "idea": "٣٦ وكام يبقوا ٤٠؟",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-6-4",
+  "stage": "a-6",
+  "title": {
+   "ar": "نعدّي العشرة",
+   "en": "Crossing the ten"
+  },
+  "idea": "٣٦ + ٧ = ٣٦ + ٤ + ٣ = ٤٣.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-6-5",
+  "stage": "a-6",
+  "title": {
+   "ar": "رقمين مع عشرات",
+   "en": "Two digits and some tens"
+  },
+  "idea": "٤٧ + ٣٠ = ٧٧.",
+  "game": "hundred-board",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-6-6",
+  "stage": "a-6",
+  "title": {
+   "ar": "العشرات مع بعض والآحاد مع بعض",
+   "en": "Tens together, ones together"
+  },
+  "idea": "٣٤ + ٢٥ = ٥٠ + ٩ = ٥٩.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-6-7",
+  "stage": "a-6",
+  "title": {
+   "ar": "الجمع بالنط",
+   "en": "Adding in jumps"
+  },
+  "idea": "٤٧ + ٣٨ = ٧٧ + ٨ = ٨٥.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-6-8",
+  "stage": "a-6",
+  "title": {
+   "ar": "نقرّب ونعدّل",
+   "en": "Round, then fix"
+  },
+  "idea": "٤٧ + ٢٩ = ٤٧ + ٣٠ − ١ = ٧٦.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-6-9",
+  "stage": "a-6",
+  "title": {
+   "ar": "ننقل من واحد للتاني",
+   "en": "Move some across"
+  },
+  "idea": "٤٨ + ٣٥ = ٥٠ + ٣٣ = ٨٣. وبعده أسرع سكة.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-7-1",
+  "stage": "a-7",
+  "title": {
+   "ar": "عشرات من عشرات",
+   "en": "Tens from tens"
+  },
+  "idea": "٨٠ − ٥٠ = ٣٠.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-7-2",
+  "stage": "a-7",
+  "title": {
+   "ar": "آحاد من غير ما نكسر العشرة",
+   "en": "Ones, without breaking a ten"
+  },
+  "idea": "٤٨ − ٥ = ٤٣.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-7-3",
+  "stage": "a-7",
+  "title": {
+   "ar": "نطرح من عشرة كاملة",
+   "en": "Subtract from a whole ten"
+  },
+  "idea": "٤٠ − ٧ = ٣٣.",
+  "game": "fill-wagon",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-7-4",
+  "stage": "a-7",
+  "title": {
+   "ar": "نرجع للعشرة ونكمّل",
+   "en": "Back to the ten, then on"
+  },
+  "idea": "٤٣ − ٧ = ٤٣ − ٣ − ٤ = ٣٦.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-7-5",
+  "stage": "a-7",
+  "title": {
+   "ar": "الطرح بالنط",
+   "en": "Subtracting in jumps"
+  },
+  "idea": "٧٣ − ٢٨ = ٥٣ − ٨ = ٤٥.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-7-6",
+  "stage": "a-7",
+  "title": {
+   "ar": "نقرّب ونعدّل",
+   "en": "Round, then fix"
+  },
+  "idea": "٦٥ − ١٩ = ٦٥ − ٢٠ + ١ = ٤٦.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-7-7",
+  "stage": "a-7",
+  "title": {
+   "ar": "كام باقي بالكبير",
+   "en": "How far, with big numbers"
+  },
+  "idea": "٦١ − ٤٨: من ٤٨ لـ ٥٠ اتنين، ومن ٥٠ لـ ٦١ حداشر، يبقى ١٣.",
+  "game": "ticket-window",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-7-8",
+  "stage": "a-7",
+  "title": {
+   "ar": "نحرّك الاتنين مع بعض",
+   "en": "Slide both numbers"
+  },
+  "idea": "٧١ − ٣٨ = ٧٣ − ٤٠ = ٣٣.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-7-9",
+  "stage": "a-7",
+  "title": {
+   "ar": "أسرع سكة: جمع وطرح",
+   "en": "The fastest way: add or subtract"
+  },
+  "idea": "نختار لكل مسألة سكتها.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-1",
+  "stage": "a-8",
+  "title": {
+   "ar": "المية: عشر عشرات",
+   "en": "One hundred is ten tens"
+  },
+  "idea": "عشر عربيات بقطر.",
+  "game": "place-bank",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-8-2",
+  "stage": "a-8",
+  "title": {
+   "ar": "نعدّي المية",
+   "en": "Counting past one hundred"
+  },
+  "idea": "٩٩، ١٠٠، ١٠١، لحد ١٢٠.",
+  "game": "station-jumps",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-8-3",
+  "stage": "a-8",
+  "title": {
+   "ar": "مئات وعشرات وآحاد",
+   "en": "Hundreds, tens and ones"
+  },
+  "idea": "٣٤٥ = ٣٠٠ + ٤٠ + ٥.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-4",
+  "stage": "a-8",
+  "title": {
+   "ar": "الصفر الحارس",
+   "en": "Zero the guard"
+  },
+  "idea": "٤٠٥ غير ٤٥٠ وغير ٤٥.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-5",
+  "stage": "a-8",
+  "title": {
+   "ar": "نسمع ونقرا ونكتب لحد ٩٩٩",
+   "en": "Hear, read and write up to 999"
+  },
+  "idea": "ستمية وسبعة: ٦٠٧.",
+  "game": "departure-board",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-6",
+  "stage": "a-8",
+  "title": {
+   "ar": "نقارن ونرتّب لحد ١٬٠٠٠",
+   "en": "Compare and order to 1,000"
+  },
+  "idea": "٣٠٩ و٣٩٠ و٩٣.",
+  "game": "departure-board",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-8-7",
+  "stage": "a-8",
+  "title": {
+   "ar": "نزوّد وننقّص ١ و١٠ و١٠٠",
+   "en": "One, ten or a hundred more or less"
+  },
+  "idea": "٣٩٥ + ١٠ = ٤٠٥، و٤٠٠ − ١ = ٣٩٩.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-8",
+  "stage": "a-8",
+  "title": {
+   "ar": "نعدّي المية في الدماغ",
+   "en": "Crossing 100 in your head"
+  },
+  "idea": "٨٠ + ٥٠ = ١٣٠، و١٢٠ − ٤٠ = ٨٠.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-9",
+  "stage": "a-8",
+  "title": {
+   "ar": "مئات وعشرات في الدماغ",
+   "en": "Hundreds and tens in your head"
+  },
+  "idea": "٢٣٠ + ١٤٥ = ٣٧٥، و٦٤٠ − ٢٠٠ = ٤٤٠.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-8-10",
+  "stage": "a-8",
+  "title": {
+   "ar": "نقرّب لأقرب عشرة ومية",
+   "en": "Round to the nearest ten and hundred"
+  },
+  "idea": "٣٦٨ حوالي ٣٧٠، وحوالي ٤٠٠.",
+  "game": "nearest-station",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-9-1",
+  "stage": "a-9",
+  "title": {
+   "ar": "كل خانة تحت أختها",
+   "en": "Line up the places"
+  },
+  "idea": "٤٦ + ٣٢ = ٧٠ + ٨ = ٧٨، مكتوبة مفكوكة.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-9-2",
+  "stage": "a-9",
+  "title": {
+   "ar": "من غير حمل",
+   "en": "Column addition, no regrouping"
+  },
+  "idea": "٣٤٢ + ٢٥٦ = ٥٩٨.",
+  "game": "place-bank",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-9-3",
+  "stage": "a-9",
+  "title": {
+   "ar": "حمل من الآحاد",
+   "en": "Regrouping the ones"
+  },
+  "idea": "٤٧ + ٣٨ = ٨٥. عشر ركاب بعربية.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-9-4",
+  "stage": "a-9",
+  "title": {
+   "ar": "حمل من العشرات",
+   "en": "Regrouping the tens"
+  },
+  "idea": "٦٤ + ٧٢ = ١٣٦. عشر عربيات بقطر.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-9-5",
+  "stage": "a-9",
+  "title": {
+   "ar": "حملين ورا بعض",
+   "en": "Regrouping twice"
+  },
+  "idea": "٣٦٨ + ٢٥٧ = ٦٢٥.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-9-6",
+  "stage": "a-9",
+  "title": {
+   "ar": "أعداد مش قد بعض في الطول",
+   "en": "Numbers of different lengths"
+  },
+  "idea": "٤٧٥ + ٣٨ = ٥١٣.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-9-7",
+  "stage": "a-9",
+  "title": {
+   "ar": "تلات أعداد فوق بعض",
+   "en": "Three numbers in a column"
+  },
+  "idea": "١٢٧ + ٤٥ + ٣٨ = ٢١٠.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-9-8",
+  "stage": "a-9",
+  "title": {
+   "ar": "نقدّر الأول ونتأكد بالآخر",
+   "en": "Estimate first, check at the end"
+  },
+  "idea": "٣٩٨ + ٢٠٥ حوالي ٦٠٠، والمظبوط ٦٠٣.",
+  "game": "nearest-station",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-10-1",
+  "stage": "a-10",
+  "title": {
+   "ar": "من غير استلاف",
+   "en": "Column subtraction, no regrouping"
+  },
+  "idea": "٥٨٧ − ٢٤٣ = ٣٤٤.",
+  "game": "place-bank",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-10-2",
+  "stage": "a-10",
+  "title": {
+   "ar": "نفك عشرة",
+   "en": "Break a ten"
+  },
+  "idea": "٥٣ − ٢٨ = ٢٥.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-10-3",
+  "stage": "a-10",
+  "title": {
+   "ar": "نفك مية",
+   "en": "Break a hundred"
+  },
+  "idea": "٤٢٩ − ١٧٤ = ٢٥٥.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-10-4",
+  "stage": "a-10",
+  "title": {
+   "ar": "نفك مرتين",
+   "en": "Break twice"
+  },
+  "idea": "٥٣٤ − ٢٧٨ = ٢٥٦.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-10-5",
+  "stage": "a-10",
+  "title": {
+   "ar": "صفر في النص",
+   "en": "A zero in the middle"
+  },
+  "idea": "٥٠٣ − ٢٨٧ = ٢١٦.",
+  "game": "place-bank",
+  "minutes": 7.5
+ },
+ {
+  "id": "a-10-6",
+  "stage": "a-10",
+  "title": {
+   "ar": "أصفار كتير",
+   "en": "Lots of zeros"
+  },
+  "idea": "١٬٠٠٠ − ٣٦٤ = ٦٣٦.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-10-7",
+  "stage": "a-10",
+  "title": {
+   "ar": "نفك ولا ما نفكش؟",
+   "en": "To break or not to break"
+  },
+  "idea": "مسائل مخلوطة، والسؤال قبل الحل.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-10-8",
+  "stage": "a-10",
+  "title": {
+   "ar": "نتأكد بالجمع",
+   "en": "Check by adding"
+  },
+  "idea": "٢١٦ + ٢٨٧ = ٥٠٣.",
+  "game": "mistake-detective",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-10-9",
+  "stage": "a-10",
+  "title": {
+   "ar": "العمود ولا الدماغ؟",
+   "en": "On paper or in your head?"
+  },
+  "idea": "٥٠٣ − ٤٩٨ = ٥ من غير ورقة.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-1",
+  "stage": "a-11",
+  "title": {
+   "ar": "الألف: عشر مئات",
+   "en": "One thousand is ten hundreds"
+  },
+  "idea": "عشر قطارات بمحطة.",
+  "game": "place-bank",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-11-2",
+  "stage": "a-11",
+  "title": {
+   "ar": "لحد ٩٬٩٩٩",
+   "en": "Up to 9,999"
+  },
+  "idea": "٤٬٣٠٧ = أربع تلاف وتلتمية وسبعة.",
+  "game": "departure-board",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-3",
+  "stage": "a-11",
+  "title": {
+   "ar": "عشرات ومئات الآلاف",
+   "en": "Ten thousands and hundred thousands"
+  },
+  "idea": "٢٤٥٬٣٠٠.",
+  "game": "departure-board",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-4",
+  "stage": "a-11",
+  "title": {
+   "ar": "المليون: ألف ألف",
+   "en": "One million"
+  },
+  "idea": "٧٬٣٤٦٬٨٢٠.",
+  "game": "departure-board",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-5",
+  "stage": "a-11",
+  "title": {
+   "ar": "المليار، ونقرا أي عدد",
+   "en": "One billion, and reading any number"
+  },
+  "idea": "١٬٢٠٠٬٠٠٠٬٠٠٠.",
+  "game": "departure-board",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-6",
+  "stage": "a-11",
+  "title": {
+   "ar": "كل خانة عشر مرات اللي قبلها",
+   "en": "Each place is ten times bigger"
+  },
+  "idea": "الـ ٥ في ٥٠٠ وفي ٥٬٠٠٠.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-7",
+  "stage": "a-11",
+  "title": {
+   "ar": "نقارن ونرتّب الكبير",
+   "en": "Compare and order big numbers"
+  },
+  "idea": "٩٨٬٧٠٠ و١٠٢٬٠٠٠.",
+  "game": "departure-board",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-11-8",
+  "stage": "a-11",
+  "title": {
+   "ar": "نقرّب لأي خانة",
+   "en": "Round to any place"
+  },
+  "idea": "٢٬٧٤٨٬٠٠٠ حوالي ٢٬٧٠٠٬٠٠٠، وحوالي ٣ مليون.",
+  "game": "nearest-station",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-11-9",
+  "stage": "a-11",
+  "title": {
+   "ar": "نعد من أي رقم",
+   "en": "Count on from any number"
+  },
+  "idea": "٩٩٬٩٩٨، ٩٩٬٩٩٩، ١٠٠٬٠٠٠. وقفزات بالألف.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-12-1",
+  "stage": "a-12",
+  "title": {
+   "ar": "جمع أعداد كبيرة",
+   "en": "Adding big numbers"
+  },
+  "idea": "٢٤٬٧٨٦ + ٣٥٬٤٥٧ = ٦٠٬٢٤٣.",
+  "game": "mistake-detective",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-12-2",
+  "stage": "a-12",
+  "title": {
+   "ar": "طرح أعداد كبيرة",
+   "en": "Subtracting big numbers"
+  },
+  "idea": "٧٠٬٠٠٤ − ٢٨٬٥٦٧ = ٤١٬٤٣٧.",
+  "game": "mistake-detective",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-12-3",
+  "stage": "a-12",
+  "title": {
+   "ar": "آلاف وملايين في الدماغ",
+   "en": "Thousands and millions in your head"
+  },
+  "idea": "٤٥٠ ألف + ٣٠٠ ألف = ٧٥٠ ألف.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-12-4",
+  "stage": "a-12",
+  "title": {
+   "ar": "نقدّر الأول",
+   "en": "Estimate first"
+  },
+  "idea": "٤٬٩٨٧ + ٣٬٠١٢ حوالي ٨٬٠٠٠.",
+  "game": "nearest-station",
+  "minutes": 6.0
+ },
+ {
+  "id": "a-12-5",
+  "stage": "a-12",
+  "title": {
+   "ar": "الرقم اللي اتمسح",
+   "en": "The digit that was erased"
+  },
+  "idea": "عمود فيه خانة ناقصة، ونرجّعها.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-12-6",
+  "stage": "a-12",
+  "title": {
+   "ar": "فلوس وباقي",
+   "en": "Money and change"
+  },
+  "idea": "معايا ٢٠٠ جنيه واشتريت بـ ١٣٧، الباقي ٦٣.",
+  "game": "ticket-window",
+  "minutes": 6.5
+ },
+ {
+  "id": "a-12-7",
+  "stage": "a-12",
+  "title": {
+   "ar": "مسائل من خطوتين",
+   "en": "Two-step problems"
+  },
+  "idea": "نلاقي المستخبي الأول، وبعدها المطلوب.",
+  "game": "story-bar",
+  "minutes": 7.0
+ },
+ {
+  "id": "a-12-8",
+  "stage": "a-12",
+  "title": {
+   "ar": "معلومة زيادة ومعلومة ناقصة",
+   "en": "Extra facts and missing facts"
+  },
+  "idea": "إيه اللي محتاجه، وإيه اللي مالوش لازمة؟",
+  "game": "story-bar",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-1-1",
+  "stage": "m-1",
+  "title": {
+   "ar": "متساوي ولا لأ؟",
+   "en": "Equal groups or not?"
+  },
+  "idea": "٣ و٣ و٣ ضرب، و٣ و٤ و٢ جمع بس.",
+  "game": "equal-wagons",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-1-2",
+  "stage": "m-1",
+  "title": {
+   "ar": "كام مرة كام؟",
+   "en": "How many groups, how many in each?"
+  },
+  "idea": "٣ عربيات في كل عربية ٤: «تلات مرات أربعة».",
+  "game": "equal-wagons",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-1-3",
+  "stage": "m-1",
+  "title": {
+   "ar": "من الجمع للضرب",
+   "en": "From adding to multiplying"
+  },
+  "idea": "٤ + ٤ + ٤ = ٣ × ٤ = ١٢.",
+  "game": "equal-wagons",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-1-4",
+  "stage": "m-1",
+  "title": {
+   "ar": "الضرب نط",
+   "en": "Multiplying is jumping"
+  },
+  "idea": "٣ نطات، كل نطة ٤، نوصل ١٢.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-1-5",
+  "stage": "m-1",
+  "title": {
+   "ar": "صفوف وعواميد",
+   "en": "Rows and columns"
+  },
+  "idea": "٣ صفوف في كل صف ٥ = ١٥.",
+  "game": "equal-wagons",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-1-6",
+  "stage": "m-1",
+  "title": {
+   "ar": "لفّة الكراسي",
+   "en": "Turn the array"
+  },
+  "idea": "٣ × ٥ = ٥ × ٣، فنص الجدول بيتشال.",
+  "game": "equal-wagons",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-1-7",
+  "stage": "m-1",
+  "title": {
+   "ar": "في واحد وفي صفر",
+   "en": "Times one and times zero"
+  },
+  "idea": "٧ × ١ = ٧، و٧ × ٠ = ٠.",
+  "game": "equal-wagons",
+  "minutes": 6.0
+ },
+ {
+  "id": "m-1-8",
+  "stage": "m-1",
+  "title": {
+   "ar": "نجمع ولا نضرب؟",
+   "en": "Add or multiply?"
+  },
+  "idea": "«معاه ٣ أضعاف» غير «معاه ٣ زيادة».",
+  "game": "story-bar",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-2-1",
+  "stage": "m-2",
+  "title": {
+   "ar": "جدول ٢: التوأم",
+   "en": "Times 2: doubles"
+  },
+  "idea": "٧ × ٢ = ٧ + ٧ = ١٤.",
+  "game": "table-tower",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-2-2",
+  "stage": "m-2",
+  "title": {
+   "ar": "جدول ١٠: عشرات",
+   "en": "Times 10: tens"
+  },
+  "idea": "٦ × ١٠ = ٦ عشرات = ٦٠.",
+  "game": "table-tower",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-2-3",
+  "stage": "m-2",
+  "title": {
+   "ar": "جدول ٥: نص جدول ١٠",
+   "en": "Times 5: half of times 10"
+  },
+  "idea": "٨ × ١٠ = ٨٠، يبقى ٨ × ٥ = ٤٠.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-2-4",
+  "stage": "m-2",
+  "title": {
+   "ar": "المربعات",
+   "en": "Square numbers"
+  },
+  "idea": "٤ × ٤ = ١٦، و٦ × ٦ = ٣٦، لحد ١٠ × ١٠.",
+  "game": "equal-wagons",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-2-5",
+  "stage": "m-2",
+  "title": {
+   "ar": "نشم الغلط",
+   "en": "Spot the mistake"
+  },
+  "idea": "جدول ٥ آخره ٠ أو ٥، فـ ٧ × ٥ = ٣٢ مستحيل.",
+  "game": "mistake-detective",
+  "minutes": 6.0
+ },
+ {
+  "id": "m-2-6",
+  "stage": "m-2",
+  "title": {
+   "ar": "كام خمسة في ٣٥؟",
+   "en": "How many fives in 35?"
+  },
+  "idea": "نفس الحقيقة من آخرها لأولها.",
+  "game": "table-tower",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-3-1",
+  "stage": "m-3",
+  "title": {
+   "ar": "جدول ٤: توأم التوأم",
+   "en": "Times 4: double, then double"
+  },
+  "idea": "٧ × ٤ = ١٤ + ١٤ = ٢٨.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-3-2",
+  "stage": "m-3",
+  "title": {
+   "ar": "جدول ٨: توأم جدول ٤",
+   "en": "Times 8: double the fours"
+  },
+  "idea": "٦ × ٨ = ٢٤ + ٢٤ = ٤٨.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-3-3",
+  "stage": "m-3",
+  "title": {
+   "ar": "عيلة ٢ و٤ و٨",
+   "en": "The 2, 4, 8 family"
+  },
+  "idea": "٣ × ٢ = ٦، ٣ × ٤ = ١٢، ٣ × ٨ = ٢٤.",
+  "game": "equal-wagons",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-3-4",
+  "stage": "m-3",
+  "title": {
+   "ar": "جدول ٣: التوأم وكمان مرة",
+   "en": "Times 3: double and one more group"
+  },
+  "idea": "٧ × ٣ = ١٤ + ٧ = ٢١.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-3-5",
+  "stage": "m-3",
+  "title": {
+   "ar": "جدول ٦: توأم جدول ٣",
+   "en": "Times 6: double the threes"
+  },
+  "idea": "٧ × ٦ = ٢١ + ٢١ = ٤٢.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-3-6",
+  "stage": "m-3",
+  "title": {
+   "ar": "ستة بسكة تانية",
+   "en": "Six another way: five and one more"
+  },
+  "idea": "خمسة وكمان مرة: ٨ × ٦ = ٤٠ + ٨ = ٤٨.",
+  "game": "area-box",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-3-7",
+  "stage": "m-3",
+  "title": {
+   "ar": "أسرع سكة في الأربع جداول",
+   "en": "The fastest way in these tables"
+  },
+  "idea": "٩ × ٤ بالتوأم، و٦ × ٦ بالمربع.",
+  "game": "track-switch",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-4-1",
+  "stage": "m-4",
+  "title": {
+   "ar": "جدول ٩: عشرة ناقص مرة",
+   "en": "Times 9: ten times, minus one group"
+  },
+  "idea": "٧ × ٩ = ٧٠ − ٧ = ٦٣.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-4-2",
+  "stage": "m-4",
+  "title": {
+   "ar": "سر التسعة",
+   "en": "The secret of nine"
+  },
+  "idea": "في ٦٣: ٦ + ٣ = ٩، والعشرات أقل من السبعة بواحد.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-4-3",
+  "stage": "m-4",
+  "title": {
+   "ar": "نقص المصفوفة",
+   "en": "Cut the array"
+  },
+  "idea": "٧ × ٦ = ٥ × ٦ + ٢ × ٦ = ٣٠ + ١٢ = ٤٢.",
+  "game": "area-box",
+  "minutes": 7.5
+ },
+ {
+  "id": "m-4-4",
+  "stage": "m-4",
+  "title": {
+   "ar": "جدول ٧",
+   "en": "Times 7"
+  },
+  "idea": "٨ × ٧ = ٨ × ٥ + ٨ × ٢ = ٤٠ + ١٦ = ٥٦.",
+  "game": "area-box",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-4-5",
+  "stage": "m-4",
+  "title": {
+   "ar": "أصعب ست حقايق",
+   "en": "The six hardest facts"
+  },
+  "idea": "٦ × ٧، ٦ × ٨، ٦ × ٩، ٧ × ٨، ٧ × ٩، ٨ × ٩.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-4-6",
+  "stage": "m-4",
+  "title": {
+   "ar": "جدول ١١ و١٢",
+   "en": "Times 11 and 12"
+  },
+  "idea": "١٢ × ٧ = ٧٠ + ١٤ = ٨٤.",
+  "game": "area-box",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-4-7",
+  "stage": "m-4",
+  "title": {
+   "ar": "أسرع سكة في كل الجداول",
+   "en": "The fastest way in every table"
+  },
+  "idea": "نفس الحقيقة بتلات سكك، ومين الأقصر؟",
+  "game": "track-switch",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-5-1",
+  "stage": "m-5",
+  "title": {
+   "ar": "خريطة الجدول",
+   "en": "My table map"
+  },
+  "idea": "باقي عليّا كام خانة؟",
+  "game": "table-tower",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-5-2",
+  "stage": "m-5",
+  "title": {
+   "ar": "سرعة الجدول",
+   "en": "Table speed"
+  },
+  "idea": "جولات قصيرة على الخانات البطيئة بس.",
+  "game": "train-race",
+  "minutes": 6.0
+ },
+ {
+  "id": "m-5-3",
+  "stage": "m-5",
+  "title": {
+   "ar": "العدد الناقص",
+   "en": "The missing factor"
+  },
+  "idea": "؟ × ٧ = ٤٢، و٨ × ؟ = ٧٢.",
+  "game": "table-tower",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-5-4",
+  "stage": "m-5",
+  "title": {
+   "ar": "المضاعفات",
+   "en": "Multiples"
+  },
+  "idea": "مضاعفات ٦: ٦، ١٢، ١٨. وأول محطة مشتركة بين ٤ و٦ هي ١٢.",
+  "game": "hundred-board",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-5-5",
+  "stage": "m-5",
+  "title": {
+   "ar": "العوامل: أبواب العدد",
+   "en": "Factors: the doors of a number"
+  },
+  "idea": "٢٤ = ١ × ٢٤ = ٢ × ١٢ = ٣ × ٨ = ٤ × ٦.",
+  "game": "factor-doors",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-5-6",
+  "stage": "m-5",
+  "title": {
+   "ar": "الأعداد الأولية",
+   "en": "Prime numbers"
+  },
+  "idea": "٧ له بابين بس، و٩ له تلاتة.",
+  "game": "factor-doors",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-5-7",
+  "stage": "m-5",
+  "title": {
+   "ar": "تلات أعداد في بعض",
+   "en": "Multiplying three numbers"
+  },
+  "idea": "٢ × ٧ × ٥ = ١٠ × ٧ = ٧٠.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-5-8",
+  "stage": "m-5",
+  "title": {
+   "ar": "مسائل «قد كام مرة»",
+   "en": "Times-as-many problems"
+  },
+  "idea": "عنده ٤ أضعاف ٦ يبقى ٢٤، وزيادة عليهم ٥ يبقوا ٢٩.",
+  "game": "story-bar",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-6-1",
+  "stage": "m-6",
+  "title": {
+   "ar": "في عشرة",
+   "en": "Times ten: every digit moves"
+  },
+  "idea": "٣٤ × ١٠ = ٣٤٠. كل رقم بيتحرك خانة.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-6-2",
+  "stage": "m-6",
+  "title": {
+   "ar": "في مية وألف",
+   "en": "Times a hundred and a thousand"
+  },
+  "idea": "٧ × ١٠٠ = ٧٠٠، و٣٤ × ١٬٠٠٠ = ٣٤٬٠٠٠.",
+  "game": "place-bank",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-6-3",
+  "stage": "m-6",
+  "title": {
+   "ar": "أصفار الضرب",
+   "en": "Multiplying with zeros"
+  },
+  "idea": "٦ × ٤٠ = ٢٤٠، و٢٠ × ٣٠ = ٦٠٠.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-6-4",
+  "stage": "m-6",
+  "title": {
+   "ar": "الصندوق",
+   "en": "The box"
+  },
+  "idea": "١٤ × ٦ = ٦٠ + ٢٤ = ٨٤.",
+  "game": "area-box",
+  "minutes": 7.5
+ },
+ {
+  "id": "m-6-5",
+  "stage": "m-6",
+  "title": {
+   "ar": "صندوق تلات خانات",
+   "en": "A three-part box"
+  },
+  "idea": "٢٤٧ × ٣ = ٦٠٠ + ١٢٠ + ٢١ = ٧٤١.",
+  "game": "area-box",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-6-6",
+  "stage": "m-6",
+  "title": {
+   "ar": "نقرّب ونعدّل",
+   "en": "Round, then fix"
+  },
+  "idea": "١٩ × ٦ = ١٢٠ − ٦ = ١١٤.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-6-7",
+  "stage": "m-6",
+  "title": {
+   "ar": "ضعف ونص",
+   "en": "Double and halve"
+  },
+  "idea": "١٦ × ٥ = ٨ × ١٠ = ٨٠.",
+  "game": "equal-wagons",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-6-8",
+  "stage": "m-6",
+  "title": {
+   "ar": "نقدّر الضرب",
+   "en": "Estimate the product"
+  },
+  "idea": "٣٨ × ٦ حوالي ٢٤٠.",
+  "game": "nearest-station",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-7-1",
+  "stage": "m-7",
+  "title": {
+   "ar": "من الصندوق للعمود",
+   "en": "From the box to the column"
+  },
+  "idea": "١٣ × ٤ = ٤٠ + ١٢ = ٥٢.",
+  "game": "area-box",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-7-2",
+  "stage": "m-7",
+  "title": {
+   "ar": "حمل واحد",
+   "en": "Regrouping once"
+  },
+  "idea": "٢٧ × ٣ = ٨١.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-7-3",
+  "stage": "m-7",
+  "title": {
+   "ar": "حمل ورا حمل",
+   "en": "Regrouping again and again"
+  },
+  "idea": "٢٤٧ × ٣ = ٧٤١.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-7-4",
+  "stage": "m-7",
+  "title": {
+   "ar": "صفر في النص",
+   "en": "A zero in the middle"
+  },
+  "idea": "٤٠٧ × ٦ = ٢٬٤٤٢.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "m-7-5",
+  "stage": "m-7",
+  "title": {
+   "ar": "أربع خانات وأكتر",
+   "en": "Four digits and more"
+  },
+  "idea": "٣٬٢٥٨ × ٤ = ١٣٬٠٣٢.",
+  "game": "mistake-detective",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-7-6",
+  "stage": "m-7",
+  "title": {
+   "ar": "نقدّر ونتأكد ونحل مسائل",
+   "en": "Estimate, check and solve"
+  },
+  "idea": "٦ أتوبيسات في كل واحد ٤٨ راكب: ٢٨٨.",
+  "game": "ticket-window",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-8-1",
+  "stage": "m-8",
+  "title": {
+   "ar": "في عشرات كاملة",
+   "en": "Times whole tens"
+  },
+  "idea": "٢٣ × ٤٠ = ٢٣ × ٤ × ١٠ = ٩٢٠.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "m-8-2",
+  "stage": "m-8",
+  "title": {
+   "ar": "صندوق أربع خانات",
+   "en": "The four-part box"
+  },
+  "idea": "٢٣ × ١٤ = ٢٠٠ + ٨٠ + ٣٠ + ١٢ = ٣٢٢.",
+  "game": "area-box",
+  "minutes": 8.0
+ },
+ {
+  "id": "m-8-3",
+  "stage": "m-8",
+  "title": {
+   "ar": "سطرين بدل أربعة",
+   "en": "Two lines instead of four"
+  },
+  "idea": "٢٣ × ١٤ = ٩٢ + ٢٣٠ = ٣٢٢.",
+  "game": "area-box",
+  "minutes": 8.0
+ },
+ {
+  "id": "m-8-4",
+  "stage": "m-8",
+  "title": {
+   "ar": "رقمين في رقمين بالحمل",
+   "en": "Two digits by two digits"
+  },
+  "idea": "٤٦ × ٣٥ = ٢٣٠ + ١٬٣٨٠ = ١٬٦١٠.",
+  "game": "place-bank",
+  "minutes": 8.0
+ },
+ {
+  "id": "m-8-5",
+  "stage": "m-8",
+  "title": {
+   "ar": "تلات خانات في رقمين",
+   "en": "Three digits by two"
+  },
+  "idea": "٢٤٧ × ٣٦ = ٨٬٨٩٢.",
+  "game": "mistake-detective",
+  "minutes": 8.0
+ },
+ {
+  "id": "m-8-6",
+  "stage": "m-8",
+  "title": {
+   "ar": "أصفار جوه الأعداد",
+   "en": "Zeros inside the numbers"
+  },
+  "idea": "٢٠٨ × ٣٤ = ٧٬٠٧٢، و٣٠٥ × ٤٠ = ١٢٬٢٠٠.",
+  "game": "mistake-detective",
+  "minutes": 7.5
+ },
+ {
+  "id": "m-8-7",
+  "stage": "m-8",
+  "title": {
+   "ar": "أي عدد في أي عدد",
+   "en": "Any number times any number"
+  },
+  "idea": "٣١٢ × ١٢٥ = ٣٩٬٠٠٠.",
+  "game": "mistake-detective",
+  "minutes": 8.0
+ },
+ {
+  "id": "m-8-8",
+  "stage": "m-8",
+  "title": {
+   "ar": "الدماغ ولا الورقة؟",
+   "en": "In your head or on paper?"
+  },
+  "idea": "٢٥ × ١٦ = ١٠٠ × ٤ = ٤٠٠، و٩٩ × ٢٣ = ٢٬٢٧٧.",
+  "game": "track-switch",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-1-1",
+  "stage": "d-1",
+  "title": {
+   "ar": "نوزّع بالتساوي",
+   "en": "Sharing equally"
+  },
+  "idea": "١٢ راكب على ٣ عربيات، كل عربية ٤.",
+  "game": "share-riders",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-1-2",
+  "stage": "d-1",
+  "title": {
+   "ar": "نعمل مجموعات",
+   "en": "Making groups"
+  },
+  "idea": "١٢ راكب، كل عربية ٣، يبقى ٤ عربيات.",
+  "game": "share-riders",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-1-3",
+  "stage": "d-1",
+  "title": {
+   "ar": "علامة ÷ وحكايتها",
+   "en": "The division sign and its two stories"
+  },
+  "idea": "١٢ ÷ ٣ بالحكايتين جنب بعض.",
+  "game": "share-riders",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-1-4",
+  "stage": "d-1",
+  "title": {
+   "ar": "القسمة نط لورا",
+   "en": "Division is jumping back"
+  },
+  "idea": "١٢ − ٣ − ٣ − ٣ − ٣ = ٠، أربع نطات.",
+  "game": "station-jumps",
+  "minutes": 6.5
+ },
+ {
+  "id": "d-1-5",
+  "stage": "d-1",
+  "title": {
+   "ar": "القسمة أخت الضرب",
+   "en": "Division and multiplication are sisters"
+  },
+  "idea": "٢٤ ÷ ٦ يعني ٦ في كام بـ ٢٤؟",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-1-6",
+  "stage": "d-1",
+  "title": {
+   "ar": "على واحد وعلى نفسه، والصفر",
+   "en": "Ones and zeros in division"
+  },
+  "idea": "٧ ÷ ١ = ٧، و٧ ÷ ٧ = ١، و٠ ÷ ٧ = ٠.",
+  "game": "share-riders",
+  "minutes": 6.5
+ },
+ {
+  "id": "d-1-7",
+  "stage": "d-1",
+  "title": {
+   "ar": "نص، ونص النص",
+   "en": "Half, and half of the half"
+  },
+  "idea": "٢٠ ÷ ٢ = ١٠، و٢٠ ÷ ٤ = ٥.",
+  "game": "share-riders",
+  "minutes": 6.5
+ },
+ {
+  "id": "d-1-8",
+  "stage": "d-1",
+  "title": {
+   "ar": "نضرب ولا نقسم؟",
+   "en": "Multiply or divide?"
+  },
+  "idea": "الشريط بيوري: معانا الكل ولا بندوّر عليه؟",
+  "game": "story-bar",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-1",
+  "stage": "d-2",
+  "title": {
+   "ar": "على ٢ و١٠ و٥",
+   "en": "Dividing by 2, 10 and 5"
+  },
+  "idea": "٣٥ ÷ ٥ = ٧.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-2",
+  "stage": "d-2",
+  "title": {
+   "ar": "على ٤ و٨",
+   "en": "Dividing by 4 and 8"
+  },
+  "idea": "٢٨ ÷ ٤ = ٧، و٥٦ ÷ ٨ = ٧.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-3",
+  "stage": "d-2",
+  "title": {
+   "ar": "على ٣ و٦",
+   "en": "Dividing by 3 and 6"
+  },
+  "idea": "٤٢ ÷ ٦ = ٧.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-4",
+  "stage": "d-2",
+  "title": {
+   "ar": "على ٩ و٧",
+   "en": "Dividing by 9 and 7"
+  },
+  "idea": "٦٣ ÷ ٩ = ٧.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-5",
+  "stage": "d-2",
+  "title": {
+   "ar": "العدد الناقص",
+   "en": "The missing number"
+  },
+  "idea": "٤٢ ÷ ؟ = ٦، و؟ ÷ ٥ = ٧.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-6",
+  "stage": "d-2",
+  "title": {
+   "ar": "أسرع سكة في القسمة",
+   "en": "The fastest way to divide"
+  },
+  "idea": "نفكر ضرب، أو نقسم النص مرتين.",
+  "game": "track-switch",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-2-7",
+  "stage": "d-2",
+  "title": {
+   "ar": "بيتقسم على ٢ و٥ و١٠؟",
+   "en": "Does it divide by 2, 5 or 10?"
+  },
+  "idea": "نبص على آخر رقم بس.",
+  "game": "factor-doors",
+  "minutes": 6.5
+ },
+ {
+  "id": "d-2-8",
+  "stage": "d-2",
+  "title": {
+   "ar": "بيتقسم على ٣ و٩ و٤؟",
+   "en": "Does it divide by 3, 9 or 4?"
+  },
+  "idea": "١٤٤: ١ + ٤ + ٤ = ٩، وآخر رقمين ٤٤.",
+  "game": "factor-doors",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-3-1",
+  "stage": "d-3",
+  "title": {
+   "ar": "اللي فضل على الرصيف",
+   "en": "Left on the platform"
+  },
+  "idea": "١٧ ÷ ٥ = ٣ والباقي ٢.",
+  "game": "share-riders",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-3-2",
+  "stage": "d-3",
+  "title": {
+   "ar": "أقرب مضاعف",
+   "en": "The nearest multiple"
+  },
+  "idea": "٤٤ ÷ ٦: أقرب حاجة ٤٢، والباقي ٢.",
+  "game": "hundred-board",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-3-3",
+  "stage": "d-3",
+  "title": {
+   "ar": "الباقي أصغر دايمًا",
+   "en": "The remainder is always smaller"
+  },
+  "idea": "بنقسم على ٥، فالباقي ٠ أو ١ أو ٢ أو ٣ أو ٤ بس.",
+  "game": "share-riders",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-3-4",
+  "stage": "d-3",
+  "title": {
+   "ar": "نتأكد",
+   "en": "Check it"
+  },
+  "idea": "٣ × ٥ + ٢ = ١٧.",
+  "game": "mistake-detective",
+  "minutes": 6.5
+ },
+ {
+  "id": "d-3-5",
+  "stage": "d-3",
+  "title": {
+   "ar": "نعمل إيه بالباقي؟",
+   "en": "What do we do with the remainder?"
+  },
+  "idea": "نزوّد عربية، أو نسيبه، أو هو نفسه الإجابة.",
+  "game": "ticket-window",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-3-6",
+  "stage": "d-3",
+  "title": {
+   "ar": "مسائل بباقي",
+   "en": "Problems with remainders"
+  },
+  "idea": "٥٠ بيضة في علب فيها ٦: كام علبة كاملة؟",
+  "game": "story-bar",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-4-1",
+  "stage": "d-4",
+  "title": {
+   "ar": "على عشرة ومية وألف",
+   "en": "Dividing by ten, a hundred, a thousand"
+  },
+  "idea": "٤٬٥٠٠ ÷ ١٠٠ = ٤٥. كل رقم بينزل خانتين.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-4-2",
+  "stage": "d-4",
+  "title": {
+   "ar": "أصفار القسمة",
+   "en": "Dividing with zeros"
+  },
+  "idea": "٢٤٠ ÷ ٦: أربع وعشرين عشرة على ٦ = ٤٠.",
+  "game": "table-tower",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-4-3",
+  "stage": "d-4",
+  "title": {
+   "ar": "نفك عشرات وآحاد",
+   "en": "Split into tens and ones"
+  },
+  "idea": "٨٤ ÷ ٢ = ٤٠ + ٢ = ٤٢.",
+  "game": "place-bank",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-4-4",
+  "stage": "d-4",
+  "title": {
+   "ar": "نفك بذكاء",
+   "en": "Split the smart way"
+  },
+  "idea": "٩٦ ÷ ٦ = ٦٠ ÷ ٦ + ٣٦ ÷ ٦ = ١٦.",
+  "game": "area-box",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-4-5",
+  "stage": "d-4",
+  "title": {
+   "ar": "نص النص",
+   "en": "Halve and halve again"
+  },
+  "idea": "٩٦ ÷ ٤ = ٤٨ ÷ ٢ = ٢٤.",
+  "game": "track-switch",
+  "minutes": 6.5
+ },
+ {
+  "id": "d-4-6",
+  "stage": "d-4",
+  "title": {
+   "ar": "على دفعات",
+   "en": "Chunk by chunk"
+  },
+  "idea": "١٣٨ ÷ ٦: عشرة، وعشرة، وتلاتة = ٢٣.",
+  "game": "chunk-division",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-4-7",
+  "stage": "d-4",
+  "title": {
+   "ar": "دفعات أكبر وأقل",
+   "en": "Bigger chunks, fewer steps"
+  },
+  "idea": "٤٩٢ ÷ ٤ = ١٠٠ + ٢٠ + ٣ = ١٢٣.",
+  "game": "chunk-division",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-4-8",
+  "stage": "d-4",
+  "title": {
+   "ar": "صندوق القسمة",
+   "en": "The division box"
+  },
+  "idea": "المساحة ٤٩٢ والضلع ٤، والضلع التاني؟",
+  "game": "area-box",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-4-9",
+  "stage": "d-4",
+  "title": {
+   "ar": "نقدّر الناتج الأول",
+   "en": "Estimate the answer first"
+  },
+  "idea": "٤٣٢ ÷ ٦ بين ٧٠ و٨٠، يعني رقمين.",
+  "game": "nearest-station",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-5-1",
+  "stage": "d-5",
+  "title": {
+   "ar": "نوزّع من الكبير للصغير",
+   "en": "Share from big to small"
+  },
+  "idea": "٦٣٩ على ٣ محطات بالقطارات والعربيات والركاب، من غير كتابة.",
+  "game": "division-factory",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-5-2",
+  "stage": "d-5",
+  "title": {
+   "ar": "نكتب اللي عملناه",
+   "en": "Write down what we did"
+  },
+  "idea": "٨٤ ÷ ٢ = ٤٢ بالأربع خطوات.",
+  "game": "division-factory",
+  "minutes": 8.5
+ },
+ {
+  "id": "d-5-3",
+  "stage": "d-5",
+  "title": {
+   "ar": "عربية بتتفك",
+   "en": "Break open a wagon"
+  },
+  "idea": "٧٢ ÷ ٣ = ٢٤.",
+  "game": "division-factory",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-5-4",
+  "stage": "d-5",
+  "title": {
+   "ar": "من غير صور",
+   "en": "Without the pictures"
+  },
+  "idea": "٩٦ ÷ ٤ = ٢٤، و٧٥ ÷ ٥ = ١٥.",
+  "game": "division-factory",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-5-5",
+  "stage": "d-5",
+  "title": {
+   "ar": "بباقي في الآخر",
+   "en": "With a remainder"
+  },
+  "idea": "٨٥ ÷ ٦ = ١٤ والباقي ١.",
+  "game": "division-factory",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-5-6",
+  "stage": "d-5",
+  "title": {
+   "ar": "تلات خانات",
+   "en": "Three digits"
+  },
+  "idea": "٦٤٨ ÷ ٤ = ١٦٢.",
+  "game": "division-factory",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-5-7",
+  "stage": "d-5",
+  "title": {
+   "ar": "أول رقم صغير",
+   "en": "When the first digit is too small"
+  },
+  "idea": "٢٤٥ ÷ ٧ = ٣٥: القطرين يتفكوا عربيات الأول.",
+  "game": "division-factory",
+  "minutes": 8.5
+ },
+ {
+  "id": "d-5-8",
+  "stage": "d-5",
+  "title": {
+   "ar": "صفر في نص الناتج",
+   "en": "A zero inside the answer"
+  },
+  "idea": "٦١٢ ÷ ٦ = ١٠٢.",
+  "game": "division-factory",
+  "minutes": 8.5
+ },
+ {
+  "id": "d-5-9",
+  "stage": "d-5",
+  "title": {
+   "ar": "صفر في آخر الناتج",
+   "en": "A zero at the end of the answer"
+  },
+  "idea": "٨٤٢ ÷ ٧ = ١٢٠ والباقي ٢.",
+  "game": "division-factory",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-5-10",
+  "stage": "d-5",
+  "title": {
+   "ar": "أربع خانات وأكتر",
+   "en": "Four digits and more"
+  },
+  "idea": "٥٬٢٣٦ ÷ ٤ = ١٬٣٠٩، و٩٢٬٧٤٥ ÷ ٥ = ١٨٬٥٤٩.",
+  "game": "division-factory",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-5-11",
+  "stage": "d-5",
+  "title": {
+   "ar": "القسمة القصيرة",
+   "en": "Short division"
+  },
+  "idea": "نفس الخطوات في سطر واحد: ٦٤٨ ÷ ٤.",
+  "game": "division-factory",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-5-12",
+  "stage": "d-5",
+  "title": {
+   "ar": "محقق الغلط",
+   "en": "Find the mistake, then check"
+  },
+  "idea": "نلاقي الخطوة الغلط، ونتأكد: ١٦٢ × ٤ = ٦٤٨.",
+  "game": "mistake-detective",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-5-13",
+  "stage": "d-5",
+  "title": {
+   "ar": "مسائل بالقسمة المطولة",
+   "en": "Long division in real life"
+  },
+  "idea": "٩٥٠ تلميذ على ٨ أتوبيسات متساوية؟ ١١٨ والباقي ٦.",
+  "game": "story-bar",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-6-1",
+  "stage": "d-6",
+  "title": {
+   "ar": "على عشرات",
+   "en": "Dividing by whole tens"
+  },
+  "idea": "١٨٠ ÷ ٣٠ = ٦: ١٨ عشرة على ٣ عشرات.",
+  "game": "guess-adjust",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-6-2",
+  "stage": "d-6",
+  "title": {
+   "ar": "جدول المساعدة",
+   "en": "The helper table"
+  },
+  "idea": "٢٣، ٤٦، ١١٥، ٢٣٠.",
+  "game": "guess-adjust",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-6-3",
+  "stage": "d-6",
+  "title": {
+   "ar": "دفعات على رقمين",
+   "en": "Chunks with two digits"
+  },
+  "idea": "٣٢٢ ÷ ٢٣ = ١٠ + ٤ = ١٤.",
+  "game": "chunk-division",
+  "minutes": 8.5
+ },
+ {
+  "id": "d-6-4",
+  "stage": "d-6",
+  "title": {
+   "ar": "ناتج من رقم واحد",
+   "en": "One-digit answers"
+  },
+  "idea": "١٧٠ ÷ ٣٤ = ٥.",
+  "game": "guess-adjust",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-6-5",
+  "stage": "d-6",
+  "title": {
+   "ar": "نقدّر ونعدّل",
+   "en": "Estimate, then adjust"
+  },
+  "idea": "١٩٢ ÷ ٢٤: ٩ طلعت كبيرة، ننزّل لـ ٨.",
+  "game": "guess-adjust",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-6-6",
+  "stage": "d-6",
+  "title": {
+   "ar": "ناتج من رقمين",
+   "en": "Two-digit answers"
+  },
+  "idea": "١٥٦ ÷ ١٢ = ١٣.",
+  "game": "division-factory",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-6-7",
+  "stage": "d-6",
+  "title": {
+   "ar": "بباقي، ونتأكد",
+   "en": "With a remainder, and check"
+  },
+  "idea": "٧٩٥ ÷ ٢٥ = ٣١ والباقي ٢٠، و٣١ × ٢٥ + ٢٠ = ٧٩٥.",
+  "game": "division-factory",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-6-8",
+  "stage": "d-6",
+  "title": {
+   "ar": "أرقام صعبة",
+   "en": "Harder numbers"
+  },
+  "idea": "١٬٧٢٨ ÷ ٣٦ = ٤٨، و٢٬٥٦٤ ÷ ٢٩ = ٨٨ والباقي ١٢.",
+  "game": "division-factory",
+  "minutes": 10.0
+ },
+ {
+  "id": "d-6-9",
+  "stage": "d-6",
+  "title": {
+   "ar": "صفر في الناتج",
+   "en": "Zero in the answer"
+  },
+  "idea": "٢٬٤٤٨ ÷ ٢٤ = ١٠٢.",
+  "game": "division-factory",
+  "minutes": 8.5
+ },
+ {
+  "id": "d-6-10",
+  "stage": "d-6",
+  "title": {
+   "ar": "نبسّط قبل ما نقسم",
+   "en": "Simplify before dividing"
+  },
+  "idea": "٣٬٦٠٠ ÷ ٤٠ = ٣٦٠ ÷ ٤ = ٩٠.",
+  "game": "track-switch",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-6-11",
+  "stage": "d-6",
+  "title": {
+   "ar": "على تلات أرقام، ومسائل",
+   "en": "Three-digit divisors and problems"
+  },
+  "idea": "٩٬٨٤٠ ÷ ٢٤٦ = ٤٠.",
+  "game": "division-factory",
+  "minutes": 9.0
+ },
+ {
+  "id": "d-7-1",
+  "stage": "d-7",
+  "title": {
+   "ar": "مين الأول؟",
+   "en": "Which comes first?"
+  },
+  "idea": "٣ + ٤ × ٢ = ١١.",
+  "game": "traffic-light",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-7-2",
+  "stage": "d-7",
+  "title": {
+   "ar": "الأقواس",
+   "en": "Parentheses"
+  },
+  "idea": "(٣ + ٤) × ٢ = ١٤.",
+  "game": "traffic-light",
+  "minutes": 7.0
+ },
+ {
+  "id": "d-7-3",
+  "stage": "d-7",
+  "title": {
+   "ar": "خواص بتسهّل",
+   "en": "Rules that make it easy"
+  },
+  "idea": "٤ × ٢٧ × ٢٥ = ١٠٠ × ٢٧ = ٢٬٧٠٠.",
+  "game": "track-switch",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-7-4",
+  "stage": "d-7",
+  "title": {
+   "ar": "أختار العملية إزاي؟",
+   "en": "How do I choose the operation?"
+  },
+  "idea": "الشريط قبل الكلمات.",
+  "game": "story-bar",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-7-5",
+  "stage": "d-7",
+  "title": {
+   "ar": "النصيب المتساوي: المتوسط",
+   "en": "Equal shares: the average"
+  },
+  "idea": "٦ و٨ و١٠: مجموعهم ٢٤، على ٣ = ٨.",
+  "game": "share-riders",
+  "minutes": 7.5
+ },
+ {
+  "id": "d-7-6",
+  "stage": "d-7",
+  "title": {
+   "ar": "مسائل من خطوتين",
+   "en": "Two-step problems"
+  },
+  "idea": "٣ كراتين في كل واحدة ٢٤، باع ٥٠، فضل ٢٢.",
+  "game": "ticket-window",
+  "minutes": 8.0
+ },
+ {
+  "id": "d-7-7",
+  "stage": "d-7",
+  "title": {
+   "ar": "مسائل من تلات خطوات وأكتر",
+   "en": "Three steps and more"
+  },
+  "idea": "نقسّمها أسئلة صغيرة ونحل بالترتيب.",
+  "game": "ticket-window",
+  "minutes": 8.5
+ },
+ {
+  "id": "d-7-8",
+  "stage": "d-7",
+  "title": {
+   "ar": "الإجابة معقولة؟",
+   "en": "Does the answer make sense?"
+  },
+  "idea": "نقدّر، ونراجع، ونشيل المعلومة الزيادة.",
+  "game": "mistake-detective",
+  "minutes": 7.5
+ }
+]
