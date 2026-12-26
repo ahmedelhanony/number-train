@@ -1,4 +1,5 @@
-/** Placement gates of this world, in stage order. */
-import type { Gate } from '../../placement/types';
+/** Placement gates of the add and subtract stations. */
+import { addSubtractAGates } from './add-subtract-a';
+import { addSubtractBGates } from './add-subtract-b';
 
-export const addSubtractGates: Gate[] = [];
+export const addSubtractGates = [...addSubtractAGates, ...addSubtractBGates];
