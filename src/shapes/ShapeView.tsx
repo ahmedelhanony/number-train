@@ -1,7 +1,7 @@
 /** Shows a shape in the app and glides to the next state when it changes. Owner: SHAPES. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Digits, Lang, ShapeSpec } from '../types';
-import { drawShape } from './index';
+import { drawShape, runState } from './index';
 import { ease, morph } from './morph';
 import { PrimItems } from './PrimSvg';
 import type { ShapeOut } from './prims';
@@ -14,15 +14,16 @@ export interface ShapeViewProps {
 export function ShapeView({ spec, lang, digits, motion = true, onHit, names, maxW = 360, maxH = 320, ms = 320, className, label }: ShapeViewProps) {
   const key = JSON.stringify(spec);
   const target = useMemo(() => drawShape(spec, { lang, digits, time: 0, motion }), [key, lang, digits, motion]);
-  const last = useRef<{ out: ShapeOut; shape: string } | null>(null);
+  const last = useRef<{ out: ShapeOut; shape: string; spec: ShapeSpec | null } | null>(null);
   const [now, setNow] = useState<ShapeOut>(target);
   useEffect(() => {
     const from = last.current;
-    if (!motion || !from || from.shape !== spec.shape) { last.current = { out: target, shape: spec.shape }; setNow(target); return; }
+    if (!motion || !from || from.shape !== spec.shape) { last.current = { out: target, shape: spec.shape, spec }; setNow(target); return; }
     let raf = 0; const t0 = performance.now();
     const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / ms); const out = morph(from.out, target, ease(p));
-      last.current = { out: p === 1 ? target : out, shape: spec.shape }; setNow(p === 1 ? target : out);
+      const p = Math.min(1, Math.max(0, (t - t0) / ms)), run = from.spec && p < 1 ? runState(from.spec, spec, ease(p)) : null;
+      const out = p === 1 ? target : run ? drawShape(run, { lang, digits, time: 0, motion }) : morph(from.out, target, ease(p));
+      last.current = { out, shape: spec.shape, spec: p === 1 ? spec : null }; setNow(out);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

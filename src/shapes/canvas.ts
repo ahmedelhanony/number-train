@@ -1,4 +1,5 @@
 /** Paints the same drawing items on a 2D canvas, in Node for the films. Owner: SHAPES. */
+import { DROP } from './metrics';
 import type { FontRole, Prim } from './prims';
 
 /** the part of CanvasRenderingContext2D used here, so the browser and @napi-rs/canvas both fit */
@@ -9,6 +10,7 @@ export interface Ctx2D {
   fill(p?: any): void; stroke(p?: any): void; fillText(t: string, x: number, y: number): void; setLineDash(d: number[]): void;
   fillStyle: any; strokeStyle: any; lineWidth: number; globalAlpha: number; font: string; textAlign: any; textBaseline: any; direction: any; lineCap: any; lineJoin: any;
 }
+/** register the Arabic and the Latin file of each family under the same name: src/fonts/baloo-bhaijaan-2-*-700.ttf and cairo-*-600.ttf */
 export const CANVAS_FONT: Record<FontRole, string> = { num: 'NT Num', title: 'NT Num', body: 'NT Body' };
 export type MakePath = (d: string) => unknown;
 
@@ -24,8 +26,8 @@ export function paint(c: Ctx2D, items: Prim[], path: MakePath): void {
     } else if (p.k === 'text') {
       c.font = `${p.weight ?? (p.font === 'body' ? 600 : 700)} ${p.size}px "${CANVAS_FONT[p.font]}"`;
       c.textAlign = p.anchor === 'start' ? (p.dir === 'rtl' ? 'right' : 'left') : p.anchor === 'end' ? (p.dir === 'rtl' ? 'left' : 'right') : 'center';
-      c.textBaseline = 'middle'; c.direction = p.dir ?? 'ltr'; c.fillStyle = p.fill ?? '#12304A';
-      c.fillText(p.t, p.x, p.y);
+      c.textBaseline = 'alphabetic'; c.direction = p.dir ?? 'ltr'; c.fillStyle = p.fill ?? '#12304A';
+      c.fillText(p.t, p.x, p.y + DROP[p.font] * p.size);
     } else {
       c.lineCap = p.k === 'path' ? (p.cap ?? 'round') : 'butt'; c.lineJoin = p.k === 'path' ? (p.join ?? 'round') : 'miter';
       if ('dash' in p && p.dash) c.setLineDash(p.dash);

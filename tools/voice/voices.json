@@ -1,0 +1,5 @@
+{
+  "_": "Voice of each language. Any change here records everything of that language again. garden: 10% slower.",
+  "en": { "engine": "kokoro-82m", "voice": "af_heart", "speed": 0.88, "garden": 0.79, "rev": 1 },
+  "ar": { "engine": "kemetone", "voice": "kemetone", "speed": 0.92, "garden": 0.83, "rev": 1 }
+}

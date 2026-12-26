@@ -1,0 +1,26 @@
+{
+  "_": "written word: IPA, American. Only words the voice must not guess. Several readings: `readings`, the first rule that fits wins. How to add a word: docs/VOICE.md",
+  "words": {
+    "zero": "ˈzɪroʊ", "three": "θriː", "eleven": "ɪˈlɛvən", "twelve": "twɛlv", "thirteen": "ˌθɜːrˈtiːn", "thirty": "ˈθɜːrti", "fourteen": "ˌfɔːrˈtiːn", "forty": "ˈfɔːrti", "fifteen": "ˌfɪfˈtiːn", "fifty": "ˈfɪfti",
+    "sixteen": "ˌsɪksˈtiːn", "sixty": "ˈsɪksti", "seventeen": "ˌsɛvənˈtiːn", "seventy": "ˈsɛvənti", "eighteen": "ˌeɪˈtiːn", "eighty": "ˈeɪti", "nineteen": "ˌnaɪnˈtiːn", "ninety": "ˈnaɪnti",
+    "hundred": "ˈhʌndrəd", "thousand": "ˈθaʊzənd", "million": "ˈmɪljən", "billion": "ˈbɪljən", "plus": "plʌs", "minus": "ˈmaɪnəs", "times": "taɪmz", "divided by": "dɪˈvaɪdɪd baɪ", "equals": "ˈiːkwəlz",
+    "digit": "ˈdɪdʒɪt", "place value": "ˈpleɪs ˌvæljuː", "regroup": "ˌriːˈɡruːp", "regrouping": "ˌriːˈɡruːpɪŋ", "round": "raʊnd", "even": "ˈiːvən", "odd": "ɑːd", "row": "roʊ", "rows": "roʊz", "column": "ˈkɑːləm", "columns": "ˈkɑːləmz",
+    "array": "əˈreɪ", "area model": "ˈɛriə ˌmɑːdəl", "factor": "ˈfæktər", "multiple": "ˈmʌltɪpəl", "prime": "praɪm", "product": "ˈprɑːdəkt", "dividend": "ˈdɪvɪdɛnd", "divisor": "dɪˈvaɪzər", "quotient": "ˈkwoʊʃənt", "remainder": "rɪˈmeɪndər",
+    "sixth": "sɪksθ", "eighth": "eɪtθ", "twelfth": "twɛlfθ", "Fennok": "ˈfɛnoʊk", "addend": "ˈædɛnd", "minuend": "ˈmɪnjuɛnd", "partials": "ˈpɑːrʃəlz"
+  },
+  "readings": {
+    "estimate": [{ "after": "an|the|your|my|our|his|her|this|that|good|better|best|close|first|quick", "ipa": "ˈɛstɪmət" }, { "ipa": "ˈɛstɪmeɪt" }],
+    "estimates": [{ "after": "the|your|our|good|better|two|three", "ipa": "ˈɛstɪməts" }, { "ipa": "ˈɛstɪmeɪts" }],
+    "close": [{ "before": "to|by|enough|together|number|answer|estimate", "ipa": "kloʊs" }, { "after": "how|so|very|is|are|too", "ipa": "kloʊs" }, { "ipa": "kloʊz" }],
+    "use": [{ "after": "the|no|of", "ipa": "juːs" }, { "ipa": "juːz" }],
+    "separate": [{ "before": "the|them|it|into|these|your", "ipa": "ˈsɛpəreɪt" }, { "ipa": "ˈsɛprət" }],
+    "read": [{ "after": "have|has|already|was|were|just", "ipa": "rɛd" }, { "ipa": "riːd" }],
+    "live": [{ "ipa": "lɪv" }], "lead": [{ "ipa": "liːd" }], "minute": [{ "ipa": "ˈmɪnət" }], "object": [{ "ipa": "ˈɑːbdʒɛkt" }], "objects": [{ "ipa": "ˈɑːbdʒɛkts" }]
+  },
+  "stations": {
+    "Alexandria": "ˌælɪɡˈzændriə", "Sidi Gaber": "ˈsiːdi ˈɡaːbir", "Kafr El Dawwar": "kafr iddawˈwaːr", "Damanhour": "damanˈhuːr", "Itay El Baroud": "ʔiˈtaːj ilbaˈruːd", "Kafr El Zayat": "kafr izzajˈjaːt", "Tanta": "ˈtˤantˤa",
+    "Birket El Sab": "ˈbirkit isˈsabʕ", "Quesna": "ʔuˈweːsna", "Banha": "ˈbanha", "Qalyub": "ʔalˈjuːb", "Cairo": "ˈkaɪroʊ", "Giza": "ˈɡiːzə", "El Ayat": "ilʕajˈjaːtˤ", "El Wasta": "ilˈwasˤtˤa", "Beni Suef": "ˈbani sweːf",
+    "Maghagha": "maˈɣaːɣa", "Beni Mazar": "ˈbani maˈzaːr", "Samalut": "samaˈluːtˤ", "Minya": "ˈminja", "Mallawi": "malˈlawi", "Dairut": "dajˈruːtˤ", "Asyut": "ʔasˈjuːtˤ", "Tahta": "ˈtˤahtˤa", "Sohag": "soˈhaːɡ", "Qena": "ˈʔina",
+    "Luxor": "ˈlʌksɔːr", "Aswan": "ʔasˈwaːn"
+  }
+}
