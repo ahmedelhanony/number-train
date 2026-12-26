@@ -23,3 +23,10 @@ The product is "قطر الأرقام / Number Train": a phone app that teaches 
 
 ## Your report
 Write `docs/reports/<area>.md`, at most 120 lines: 1) your brief line by line with done / not done; 2) tests: exact command and the last lines of its real output; 3) screenshots you looked at, with paths and what you fixed after looking; 4) Decisions; 5) Contract requests; 6) what is weak or untested. Your final message to the lead: at most 15 lines with the status, the test numbers, the open problems and the report path.
+
+## Work economically (the owner's usage limit is shared by everybody)
+1. Few, large steps. Write whole files in one go, put several commands in one call, run several checks in one script. Aim for fewer than 60 tool calls for your whole brief.
+2. Read a file once. Read only the parts of the plan your brief names (`grep -n '^#'` then `sed -n`). Never print long output: `| tail -15`, `| head -40`.
+3. Pictures: one contact sheet with many states at a time instead of many single screenshots, at most 1200 px wide. Look, list everything that is wrong, fix it all, look once more. Three rounds are normal, ten are not.
+4. No essays in code comments or reports. No extras outside the brief.
+5. Save your work in files early: if you are stopped, somebody continues from what is on disk. Keep a short `docs/reports/<area>.md` up to date from the first hour (done / next).
