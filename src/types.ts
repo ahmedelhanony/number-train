@@ -277,7 +277,7 @@ export interface ChildState {
   profile: ChildProfile;
   placement: PlacementResult | null;
   /** saved in the middle of the placement game */
-  placementDraft: { state: PlacementState; speed: SpeedMedians; phase: 'gates' | 'speed' } | null;
+  placementDraft: { state: PlacementState; speed: SpeedMedians; phase: 'gates' | 'speed'; /** the whole machine, see src/placement/machine.ts */ run?: unknown } | null;
   attempts: Attempt[];
   cards: Card[];
   doneLessons: LessonId[];

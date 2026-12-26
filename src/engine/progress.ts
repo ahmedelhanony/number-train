@@ -51,6 +51,9 @@ export function nextUp(s: ChildState): NextUp {
 }
 export const nextLesson = (s: ChildState): LessonId | null => { const n = nextUp(s); return n.kind === 'lesson' ? n.lessonId : null; };
 
+/** the grand challenge: after d-7, or at once for a child who passed every gate */
+export const aswanOpen = (s: ChildState): boolean => s.passedStages.includes('d-7') || (s.placement?.passed.includes('d-7') ?? false);
+
 /** after placement, or again when the parent repeats it */
 export function applyPlacement(s: ChildState, result: PlacementResult, now: number): ChildState {
   const before = STAGE_IDS.filter((x) => isBefore(x, result.startStage));

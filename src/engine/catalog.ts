@@ -20,7 +20,7 @@ function fallbackTypes(id: LessonId, written: boolean): QuestionType[] {
   const own = SUPPORT[gameOf.get(id) ?? 'train-race'] ?? [];
   const base: QuestionType[] = worldOf(id) === 'garden' ? ['choose-number', 'match-quantity', 'hear-pick', 'before-after']
     : written ? ['written', 'missing-digit', 'fix-mistake', 'choose-number', 'estimate', 'word-problem']
-    : ['type-answer', 'missing-number', 'choose-number', 'true-false', 'compare', 'match-picture'];
+    : ['type-answer', 'missing-number', 'choose-number', 'true-false', 'compare', 'match-picture', 'match-pairs', 'drag-number'];
   return [...new Set([...own, ...base])];
 }
 export function lessonMeta(id: LessonId): LessonMeta {

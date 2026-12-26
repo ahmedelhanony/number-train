@@ -25,7 +25,7 @@ describe('the parent page', () => {
       const before = many.filter((b) => b.cardId === a.cardId && b.at < a.at).map((b) => b.at);
       return before.length > 0 && dayOf(a.at) - dayOf(Math.max(...before)) >= 8;
     })());
-    expect(answersBehind('retention', many).length).toBeLessThanOrEqual(back.length + many.length);
+    expect(answersBehind('retention', many).map((a) => a.id).sort()).toEqual(back.map((a) => a.id).sort());
     expect(m.topErrors[0]!.errorType).toBe('count-all');
     expect(m.topErrors.map((e) => e.errorType)).not.toContain('other');
   });

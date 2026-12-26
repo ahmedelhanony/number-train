@@ -27,7 +27,8 @@ export function countSkip(answers: { lessonId: LessonId; correct: boolean; first
 
 const trainChoice = (m: LessonMeta, type: QuestionType): TestItem => ({ lessonId: m.id, type, level: type === 'written' ? 6 : 4 });
 const gardenItem = (m: LessonMeta, type: QuestionType): TestItem => ({ lessonId: m.id, type, level: 4 });
-function typedTypes(m: LessonMeta): QuestionType[] {
+function typedTypes(m: LessonMeta & { forced?: boolean }): QuestionType[] {
+  if (m.forced) return m.types;
   if (m.written) return m.types.filter((t) => t === 'written' || t === 'missing-digit');
   const own = m.types.filter((t) => TYPED_TYPES.has(t) && t !== 'written');
   // two typed types are needed so that one type never comes three times in a row
@@ -68,7 +69,7 @@ export function monthlyStages(s: ChildState): StageId[] {
 }
 const each = (rng: Rng, stages: StageId[], per: number): TestItem[] => stages.reduce<TestItem[]>((out, s) => spread(rng, metas([s]), per, per, out), []);
 const fill = (rng: Rng, stages: StageId[], count: number, typed: number, out: TestItem[], types?: QuestionType[]): TestItem[] => {
-  const list = metas(stages).map((m) => (types ? { ...m, types, written: types.includes('written') } : m));
+  const list = metas(stages).map((m) => (types ? { ...m, types, written: types.includes('written'), forced: true } : m));
   return spread(rng, list, count, typed, out);
 };
 
@@ -91,10 +92,10 @@ export function testPlan(kind: TestKind, ref: string, state: ChildState, rng: Rn
     return plan(fill(rng, stages, total - stages.length * 2, 0, each(rng, stages, 2)));
   }
   if (kind === 'world' && ref === 'add-subtract') {
-    const column = fill(rng, ['a-9', 'a-10'], 4, 4, [], ['written']);
-    const rest = each(rng, stagesOfWorld('add-subtract').filter((s) => !WRITTEN_STAGES.has(s)), 2);
-    // the three written stations give their two questions as typed ones, four of the world's set being on paper
-    return plan([...fill(rng, ['a-9', 'a-10', 'a-12'], total - column.length - rest.length, 0, rest, ['word-problem', 'estimate', 'missing-digit']), ...column]);
+    // two from every station; the two column stations give the four written ones
+    const column = ['a-9', 'a-9', 'a-10', 'a-10'].reduce<TestItem[]>((out, s) => fill(rng, [s], 1, 1, out, ['written']), []);
+    const rest = each(rng, stagesOfWorld('add-subtract').filter((s) => s !== 'a-9' && s !== 'a-10' && s !== 'a-12'), 2);
+    return plan([...fill(rng, ['a-12'], 2, 0, rest, ['word-problem', 'estimate', 'missing-digit']), ...column]);
   }
   if (kind === 'world') {
     const tables = fill(rng, ['m-2', 'm-3', 'm-4', 'm-5'], 10, 10, [], ['type-answer', 'missing-number']);

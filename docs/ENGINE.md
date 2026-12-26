@@ -14,7 +14,7 @@ Pure functions: time and randomness come in as arguments. Import from `src/engin
 - `finishTest(state, kind, ref, right, now): { state, passed, note }` once, after the attempts are saved. `note`: `moved-back`, `suggest-skip`, `strengthen`, `return-station`.
 - `countSkip(answers, reactionMs, speedEnabled)` the `right` of a skip test (inside the final time).
 - `finishLesson`, `passStage`, `passWorld`, `openStage` (parent), `setHalfLesson` (understand day done), `addStars`, `starsFor({right,total,helped,beatSelf})`, `raceResult(state, lessonId, perMinute)`, `recordDay`.
-- `lessonStatus(state, id)`: `locked` / `open` / `tested` / `done`. `nextUp(state)`: lesson, stage test, world test, Aswan, finished. `nextLesson`, `currentStage`, `stageIsOpen`.
+- `lessonStatus(state, id)`: `locked` / `open` / `tested` / `done`. `nextUp(state)`: lesson, stage test, world test, Aswan, finished. `aswanOpen(state)`: the challenge may be played. `nextLesson`, `currentStage`, `stageIsOpen`.
 - `strengthening(state, now)`: `{ lessonId, errorType }` or null: cure, then 4 questions of the lesson at levels 2 to 5 (picture first), then a new exit test.
 - `suggestSkip(state)`, `exitRuns(state, lessonId)`, `stageRuns(state, stage, 'stage'|'skip')`, `isMastered(attempts, lessonId, {speedEnabled, reactionMs})`.
 
