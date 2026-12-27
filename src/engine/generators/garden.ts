@@ -4,7 +4,7 @@ import { spec } from '../../shapes/states';
 import { eqLine, numClip, numLine } from '../../speech/clips';
 import { int, pick, shuffle } from '../rng';
 import { finish, GRID, num, ROW, words } from './builder-tools';
-import { bed, fromGarden, gardenNumber, gardenProblem, gardenSum, gardenWrongs, quantity, type GardenOverride, type GardenProblem, type GardenTools, type Thing } from './garden-kit';
+import { bed, fromGarden, gardenNumber, gardenProblem, gardenSum, gardenWrongs, type GardenOverride, type GardenProblem, type GardenTools, type Thing } from './garden-kit';
 import { GARDEN_MAKERS, sortColours } from './garden-kit-makers';
 import { moving } from './kit-pics';
 import { canSay, join, line, step } from './kit-say';
@@ -95,7 +95,8 @@ const queue = (k: number) => spec('beads', { beads: Array.from({ length: k <= 5 
 const places = (k: number): Wrong[] => [w(k - 1, 'stopped-early'), w(k + 1, 'counted-twice'), w((k <= 5 ? 6 : 11) - k, 'wrong-side'), w(k + 2, 'off-by-one'), w(k - 2, 'off-by-one')].filter((x) => +x.value >= 1 && +x.value <= (k <= 5 ? 5 : 10));
 const whichPlace: GardenOverride = (p, t) => (p.n < 1 || p.n > 10 ? null : { prompt: `hidden:${p.n}`, answer: String(p.n), ask: say(t, 'q.garden.place'), show: { shape: queue(p.n) }, widget: ROW, choices: t.choose(String(p.n), places(p.n)), solve: [step(t.ctx, 'how.garden.queue', null, queue(p.n)), { say: numLine(p.n), tokens: [String(p.n)], shape: queue(p.n) }] });
 const findPlace: GardenOverride = (p, t) => {
-  const k = p.n; if (k < 1 || k > 10) return null; const len = k <= 5 ? 5 : 10;
+  /* ten beads are too small inside a choice: the picture choices stop at fifth */
+  const k = p.n, len = 5; if (k < 1 || k > len) return null;
   const wrongs = shuffle(t.ctx.rng, Array.from({ length: len }, (_, i) => i + 1).filter((x) => x !== k)).map((x) => w(x, x === len + 1 - k ? 'wrong-side' : 'off-by-one'));
   const same = (x: number) => spec('beads', { beads: Array.from({ length: len }, () => 0), glow: [x - 1] });
   return { prompt: `hear:${k}`, answer: String(k), ask: say(t, `q.garden.ordinal.${k}`), audioId: say(t, `q.garden.ordinal.${k}`).clips[0]!, show: {}, widget: GRID, choices: t.choose(String(k), wrongs, (v) => picture(same(+v))), solve: [step(t.ctx, 'how.garden.queue', null, same(k)), { say: numLine(k), tokens: [String(k)], shape: same(k) }] };

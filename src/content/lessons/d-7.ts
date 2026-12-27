@@ -59,7 +59,7 @@ export default stage('d-7', { targetMs: 10000 }, [
   },
   {
     id: 'd-7-5', gen: 'fair-share', strategy: 'fair-share', numbers: [rule('/', [6, 90], 3)],
-    args: { forms: ['(a+b+c)/d'], vars: { a: [1, 2], b: [1, 2], c: [1, 2], d: [3, 3] } },
+    args: { forms: ['(a+b+c)/d', '(a+b+c)/d', '(a+b+c)/d', '(a+b+c)/d'], vars: { a: [1, 2], b: [1, 2], c: [1, 2], d: [3, 3] } },
     targetMs: null, types: ['type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'word-problem', 'fix-mistake'],
     mistakes: ['forgot-to-share', 'neighbour-fact', 'left-to-right', 'off-by-one', 'right-line'], terms: ['average', 'sharing', 'sum'],
     youtube: {},

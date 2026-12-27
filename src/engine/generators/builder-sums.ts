@@ -2,7 +2,7 @@
 import type { Choice, ShapeSpec, SolveStep } from '../../types';
 import { eqAnswerLine, eqClip, eqLine } from '../../speech/clips';
 import { int, pick, shuffle } from '../rng';
-import { atOneLook, array, equalParts, equation, moving, parts, shows } from './kit-pics';
+import { atOneLook, array, equalParts, moving, openBar, parts, shows } from './kit-pics';
 import { addWays } from './kit-add';
 import { divWays } from './kit-div';
 import { nearNumbers } from './kit-mistakes';
@@ -16,17 +16,20 @@ const q = (p: Problem) => [...p.sum, '=', '?'];
 const rest = (p: Problem) => p.answer.includes('r');
 const ask = (p: Problem, t: Tools, id: string) => askSum(t.ctx, id, p.op, p.a, p.b);
 
+/** the sum written the easier way, unless that is already the answer: 9 + 1 = 10 */
+const easy = (p: Problem) => (p.easier?.includes(p.answer) ? null : p.easier);
+
 const chooseNumber: Maker = (p, t) => {
   // the finished picture belongs to the worked example, unless the answer is written in it
-  const c = Number(p.answer), first = t.level === 1 && p.easier, shape = first ? [p.after, p.before].find((s) => s && !shows(s, c)) : t.pic ? p.before : null;
+  const c = Number(p.answer), first = t.level === 1 ? easy(p) : null, shape = first ? [p.after, p.before].find((s) => s && !shows(s, c)) : t.pic ? p.before : null;
   return {
     prompt: p.prompt, answer: p.answer, ask: first ? t.say('q.worked') : ask(p, t, 'q.choose-number'), widget: GRID, solve: solution(t.ctx, p),
-    show: { tokens: first ? [...p.sum, '=', ...p.easier!, '=', '?'] : q(p), ...(shape ? { shape } : {}) }, choices: t.choices(p.answer, p.wrongs, t.n, rest(p) ? answerLabel : undefined),
+    show: { tokens: first ? [...p.sum, '=', ...first, '=', '?'] : q(p), ...(shape ? { shape } : {}) }, choices: t.choices(p.answer, p.wrongs, t.n, rest(p) ? answerLabel : undefined),
   };
 };
 const typeAnswer: Maker = (p, t) => {
   // level 5: the first step is written in the sum itself, because a helping picture is hidden from level 4 on
-  const help = t.level === 5 && p.easier && !p.easier.includes(p.answer) ? p.easier : null;
+  const help = t.level === 5 ? easy(p) : null;
   return { prompt: p.prompt, answer: p.answer, ask: help ? t.say('q.type-answer.first') : ask(p, t, 'q.type-answer'), widget: typing(p.answer), solve: solution(t.ctx, p), show: { tokens: help ? [...p.sum, '=', ...help, '=', '?'] : q(p) } };
 };
 const matchPicture: Maker = (p, t) => {
@@ -138,7 +141,9 @@ const fastestWay: Maker = (p, t) => {
 };
 const nextStep: Maker = (p, t) => {
   if (!p.first) return null;
-  const shape = t.level <= 3 || t.level === 5 ? p.before : null, full = p.first.tokens.map((x) => (x === '?' ? p.first!.answer : x));
+  // the first step is a small sum of its own: 47 + 30 = ?
+  const [x, op, y, is, open] = p.first.tokens, own = is === '=' && open === '?' && p.first.tokens.length === 5 && p.before?.shape === 'openLine' ? openBar(op, Number(x), Number(y)) : null;
+  const shape = t.level <= 3 ? own ?? p.before : null, full = p.first.tokens.map((x) => (x === '?' ? p.first!.answer : x));
   return typedOr(t, { prompt: p.prompt, answer: p.first.answer, ask: t.say('q.next-step'), show: { tokens: p.first.tokens, ...(shape ? { shape } : {}) }, solve: [...p.steps.slice(0, Math.max(1, p.steps.length - 1)), finish(t.ctx, full)] }, [...p.slips, ...nearNumbers(+p.first.answer)]);
 };
 

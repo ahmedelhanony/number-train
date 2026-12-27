@@ -4,7 +4,7 @@ import type { ShapeSpec } from '../../types';
 import type { GameStageProps } from '../../games/types';
 import type { ShapeStates } from '../../shapes/states';
 import { AnswerArea } from './AnswerArea';
-import { Ask, LabelView, Pic, Tile, labelOf, usePicture } from './parts';
+import { Ask, LabelView, Pic, Tile, isGarden, labelOf, usePicture } from './parts';
 import { useDrag, useOnce } from './touch';
 import { useTools } from './tools';
 
@@ -61,7 +61,7 @@ function DragTiles(p: GameStageProps) {
     <div className="qs" ref={root}>
       <Ask p={p} alone={!spec} replay={tools.replay} drop values={inPlace ? [last] : undefined} />
       {spec && <div className="qs-mid"><Pic p={p} spec={spec} /></div>}
-      <div className="qs-ans q-drag-tiles" style={{ gridTemplateColumns: `repeat(${q.choices.length}, minmax(0,1fr))` }}>
+      <div className="qs-ans q-drag-tiles" style={{ gridTemplateColumns: `repeat(${isGarden(q) && q.choices.length === 4 ? 2 : q.choices.length}, minmax(0,1fr))` }}>
         {q.choices.map((c) => <Tile key={c.value} className="q-drag" data-choice={c.value} mark={last === c.value && !p.result ? 'tried' : undefined} off={p.busy} style={inPlace && last === c.value ? { visibility: 'hidden' } : undefined} {...drag(c.value)}><LabelView label={labelOf(c)} lang={p.lang} digits={p.digits} /></Tile>)}
       </div>
     </div>

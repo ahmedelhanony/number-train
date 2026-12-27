@@ -44,12 +44,17 @@ export function shows(s: ShapeSpec, n: number): boolean {
   if (s.shape === 'bank' || s.shape === 'column') return (s.shape === 'bank' ? x.counts! : x.result ?? []).slice().reverse().join('') === String(n);
   return s.shape === 'openLine' ? x.points!.includes(n) : s.shape === 'bar' ? x.whole === n || x.diff === n || x.parts!.some((p) => p.v === n) : s.shape === 'box' ? x.total === n || x.cells!.flat().includes(n) : s.shape === 'chunks' ? x.total === n : s.shape === 'house' && (x.whole === n || x.left === n || x.right === n);
 }
+/** the sum as a bar with its answer left open */
+export const openBar = (op: string | null | undefined, a: number, b: number): ShapeSpec | null => (a < 1 || b < 1 ? null : op === '+' ? parts(null, [a, b]) : op === '-' && b < a ? parts(a, [b, null]) : null);
+/** a line with one dot and no jump helps nobody */
+export const isBare = (s: ShapeSpec): boolean => s.shape === 'openLine' && !(s.state as { jumps: Jump[] }).jumps.length && (s.state as { points: number[] }).points.length < 2;
 /** the same picture with the number n left out, or null when it would still be written there */
 export function without(s: ShapeSpec, n: number): ShapeSpec | null {
   if (s.shape === 'equation') return (s.state as { tokens: string[] }).tokens.includes(String(n)) ? null : s;
   if (s.shape !== 'openLine') return shows(s, n) ? null : s;
   const { jumps, points } = s.state as { jumps: Jump[]; points: number[] }, seen = points.filter((p) => p !== n);
-  return seen.length ? spec('openLine', { points: seen, jumps: jumps.filter((j) => j.from !== n && j.to !== n).map((j) => (Math.abs(j.to - j.from) === n ? { from: j.from, to: j.to } : j)) }) : null;
+  const cut = seen.length ? spec('openLine', { points: seen, jumps: jumps.filter((j) => j.from !== n && j.to !== n).map((j) => (Math.abs(j.to - j.from) === n ? { from: j.from, to: j.to } : j)) }) : null;
+  return cut && !isBare(cut) ? cut : null;
 }
 /** a quantity that can be seen at one look */
 export const atOneLook = (n: number): ShapeSpec => (n <= 50 ? wagon(seated(n)) : place(n));

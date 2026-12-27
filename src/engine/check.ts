@@ -17,7 +17,8 @@ export function mistakeOf(prompt: string, answer: string, given: string): string
   return null;
 }
 export function checkAnswer(q: Pick<Question, 'prompt' | 'answer' | 'choices'>, answer: string): { correct: boolean; errorType: string | null } {
-  const v = toLatn(answer).replace(/[\s,\u066C]/g, '');
+  // a comma separates the parts of a list answer such as "1,2,0"; in a single number it is only a thousands mark
+  const v = toLatn(answer).replace(q.answer.includes(',') ? /[\s\u066C]/g : /[\s,\u066C]/g, '');
   if (v === q.answer) return { correct: true, errorType: null };
   const named = q.choices.find((c) => c.value === v)?.errorType;
   return { correct: false, errorType: named ?? mistakeOf(q.prompt, q.answer, v) ?? 'other' };

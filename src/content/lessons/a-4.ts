@@ -4,7 +4,7 @@ import { rule, stage } from './draft';
 export default stage('a-4', { targetMs: 3000, terms: ['subtraction', 'difference', 'minus-sign'] }, [
   {
     id: 'a-4-1', gen: 'by-way', strategy: 'take-extra', args: { way: 'take-extra' }, numbers: [11, 12, 13, 14, 15, 16, 17, 18, 19].flatMap((a) => [rule('-', a, a - 10), rule('-', a, 10)]),
-    types: ['choose-number', 'match-picture', 'type-answer', 'missing-number', 'flash', 'hear-and-type', 'word-problem', 'true-false', 'match-pairs', 'missing-sign'],
+    types: ['choose-number', 'type-answer', 'missing-number', 'flash', 'hear-and-type', 'word-problem', 'true-false', 'match-pairs', 'missing-sign'],
     mistakes: ['wrong-part', 'off-by-one', 'wrong-operation'],
     parent: {
       goal: ['يشيل الآحاد أو العشرة في لحظة', 'Take off the ones or the ten at once'],
@@ -36,7 +36,7 @@ export default stage('a-4', { targetMs: 3000, terms: ['subtraction', 'difference
   },
   {
     id: 'a-4-3', gen: 'by-way', strategy: 'sub-to-ten', args: { way: 'back-to-ten' }, youtube: { ar: ['w0uNDsATZQY'] }, numbers: [rule('-', [11, 18], [2, 9], [2, 9])],
-    types: ['choose-number', 'match-picture', 'type-answer', 'missing-number', 'next-step', 'fix-mistake', 'word-problem', 'hear-and-type', 'order-steps'],
+    types: ['choose-number', 'type-answer', 'missing-number', 'next-step', 'fix-mistake', 'word-problem', 'hear-and-type', 'order-steps'],
     mistakes: ['forgot-to-take-off', 'smaller-from-larger', 'wrong-part'],
     parent: {
       goal: ['يطرح على مرتين: للعشرة، وبعدين الباقي', 'Subtract in two moves: to ten, then the rest'],
@@ -52,7 +52,7 @@ export default stage('a-4', { targetMs: 3000, terms: ['subtraction', 'difference
   },
   {
     id: 'a-4-4', gen: 'by-way', strategy: 'take-from-ten', args: { way: 'take-from-ten' }, youtube: { ar: ['dXYx4ll8gRw'] }, numbers: [rule('-', [11, 17], [3, 9], [2, 9])],
-    types: ['choose-number', 'match-picture', 'type-answer', 'missing-number', 'next-step', 'fix-mistake', 'hear-and-type', 'order-steps', 'true-false'],
+    types: ['choose-number', 'type-answer', 'missing-number', 'next-step', 'fix-mistake', 'hear-and-type', 'order-steps', 'true-false'],
     mistakes: ['lost-extra', 'off-by-one', 'wrong-part'],
     parent: {
       goal: ['يشيل من العشرة مرة واحدة ويضم الباقي', 'Take from the ten at once, then join the rest'],
@@ -78,7 +78,7 @@ export default stage('a-4', { targetMs: 3000, terms: ['subtraction', 'difference
   },
   {
     id: 'a-4-6', gen: 'half-neighbour', strategy: 'half-neighbour', numbers: [6, 7, 8, 9].flatMap((n) => [rule('-', 2 * n, n), rule('-', 2 * n + 1, n), rule('-', 2 * n - 1, n)]),
-    types: ['match-pairs', 'missing-number', 'type-answer', 'choose-number', 'match-picture', 'hear-and-type', 'true-false', 'next-step', 'missing-sign'],
+    types: ['match-pairs', 'missing-number', 'type-answer', 'choose-number', 'hear-and-type', 'true-false', 'next-step', 'missing-sign'],
     mistakes: ['forgot-to-fix', 'off-by-one', 'wrong-operation'],
     parent: {
       goal: ['يطرح من نُص التوأم وجاره', 'Subtract using a half and its neighbor'],
@@ -98,7 +98,7 @@ export default stage('a-4', { targetMs: 3000, terms: ['subtraction', 'difference
   },
   {
     id: 'a-4-8', gen: 'both-ways', strategy: 'stories-twenty', targetMs: null, youtube: { ar: ['61fiv0TkSLM'] }, numbers: [rule('+', [3, 9], [3, 9], [11, 18]), rule('-', [11, 18], [3, 9], [3, 9])],
-    types: ['word-problem', 'build-bar', 'type-answer', 'choose-number', 'missing-number', 'missing-sign', 'fact-family', 'match-picture', 'true-false'],
+    types: ['word-problem', 'build-bar', 'type-answer', 'choose-number', 'missing-number', 'missing-sign', 'fact-family', 'true-false'],
     mistakes: ['wrong-operation', 'off-by-one', 'forgot-to-take-off'],
     parent: {
       goal: ['يحل حكايات «كان ومشي» و«الجزء الناقص» و«الفرق»', 'Solve change, missing part and difference stories'],

@@ -73,7 +73,7 @@ export const SUB: Strategies = {
   /** 80 - 50: like 8 - 5 */
   tens: {
     fits: (a, b) => a >= 20 && a > b && a % unit(a) === 0 && b >= unit(a) && b % unit(a) === 0,
-    build: (w, a, b) => { const u = unit(a); return { first: [`${a / u}-${b / u}=?`, (a - b) / u], label: `${a - b}`, before: leaps([a, a - b], 1), after: leaps([a, a - b]), draw: back, alts: [[a, b - u], [a, b + u], [a + u, b]].filter(([x, y]) => y! > 0 && x! > y!) as [number, number][], wrongs: [[(a - b) / u, 'lost-zero'], [a - b + u, 'neighbour-fact'], [a - b - u, 'neighbour-fact']], steps: [step(w, 'how.sub-tens.1', `${a / u}-${b / u}=${(a - b) / u}`, leaps([a, a - b], 1)), step(w, u === 10 ? 'how.tens.2' : 'how.tens.3', `${a}-${b}=${a - b}`, leaps([a, a - b]))] }; },
+    build: (w, a, b) => { const u = unit(a); return { first: [`${a / u}-${b / u}=?`, (a - b) / u], label: `${a - b}`, before: leaps(b / u <= 4 ? Array.from({ length: b / u + 1 }, (_, i) => a - i * u) : [a], b / u), after: leaps([a, a - b]), draw: back, alts: [[a, b - u], [a, b + u], [a + u, b]].filter(([x, y]) => y! > 0 && x! > y!) as [number, number][], wrongs: [[(a - b) / u, 'lost-zero'], [a - b + u, 'neighbour-fact'], [a - b - u, 'neighbour-fact']], steps: [step(w, 'how.sub-tens.1', `${a / u}-${b / u}=${(a - b) / u}`, leaps([a, a - b], 1)), step(w, u === 10 ? 'how.tens.2' : 'how.tens.3', `${a}-${b}=${a - b}`, leaps([a, a - b]))] }; },
   },
   /** 48 - 5: only the ones change */
   'take-ones': {

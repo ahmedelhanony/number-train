@@ -232,7 +232,7 @@ export const divide: VoiceLines = {
   'praise.big-first': we('حلو إن التوزيع بدأ من الكبير.', 'Nice, you shared the biggest first.'),
   'praise.write-it': we('حلو إن كل حركة اتكتبت في مكانها.', 'Nice, you wrote every move in its place.'),
   'praise.no-pictures': we('حلو إنك افتكرت الخطوات من غير صور.', 'Nice, you kept the steps without pictures.'),
-  'praise.keep-rest': we('حلو إن الباقي اتكتب ومتنسيش.', 'Nice, you wrote the remainder down.'),
+  'praise.keep-rest': we('حلو إن الباقي اتكتب وما اتنسيش.', 'Nice, you wrote the remainder down.'),
   'praise.keep-going': we('حلو إنك كمّلت خانة ورا خانة.', 'Nice, you went on place by place.'),
   'praise.open-train': we('حلو إن القطر الصغير اتفك عربيات.', 'Nice, you opened the train into wagons.'),
   'praise.zero-middle': we('حلو إن الصفر حرس مكانه.', 'Nice, the zero guarded its place.'),

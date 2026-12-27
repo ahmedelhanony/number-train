@@ -3,7 +3,7 @@ import './widgets.css';
 import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import type { Choice, Digits, Label, Lang, Question, QuestionType, ShapeSpec } from '../../types';
 import type { GameStageProps } from '../../games/types';
-import type { CritterKind, ThingKind } from '../../shapes/states';
+import type { CritterKind, ShapeStates, ThingKind } from '../../shapes/states';
 import { critter, flower, thing } from '../../art';
 import { PrimItems } from '../../shapes/PrimSvg';
 import { ShapeView } from '../../shapes/ShapeView';
@@ -45,7 +45,8 @@ function rows(tokens: string[], values: string[]): number[][] {
   let q = 0; const w = tokens.map((t) => em(t, t === '?' ? values[q++] : '')), all = tokens.map((_, i) => i);
   if (w.reduce((a, b) => a + b, 0) * 36 <= 345) return [all];
   const width = (a: number, b: number) => w.slice(a, b).reduce((x, y) => x + y, 0);
-  const cuts = all.slice(1).filter((i) => !/^[\d?(]/.test(tokens[i]!) && tokens[i] !== ')');
+  // a sign may start the second row, a comma never does: it stays with its number
+  const cuts = all.slice(1).filter((i) => tokens[i - 1] === ',' || (!/^[\d?(,)]/.test(tokens[i]!)));
   if (!cuts.length) return [all];
   const cut = cuts.reduce((a, b) => (Math.max(width(0, b), width(b, w.length)) < Math.max(width(0, a), width(a, w.length)) ? b : a));
   return [all.slice(0, cut), all.slice(cut)];
@@ -102,7 +103,8 @@ export function LabelView({ label, lang, digits, size = 36, motion = false }: { 
     case 'sign': return <span className="num q-sign-label" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: size * 1.2 }}>{SIGN[label.v] ?? label.v}</span>;
     case 'text': return label.v[lang].length <= 14 && !/\d/.test(label.v[lang]) ? <Fit max={Math.min(size, 28)}><b className="q-text-label">{label.v[lang]}</b></Fit> : <span className="q-text-label" style={{ fontSize: Math.min(size, label.v[lang].length > 34 ? 20 : label.v[lang].length > 16 ? 22 : 26) }}><Words text={label.v[lang]} digits={digits} /></span>;
     case 'eq': return <Fit max={size}><span className="equation" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: '1em' }}>{label.tokens.map((t, i) => <span key={i} className={t === '?' ? 'q-mini-slot' : undefined}>{t === '?' ? '\u00A0' : /\d/.test(t) ? digitsOf(t, digits) : SIGN[t] ?? t}</span>)}</span></Fit>;
-    case 'shape': return <ShapeBox spec={label.v} lang={lang} digits={digits} motion={motion} />;
+    // one single thing fills its place; the counting field would draw it small in a corner
+    case 'shape': { const one = label.v.shape === 'scatter' ? (label.v.state as ShapeStates['scatter']) : null; return one?.n === 1 ? <span className="q-shape-box q-one"><Art kind={one.kind} size={92} /></span> : <ShapeBox spec={label.v} lang={lang} digits={digits} motion={motion} />; }
     case 'sound': return <span className="q-text-label"><Icon name="sound" size={34} /></span>;
   }
 }

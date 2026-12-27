@@ -1,4 +1,42 @@
 /** Screen words of this area. Keys start with "placement." */
 import type { UiTexts } from './types';
 
-export const placement: UiTexts = {};
+export const placement: UiTexts = {
+  'placement.title': { ar: 'تذكرة السفر', en: 'Travel ticket' },
+  'placement.intro': { ar: 'عايزين نعرف نركب من فين', en: "Let's find where to get on" },
+  'placement.resume': { ar: 'نكمّل من مكان ما وقفنا', en: "Let's go on from where we stopped" },
+  'placement.go': { ar: 'يلا', en: "Let's go" },
+  'placement.on': { ar: 'نكمّل', en: 'Go on' },
+  'placement.rest': { ar: 'استراحة صغيرة', en: 'A little rest' },
+  'placement.stretch': { ar: { m: 'مدّ إيدك لفوق', f: 'مدّي إيدك لفوق' }, en: 'Stretch up high' },
+  'placement.punched': { ar: 'خروم التذكرة', en: 'Ticket punches' },
+  'placement.copy': { ar: { m: 'دوس على نفس الرقم', f: 'دوسي على نفس الرقم' }, en: 'Touch the same number' },
+  'placement.copyAt': { ar: '{n} من {total}', en: '{n} of {total}' },
+  'placement.done': { ar: 'تذكرتك جاهزة', en: 'Your ticket is ready' },
+  'placement.from': { ar: 'هنركب من', en: 'We get on at' },
+  'placement.fromGarden': { ar: 'هنبدأ من', en: 'We start at' },
+  'placement.ride': { ar: 'يلا نركب', en: 'All aboard' },
+  'placement.hand': { ar: 'إدّي الموبايل لماما أو بابا', en: 'Give the phone to Mom or Dad' },
+  'placement.parent': { ar: 'ولي الأمر يشوف النتيجة', en: 'Parent: see the result' },
+
+  'placement.result': { ar: 'نقطة البداية لـ {name}', en: 'Where {name} starts' },
+  'placement.station': { ar: 'محطة {n} من ٣٦', en: 'Station {n} of 36' },
+  'placement.why': { ar: 'ليه من هنا؟', en: 'Why here?' },
+  'placement.why.frontier': { ar: 'دي أول محطة لسه ما عدّاهاش في الأسئلة.', en: 'This is the first station not passed yet.' },
+  'placement.why.slow': { ar: 'صح بس بطيء في {group}. نقوّي السرعة الأول وبعدين نعدّي اللي معروف.', en: 'Right but slow in {group}. We build speed first, then skip what is known.' },
+  'placement.why.choice': { ar: 'إنت اللي اخترت المحطة دي.', en: 'You chose this station.' },
+  'placement.why.all': { ar: 'عدّى كل الأسئلة. يبدأ من آخر محطة، والتحدي الشامل مفتوح.', en: 'Every question passed. Start at the last station. The grand challenge is open.' },
+  'placement.knows': { ar: 'بيعرف', en: 'Already knows' },
+  'placement.knowsNone': { ar: 'بنبدأ الرحلة من أولها.', en: 'We start from the very beginning.' },
+  'placement.missing': { ar: 'اللي جاي يتعلّمه', en: 'Still to learn' },
+  'placement.speed': { ar: 'السرعة', en: 'Speed' },
+  'placement.speedNone': { ar: 'السرعة ما اتقاستش المرة دي.', en: 'Speed was not measured this time.' },
+  'placement.fast': { ar: 'سريع', en: 'Fast' },
+  'placement.middle': { ar: 'متوسط', en: 'Medium' },
+  'placement.slow': { ar: 'بطيء', en: 'Slow' },
+  'placement.asked': { ar: 'عدد الأسئلة: {n}', en: 'Questions asked: {n}' },
+  'placement.accept': { ar: 'موافق', en: 'Accept' },
+  'placement.earlier': { ar: 'رجّع محطة', en: 'One back' },
+  'placement.later': { ar: 'قدّم محطة', en: 'One ahead' },
+  'placement.again': { ar: 'نعيد بأرقام تانية', en: 'Repeat with new numbers' },
+};

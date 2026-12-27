@@ -78,7 +78,7 @@ export const secret: Generators = {
   /** check a product by the digit sums of its parts */
   'casting-nines': fromProblem((ctx) => {
     const { a, b } = pair(ctx, (x, y) => x % 10 > 0 && y % 10 > 0), c = a * b, [t, u] = [b - (b % 10), b % 10];
-    return trick(ctx, '*', a, b, `${a * t}+${a * u}`, `${a * t}+${a}*${u - (u > 1 ? 1 : 0)}+${a * (u > 1 ? 1 : 0)}`, {
+    return trick(ctx, '*', a, b, `${a * t}+${a * u}`, u > 1 ? join([a * t, ...Array<number>(u).fill(a)]) : `${a * t}+${a - 1}+1`, {
       before: box(byPlace(a), byPlace(b), byPlace(b).map((d) => byPlace(a).map((x) => x * d))), wrongs: [[c + 10, 'off-by-ten'], [c + 1, 'off-by-one'], [c - 100, 'forgot-carry']],
       steps: [step(ctx, 'how.nines.1'), step(ctx, 'how.nines.2', `${root(a)}*${root(b)}=${root(a) * root(b)}`), step(ctx, 'how.nines.3'), step(ctx, 'how.add-parts', `${a * t}+${a * u}=${c}`)],
     });

@@ -2,6 +2,7 @@
 import type { ShapeSpec, SolveStep } from '../../types';
 import { cardOf, lessonCardId } from '../facts';
 import { wrongsOf } from './kit-mistakes';
+import { isBare, openBar } from './kit-pics';
 import { tokensOf } from './kit-say';
 import type { GenCtx, Op, Problem, Way, Wrong } from './types';
 
@@ -37,7 +38,7 @@ export function problem(ctx: Pick<GenCtx, 'lesson'>, d: Draft): Problem {
   return {
     op: d.more?.length || d.sum ? null : op, a, b, way: d.way, sum, prompt, answer,
     cardId: d.cardId ?? (op && !d.more?.length && !d.sum ? cardOf(op, a, b) : null) ?? lessonCardId(ctx.lesson.id),
-    easier, first, slips: named(d.slips), steps: d.steps, before: d.before ?? null, after: d.after ?? d.before ?? null, draw: d.draw ?? null, alts: alts.filter(([x, y]) => x >= 1 && y >= 1 && Number.isInteger(y)),
+    easier, first, slips: named(d.slips), steps: d.steps, before: (d.before && isBare(d.before) ? openBar(d.op, a, b) : d.before) ?? null, after: d.after ?? d.before ?? null, draw: d.draw ?? null, alts: alts.filter(([x, y]) => x >= 1 && y >= 1 && Number.isInteger(y)),
     wrongs: [...named(d.wrongs), ...auto], ways: (d.ways ?? []).map(([id, t]): Way => ({ id, tokens: tokensOf(t) })),
     number: d.number ?? Number(answer.split('r')[0]), written: d.written ?? false, more: d.more ?? [], box: d.box ?? null, jump: d.jump ?? null, roundTo: d.roundTo ?? null, main: d.main ?? null,
   };

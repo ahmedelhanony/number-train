@@ -1,0 +1,25 @@
+4s lesson make-question L4 make:10:+
+5s lesson true-false L4 3+10=13
+7s together choose-number L1 8+7
+8s together choose-number L1 8+3
+10s together choose-number L1 8+5
+11s together choose-number L1 8+9
+16s came back to the same question: true
+16s practice choose-number L2 8+9
+20s practice choose-number L2 8+5
+21s practice choose-number L2 8+4
+23s practice choose-number L3 8+8
+24s practice choose-number L3 8+7
+26s practice choose-number L4 8+6
+27s practice choose-number L4 8+3
+28s practice type-answer L5 8+4
+93s practice word-problem L3 8+3
+94s practice word-problem L5 8+9
+96s practice missing-number L4 8+?=14
+97s practice word-problem L4 8+8
+98s practice type-answer L5 8+9
+98s practice next-step L6 8+3
+99s practice hear-and-type L6 8+4
+100s practice word-problem L6 8+5
+104s a-3-3 en-latn: route train, done a-3-3, stars {"a-3-3":2}, best {"a-3-3":133}, tickets 2, cards 11, attempts learn 16, speed 133, apply 2, exit 6
+
