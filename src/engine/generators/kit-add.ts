@@ -10,7 +10,9 @@ const unit = (n: number) => 10 ** (String(n).length - 1);
 /** 230 -> [200, 30] */
 export const byPlace = (n: number): number[] => String(n).split('').map((d, i, all) => +d * 10 ** (all.length - 1 - i)).filter((x) => x > 0);
 const seats = (a: number, b: number) => (a >= 1 && a <= 10 && b >= 1 && b <= 10 ? wagon([a], b) : null);
-const jumpsFrom = (a: number, b: number) => (b > 0 ? leaps([a, ...byPlace(b).map((_, i, all) => a + all.slice(0, i + 1).reduce((x, y) => x + y, 0))], 1) : null);
+const jumpsFrom = (a: number, b: number) => (b > 0 ? leaps([a, ...byPlace(b).map((_, i, all) => a + all.slice(0, i + 1).reduce((x, y) => x + y, 0))]) : null);
+/** 47 + 30: 47, 57, 67, 77 */
+const tenByTen = (a: number, b: number) => { const u = unit(b); return Array.from({ length: b / u + 1 }, (_, i) => a + i * u); };
 const round = (n: number) => n % 10 === 0;
 
 export const ADD: Strategies = {
@@ -87,19 +89,19 @@ export const ADD: Strategies = {
   'cross-ten': {
     fits: (a, b) => { const u = round(a) && round(b) ? 10 : 1, x = a / u, y = b / u; return x > 5 && y < 10 && (x % 10) + y > 10 && x % 10 > 0; },
     build: (w, a, b) => { const u = round(a) && round(b) ? 10 : 1, top = Math.ceil(a / u / 10) * 10 * u, need = top - a, rest = b - need; return {
-      easier: `${top}+${rest}`, label: `${a}+${need}+${rest}`, before: leaps([a, top, a + b], 1), after: leaps([a, top, a + b]), draw: jumpsFrom, alts: [[a, b - u], [a, b + u], [a - u, b], [a + u, b]], slips: [[b, 'forgot-to-take-off'], [need, 'wrong-part']], wrongs: [[top + b, 'forgot-to-take-off']],
+      easier: `${top}+${rest}`, label: `${a}+${need}+${rest}`, before: leaps([a, top, a + b], 2), after: leaps([a, top, a + b]), draw: jumpsFrom, alts: [[a, b - u], [a, b + u], [a - u, b], [a + u, b]], slips: [[b, 'forgot-to-take-off'], [need, 'wrong-part']], wrongs: [[top + b, 'forgot-to-take-off']],
       steps: [step(w, u === 1 ? 'how.cross-ten.1' : 'how.cross-ten.100', `${b}=${need}+${rest}`, leaps([a, top], 1)), step(w, 'how.cross-ten.2', `${a}+${need}=${top}`, leaps([a, top])), step(w, 'how.cross-ten.3', `${top}+${rest}=${a + b}`, leaps([a, top, a + b]))],
     }; },
   },
   /** 47 + 30: only the tens change */
   'add-tens': {
     fits: (a, b) => a > 10 && !round(a) && round(b) && b > 0 && a + b < 1000,
-    build: (w, a, b) => { const o = a % 10, t = a - o; return { easier: `${t + b}+${o}`, hole: 0, before: jumpsFrom(a, b), after: leaps([a, a + b]), draw: jumpsFrom, alts: [[a, b - 10], [a, b + 10], [a - 10, b], [a + 10, b]], slips: [[t, 'wrong-part'], [t + b + 10, 'off-by-ten']], wrongs: [[a + b / 10, 'wrong-place'], [a + b + 10, 'off-by-ten']], steps: [step(w, 'how.add-tens.1', `${t}+${b}=${t + b}`, leaps([a, a + b], 1)), step(w, 'how.add-tens.2', `${t + b}+${o}=${a + b}`, leaps([a, a + b]))] }; },
+    build: (w, a, b) => { const o = a % 10, t = a - o; return { easier: `${t + b}+${o}`, hole: 0, before: b / unit(b) <= 4 ? leaps(tenByTen(a, b), b / unit(b)) : parts(null, [a, b]), after: b / unit(b) <= 4 ? leaps(tenByTen(a, b)) : leaps([a, a + b]), draw: jumpsFrom, alts: [[a, b - 10], [a, b + 10], [a - 10, b], [a + 10, b]], slips: [[t, 'wrong-part'], [t + b + 10, 'off-by-ten']], wrongs: [[a + b / 10, 'wrong-place'], [a + b + 10, 'off-by-ten']], steps: [step(w, 'how.add-tens.1', `${t}+${b}=${t + b}`, leaps([a, a + b], 1)), step(w, 'how.add-tens.2', `${t + b}+${o}=${a + b}`, leaps([a, a + b]))] }; },
   },
   /** 47 + 29 = 47 + 30 - 1 */
   'round-fix': {
     fits: (a, b) => a > 10 && b > 10 && b % 10 >= 7 && a + ten(b) < 1000,
-    build: (w, a, b) => { const t = ten(b), d = t - b; return { easier: `${a}+${t}-${d}`, hole: 4, before: leaps([a, a + t, a + b], 1), after: leaps([a, a + t, a + b]), draw: jumpsFrom, slips: [[d + 1, 'off-by-one'], [b % 10, 'wrong-part']], wrongs: [[a + t, 'forgot-to-fix'], [a + t + d, 'fixed-wrong-way']], steps: [step(w, 'how.round-fix.0', `${b}=${t}-${d}`, null), step(w, 'how.round-fix.1', `${a}+${t}=${a + t}`, leaps([a, a + t])), step(w, 'how.round-fix.2', `${a + t}-${d}=${a + b}`, leaps([a, a + t, a + b]))] }; },
+    build: (w, a, b) => { const t = ten(b), d = t - b; return { easier: `${a}+${t}-${d}`, hole: 4, before: leaps([a, a + t, a + b], 2), after: leaps([a, a + t, a + b]), draw: jumpsFrom, slips: [[d + 1, 'off-by-one'], [b % 10, 'wrong-part']], wrongs: [[a + t, 'forgot-to-fix'], [a + t + d, 'fixed-wrong-way']], steps: [step(w, 'how.round-fix.0', `${b}=${t}-${d}`, null), step(w, 'how.round-fix.1', `${a}+${t}=${a + t}`, leaps([a, a + t])), step(w, 'how.round-fix.2', `${a + t}-${d}=${a + b}`, leaps([a, a + t, a + b]))] }; },
   },
   /** 48 + 35 = 50 + 33 */
   'move-across': {
@@ -122,7 +124,7 @@ export const ADD: Strategies = {
   jumps: {
     fits: (a, b) => a > 10 && b > 10 && b < 100 && !round(b),
     build: (w, a, b) => { const o = b % 10, t = b - o, m = a + t, c = a + b, cross = (m % 10) + o > 10, up = ten(m); return {
-      easier: `${m}+${o}`, hole: 0, label: cross ? `${a}+${t}+${up - m}+${c - up}` : `${a}+${t}+${o}`, before: leaps([a, m, c], 1), after: leaps([a, m, c]), draw: jumpsFrom, slips: [[m - 10, 'off-by-ten'], [t, 'wrong-part']],
+      easier: `${m}+${o}`, hole: 0, label: cross ? `${a}+${t}+${up - m}+${c - up}` : `${a}+${t}+${o}`, before: leaps([a, m, c], 2), after: leaps([a, m, c]), draw: jumpsFrom, slips: [[m - 10, 'off-by-ten'], [t, 'wrong-part']],
       steps: [step(w, 'how.jumps.0', `${b}=${t}+${o}`, leaps([a, m, c], 1)), step(w, 'how.jumps.1', `${a}+${t}=${m}`, leaps([a, m])), step(w, 'how.jumps.2', `${m}+${o}=${c}`, leaps([a, m, c]))],
     }; },
   },

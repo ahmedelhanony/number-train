@@ -43,7 +43,7 @@ function Joins({ n, digits }: { n: number; digits: 'arab' | 'latn' }) {
   const car = wagonBody(4);
   const wagon = (x: number, fresh: boolean) => <g transform={`translate(${x} 0)`}><g className={fresh ? 'q-new' : ''}><PrimItems items={car.items} />{fresh && <><circle cx={car.w / 2} cy={-50} r={21} fill="var(--sun)" stroke="var(--ink)" strokeWidth={3} /><text x={car.w / 2} y={-48} textAnchor="middle" dominantBaseline="central" fontFamily="var(--num)" fontWeight={700} fontSize={28} fill="var(--ink)">{digitsOf(n, digits)}</text></>}</g></g>;
   const w = 92 + (car.w + 6) * 2;
-  return <div className="q-joins"><svg viewBox={`0 -112 ${w} 114`} width="100%" height={136} aria-hidden="true"><g><PrimItems items={engine()} /></g>{wagon(92, false)}{wagon(92 + car.w + 6, true)}</svg></div>;
+  return <svg className="q-joins" viewBox={`-6 -116 ${w + 12} 124`} preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d={`M-600 3H${w + 600}`} stroke="var(--ink)" strokeWidth={5} /><PrimItems items={engine()} />{wagon(92, false)}{wagon(92 + car.w + 6, true)}</svg>;
 }
 /** the numbers this lesson planted, or the animal that moved in */
 function Grown({ s, lessonId, digits }: { s: ChildState; lessonId: string; digits: 'arab' | 'latn' }) {

@@ -82,7 +82,7 @@ export const MUL: Strategies = {
   /** 3 jumps of 4 */
   skip: {
     fits: (a, b) => a >= 2 && a <= 10 && b >= 2 && b <= 10,
-    build: (w, a, b) => { const stops = Array.from({ length: a + 1 }, (_, i) => i * b); return { easier: `${b * (a - 1)}+${b}`, before: leaps(stops, 1), after: leaps(stops), draw: (x, y) => (x <= 10 ? leaps(Array.from({ length: x + 1 }, (_, i) => i * y), 1) : null), alts: near(a, b), slips: [[a, 'wrong-group']], steps: [step(w, 'how.skip.1', null, leaps(stops, 1)), step(w, 'how.skip.2', `${b * (a - 1)}+${b}=${a * b}`, leaps(stops))] }; },
+    build: (w, a, b) => { const stops = Array.from({ length: a + 1 }, (_, i) => i * b); return { easier: `${b * (a - 1)}+${b}`, before: leaps(stops, a), after: leaps(stops), draw: (x, y) => (x <= 10 ? leaps(Array.from({ length: x + 1 }, (_, i) => i * y)) : null), alts: near(a, b), slips: [[a, 'wrong-group']], steps: [step(w, 'how.skip.1', null, leaps(stops, 1)), step(w, 'how.skip.2', `${b * (a - 1)}+${b}=${a * b}`, leaps(stops))] }; },
   },
   /** 3 rows of 5 = 5 rows of 3 */
   turn: {

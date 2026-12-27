@@ -3,6 +3,7 @@ import type { Lesson, NumberRule } from '../../types';
 import { cardOf, numberCardId } from '../facts';
 import { longDivision } from '../division';
 import { int, pick } from '../rng';
+import { canSay, canSayNumber, heardOf } from './kit-say';
 import type { GenCtx, Op } from './types';
 
 export interface Nums { op: NumberRule['op']; a: number; b: number }
@@ -64,12 +65,21 @@ const cardFor = (n: Nums): string | null => (isOp(n.op) ? cardOf(n.op, n.a, n.b)
 /** rules for this help level: `gen.args.later` joins from level 4 */
 export const rulesOf = (lesson: Lesson, level: number): NumberRule[] => [...lesson.numbers, ...(level >= 4 ? ((lesson.gen.args?.later as NumberRule[] | undefined) ?? []) : [])];
 
+/** what this question has to say aloud: only recorded sums or numbers will do */
+function spoken(ctx: GenCtx): ((n: Nums) => boolean) | null {
+  if (ctx.type === 'hear-and-type') return (n) => isOp(n.op) && canSay(ctx, n.op, n.a, n.b);
+  return ctx.type === 'hear-big' || ctx.type === 'read-big' || ctx.lesson.gen.args?.main === 'hear-big' ? (n) => !isOp(n.op) && canSayNumber(ctx, n.a) : null;
+}
+/** the lesson's own heard list as numbers, for ranges too big to search */
+const heardNums = (ctx: GenCtx, rules: NumberRule[]): Nums[] => heardOf(ctx).flatMap((h): Nums[] => { const m = h.match(/^(\d+)(?:([+\-*/])(\d+))?$/); return m ? rules.filter((r) => (m[2] ? r.op === m[2] : !isOp(r.op)) && fitsRule(r, +m[1]!, +(m[3] ?? 0))).slice(0, 1).map((r) => ({ op: r.op, a: +m[1]!, b: +(m[3] ?? 0) })) : []; });
+
 /** One pair of numbers of this lesson. Only `op`s in `ops` when given; `ok` can refuse more. */
 export function numbers(ctx: GenCtx, opt: { ops?: string; ok?: (n: Nums) => boolean } = {}): Nums {
   const rules = rulesOf(ctx.lesson, ctx.level).filter((r) => !opt.ops || opt.ops.includes(r.op));
   if (!rules.length) throw new Error(`Lesson ${ctx.lesson.id}: "numbers" has no rule for ${opt.ops}`);
   const used = new Set(ctx.avoid ?? []); for (const p of ctx.avoid ?? []) { const s = sumOfPrompt(p); if (s) used.add(s); }
-  const ok = opt.ok ?? (() => true), fresh = (n: Nums) => !used.has(`${n.a}${n.op}${n.b}`) && !used.has(cardFor(n) ?? '-');
+  const aloud = spoken(ctx), ok = (n: Nums) => (opt.ok?.(n) ?? true), fresh = (n: Nums) => !used.has(`${n.a}${n.op}${n.b}`) && !used.has(cardFor(n) ?? '-');
+  if (aloud) { const known = rules.flatMap((r) => allOf(r) ?? []).filter(aloud), list = [...known, ...heardNums(ctx, rules).filter((n) => !known.some((k) => k.op === n.op && k.a === n.a && k.b === n.b))].filter(ok), some = list.filter(fresh); if (list.length) return pick(ctx.rng, some.length ? some : list); }
   const small = rules.map(allOf);
   if (small.every((x) => x !== null)) {
     const all = small.map((list) => list!.filter(ok)), some = all.map((list) => list.filter(fresh)).filter((l) => l.length), use = some.length ? some : all.filter((l) => l.length);

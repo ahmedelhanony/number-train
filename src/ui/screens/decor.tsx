@@ -9,7 +9,7 @@ import { tongue, useApp, useChild } from '../../app/store';
 import { counted } from '../../app/words';
 import { decor } from '../../art';
 import { t } from '../../i18n';
-import { digitsOf, Icon, Pic, PrimCanvas, Screen, toast, Txt, useOnOpen, useSize } from '../kit';
+import { digitsOf, Icon, Pic, PrimCanvas, Screen, toast, useOnOpen, useSize } from '../kit';
 import { backdrop } from '../../art';
 import { currentStage } from '../../engine';
 import type { Prim } from '../../shapes/prims';
@@ -29,7 +29,7 @@ export default function Decor({ params: { childId } }: { params: Routes['decor']
   };
   const train = myTrain(s.decor.filter((d) => !d.endsWith('~')), false, isFinished(s)), here = currentStage(s) ?? 'aswan', wide = Math.min(size.w * 0.8, 340);
   return (
-    <Screen name="decor" who={who} title={t(who, 'app.train.decor')} onBack={() => goHome(childId)} end={<span className="purse"><Icon name="ticket" /><Txt>{counted(who, 'ticket', s.tickets)}</Txt></span>}>
+    <Screen name="decor" who={who} title={t(who, 'app.train.decor')} onBack={() => goHome(childId)} end={<span className="purse" role="img" aria-label={counted(who, 'ticket', s.tickets)}><Icon name="ticket" size={32} /><b className="num">{digitsOf(s.tickets, who.digits)}</b></span>}>
       <div className="show" ref={box} aria-hidden="true">
         {size.w > 0 && <PrimCanvas items={backdrop(here, size.w, size.h)} w={size.w} h={size.h} />}
         {!garden && size.w > 0 && <div className="show-rail"><PrimCanvas items={rail(size.w)} w={size.w} h={30} /></div>}

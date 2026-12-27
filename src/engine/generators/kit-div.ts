@@ -53,12 +53,12 @@ export const DIV: Strategies = {
   /** 12 - 3 - 3 - 3 - 3 */
   'jump-back': {
     fits: (a, b) => exact(a, b) && a > 0 && a / b >= 2 && a / b <= 10,
-    build: (w, a, b) => { const stops = Array.from({ length: a / b + 1 }, (_, i) => a - i * b); return { first: [`${a}-${b}=?`, a - b], label: `${a}${`-${b}`.repeat(a / b)}`, before: leaps(stops, 1), after: leaps(stops), draw: (x, y) => (exact(x, y) && x / y <= 10 ? leaps(Array.from({ length: x / y + 1 }, (_, i) => x - i * y), 1) : null), steps: [step(w, 'how.jump-back.1', `${a}-${b}=${a - b}`, leaps(stops, 2)), step(w, 'how.jump-back.2', `${a / b}*${b}=${a}`, leaps(stops))] }; },
+    build: (w, a, b) => { const stops = Array.from({ length: a / b + 1 }, (_, i) => a - i * b); return { first: [`${a}-${b}=?`, a - b], label: `${a}${`-${b}`.repeat(a / b)}`, before: leaps(stops), after: leaps(stops), draw: (x, y) => (exact(x, y) && x / y <= 10 ? leaps(Array.from({ length: x / y + 1 }, (_, i) => x - i * y)) : null), steps: [step(w, 'how.jump-back.1', `${a}-${b}=${a - b}`, leaps(stops, 2)), step(w, 'how.jump-back.2', `${a / b}*${b}=${a}`, leaps(stops))] }; },
   },
   /** 17 / 5: 15 is the nearest, 2 left */
   remainder: {
     fits: (a, b) => b >= 2 && b <= 12 && a >= b && a % b > 0 && a / b < 13,
-    build: (w, a, b) => { const q = Math.floor(a / b), r = a % b; return { first: [`${b}*?=${b * q}`, q], before: waiting(a, b) ?? leaps([b * q, a], 1), after: a <= 40 ? seatsOf(q, b, r) : leaps([b * q, a]), draw: (x, y) => (x <= 40 && y <= 10 ? seatsOf(Math.floor(x / y), y, x % y) : null), slips: [[q + 1, 'multiple-too-big'], [q - 1, 'remainder-too-big']], steps: [step(w, 'how.remainder.1', `${b}*${q}=${b * q}`, a <= 40 ? seatsOf(q, b, r) : leaps([0, b * q])), step(w, 'how.remainder.2', `${a}-${b * q}=${r}`, a <= 40 ? seatsOf(q, b, r) : leaps([b * q, a]))] }; },
+    build: (w, a, b) => { const q = Math.floor(a / b), r = a % b; return { first: [`${b}*?=${b * q}`, q], before: waiting(a, b), after: a <= 40 ? seatsOf(q, b, r) : leaps([b * q, a]), draw: (x, y) => (x <= 40 && y <= 10 ? seatsOf(Math.floor(x / y), y, x % y) : null), slips: [[q + 1, 'multiple-too-big'], [q - 1, 'remainder-too-big']], steps: [step(w, 'how.remainder.1', `${b}*${q}=${b * q}`, a <= 40 ? seatsOf(q, b, r) : leaps([0, b * q])), step(w, 'how.remainder.2', `${a}-${b * q}=${r}`, a <= 40 ? seatsOf(q, b, r) : leaps([b * q, a]))] }; },
   },
   /** 4500 / 100: every digit moves down */
   'place-shift': {

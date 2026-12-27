@@ -41,9 +41,9 @@ export interface Piece {
   yard: { top: number; rows: number; x0: number; x1: number } | null;
 }
 export const ROW = 101;
-/** `here`: the child's train stands there, so there is more room over the platform. `rows`: lines of wagons under an open station. */
-export function piece(i: number, here: boolean, rows: number, foot: boolean): Piece {
-  const top = i === 0 ? SEA : 0, a = LINE[i]!, b = LINE[i + 1]!, rail = top + (here ? 256 : rows || foot ? 182 : 160), middle = b + (a - b) * (Math.abs(a - b) > 150 ? 0.46 : 0.36);
+/** `here`: the child's train stands there, so there is more room over the platform. `rows`: lines of wagons under an open station. `lines`: lines of its topic on the sign. */
+export function piece(i: number, here: boolean, rows: number, foot: boolean, lines: number): Piece {
+  const top = i === 0 ? SEA : 0, a = LINE[i]!, b = LINE[i + 1]!, rail = top + (rows || foot ? 122 + lines * 27 + (here ? 112 : 34) : here ? 224 : 160), middle = b + (a - b) * (Math.abs(a - b) > 150 ? 0.46 : 0.36);
   const yard = rows || foot ? { top: rail + 26, rows, ...(b < 195 ? { x0: 40, x1: 384 } : { x0: 6, x1: 350 }) } : null;
   return { i, id: STATIONS[i]!, h: rail + 34 + (yard ? rows * ROW + (foot ? 78 : 0) + 34 : 0) + (BRIDGE.has(i) ? CROSS : 0) + (i === 27 ? 60 : 0), rail, platform: [Math.min(a, b), Math.max(a, b)], middle, sign: top + 92, right: b > a, yard };
 }

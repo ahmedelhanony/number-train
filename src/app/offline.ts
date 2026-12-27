@@ -45,10 +45,12 @@ export async function removeStage(p: Pick<ChildProfile, 'lang' | 'digits'>, stag
   const pack = await stagePack(p, stage), store = await caches.open(MEDIA); await Promise.all(pack.urls.map((u) => store.delete(u))); const { [pack.key]: _gone, ...rest } = kept(); keep(rest);
 }
 async function makeRoom(bytes: number, not: string): Promise<boolean> {
-  const { used, all } = await storageUse(); let free = all - used; if (!all || free > bytes * 1.1) return true;
+  // asked again after every removal: only the browser knows how much came free
+  const enough = async () => { const { used, all } = await storageUse(); return !all || all - used > bytes * 1.1; };
+  if (await enough()) return true;
   for (const key of oldestFirst(kept(), new Set([...neededNow(), not]))) {
-    const [variant, stage] = key.split('/') as [Variant, StageId]; free += kept()[key]?.bytes ?? 0;
-    await removeStage({ lang: variant.startsWith('en') ? 'en' : 'ar', digits: variant.endsWith('arab') ? 'arab' : 'latn' }, stage); if (free > bytes * 1.1) return true;
+    const [variant, stage] = key.split('/') as [Variant, StageId];
+    await removeStage({ lang: variant.startsWith('en') ? 'en' : 'ar', digits: variant.endsWith('arab') ? 'arab' : 'latn' }, stage); if (await enough()) return true;
   }
   return false;
 }

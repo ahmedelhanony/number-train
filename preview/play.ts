@@ -15,7 +15,7 @@ export async function solveByTouch(q: Question, right: boolean, h: Hands): Promi
   if (w.w === 'line') { const to = Number(want) + (right ? 0 : w.snap); for (let v = w.from; v + w.step <= to; v += w.step) await h.key('PageUp', '.q-line'); for (let v = to % w.step; v > 0; v -= w.snap) await h.key('ArrowRight', '.q-line'); return done(); }
   if (w.w === 'order') { for (const i of swap(want.split(','))) await h.tap(`[data-item="${i}"]`); return done(); }
   if (w.w === 'pairs') { const p = want.split(',').map((x) => x.split('-')), r = swap(p.map((x) => x[1]!)); for (let i = 0; i < p.length; i++) { await h.tap(`[data-end="l${p[i]![0]}"]`); await h.tap(`[data-end="r${r[i]}"]`); } return done(); }
-  if (w.w === 'trace') { for (let i = 0; i < 90 && (await h.has('.q-pen')); i++) await h.key('Enter', '.q-trace svg'); return h.wait(400); }
+  if (w.w === 'trace') { for (let i = 0; i < 90 && (await h.has('.q-pen')); i++) await h.key('Enter', '.q-trace > svg'); return h.wait(400); }
   if (w.w === 'sort') { const b = want.split(','); for (let i = 0; i < b.length; i++) { await h.tap(`[data-item="${i}"]`); await h.tap(`[data-bin="${right || i ? b[i] : b[i] === '0' ? 1 : 0}"]`); } return done(); }
   if (w.w === 'pick') { const on = want.split(','); if (!right) on[0] = String(w.items.findIndex((_, i) => !want.split(',').includes(String(i)))); for (const i of on) await h.tap(`[data-item="${i}"]`); return done(); }
   if (w.w === 'cells') { const [r, c] = want.split('x').map(Number); for (let i = 0; i < r! + (right ? 0 : 1); i++) await h.key('ArrowDown', '.q-cells'); for (let i = 1; i < c!; i++) await h.key('ArrowRight', '.q-cells'); return done(); }

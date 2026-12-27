@@ -40,7 +40,9 @@ function Part({ s, l }: { s: ChildState; l: Lesson }) {
     case 'repair': return <Repair s={s} lang={at.lang} slots={at.place.wrong} place={runKey(s.profile.id, l.id, 'repair')} intro={null} onDone={() => at.next({ wrong: [] })} onLeave={() => goHome(s.profile.id)} />;
     case 'champion': return <Champion {...p} />;
     case 'how': return <How {...p} />;
-    default: return <Alone {...p} />;
+    case 'alone': return <Alone {...p} />;
+    // the next screen is on its way
+    default: return <main className="q-page" data-screen="practice" data-world={at.facts.garden ? 'garden' : 'train'} />;
   }
 }
 const written = (l: Lesson) => lessonMeta(l.id).written;

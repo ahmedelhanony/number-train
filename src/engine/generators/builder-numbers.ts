@@ -147,7 +147,7 @@ const missingDigit: Maker = (p, t) => {
   const op = p.op ?? '+'; if (!canWrite(p) || op === '/' || (op === '*' && Math.min(p.a, p.b) > 9) || p.answer.length < 2 || (p.op === null && !p.more.length)) return null;
   const inSum = op !== '*' && p.b > 9 && !p.more.length && t.ctx.rng() < 0.4, target = inSum ? String(p.b) : p.answer, at = int(t.ctx.rng, [0, target.length - 1]), digit = target[at]!, holed = `${target.slice(0, at)}_${target.slice(at + 1)}`;
   const g = gridOf(p, t), full = columnState(g), put = target.length - 1 - at, { carry, broken, ...bare } = full, state = { ...(t.level === 5 ? full : bare), result: inSum ? full.result : full.result.map((d, i) => (i === put ? null : d)) };
-  const prompt = `digit:${inSum ? `${p.a}${op}${holed}=${p.answer}` : `${p.sum.join('')}=${holed}`}`, rows = inSum ? [p.a, holed as unknown as number] : full.rows;
+  const prompt = `digit:${inSum ? `${p.a}${op}${holed}=${p.answer}` : `${p.sum.join('')}=${holed}`}`, rows = inSum ? [p.a, holed] : full.rows;
   return { prompt, answer: digit, ask: t.say('q.missing-digit'), show: { shape: spec('column', { ...state, rows }) }, widget: { w: 'type', maxLen: 1 }, solve: [step(t.ctx, inSum ? 'how.missing-digit.sum' : 'how.missing-digit', null, spec('column', columnState(g, 0))), finish(t.ctx, [...p.sum, '=', p.answer], spec('column', full))] };
 };
 

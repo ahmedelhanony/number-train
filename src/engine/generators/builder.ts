@@ -2,6 +2,7 @@
 import type { Line, Question, QuestionType } from '../../types';
 import { TYPE_INFO, choiceCount, nearestLevel } from './kit-levels';
 import { sumOfPrompt } from './kit-numbers';
+import { without } from './kit-pics';
 import { line } from './kit-say';
 import { solved } from './kit-sums';
 import { NUMBERS, raceFacts } from './builder-numbers';
@@ -14,6 +15,7 @@ export const MAKERS: Partial<Record<QuestionType, Maker>> = { ...sums, ...number
 /** types that ask about the main thing of the lesson instead of the sum when `p.main` is set */
 const PLAIN: ReadonlySet<QuestionType> = new Set<QuestionType>(['choose-number', 'drag-number', 'type-answer']);
 
+const HELPED: ReadonlySet<QuestionType> = new Set<QuestionType>(['choose-number', 'drag-number', 'type-answer', 'word-problem', 'missing-number', 'next-step']);
 /** Changes one type: gets the problem, the tools and the normal question (call `base()`), returns the new one or null to draw other numbers. */
 export type Override = (p: Problem, t: Tools, base: () => Body | null) => Body | null;
 export type Overrides = Partial<Record<QuestionType, Override>>;
@@ -45,8 +47,11 @@ function tools(ctx: GenCtx, make: Make, p: Problem): Tools {
 export function ask(ctx: GenCtx, make: Make, p: Problem, override?: Override): Body | null {
   const { type } = ctx, own = p.main && PLAIN.has(type) ? (p.main === 'bigger' ? bigger : MAKERS[p.main]) : type === 'hear-and-type' && p.main === 'hear-big' ? MAKERS['hear-big'] : undefined, maker = own ?? MAKERS[type];
   if (!maker) throw new Error(`Lesson ${ctx.lesson.id}: "${type}" is a garden type, use fromGarden()`);
-  const t = tools(ctx, make, p), base = () => maker(p, t);
-  return override ? override(p, t, base) : base();
+  const t = tools(ctx, make, p), base = () => maker(p, t), b = override ? override(p, t, base) : base();
+  // help must not give the answer away; jumping back 18, 15, 12 ... passes the quotient only by chance
+  if (!b?.show.shape || !HELPED.has(type) || !isNumber(b.answer) || b.prompt.split(/\D+/).includes(b.answer) || (p.op === '/' && b.show.shape.shape === 'openLine')) return b;
+  const { shape: full, ...show } = b.show, shape = without(full, +b.answer);
+  return { ...b, show: shape ? { ...show, shape } : show };
 }
 /** `make` describes one sum with new numbers on every call */
 export function fromProblem(make: Make, overrides: Overrides = {}): Generator {
@@ -55,7 +60,7 @@ export function fromProblem(make: Make, overrides: Overrides = {}): Generator {
     for (let i = 0; i < TRIES; i++) {
       let p = make(ctx);
       // the race of a written lesson runs on the facts its steps need
-      if (ctx.level === 7 && p.written && ctx.type !== 'written' && ctx.type !== 'word-problem' && ctx.type !== 'missing-digit') { const facts = raceFacts(p); if (!facts.length) continue; const f = facts[Math.floor(ctx.rng() * facts.length)]!; p = solved(ctx, f.op, f.a, f.b); }
+      if (ctx.level === 7 && p.written && ctx.type !== 'written' && ctx.type !== 'word-problem' && ctx.type !== 'missing-digit') { const facts = raceFacts(p); if (!facts.length && i < TRIES / 2) continue; const f = facts[Math.floor(ctx.rng() * facts.length)]; if (f) p = solved(ctx, f.op, f.a, f.b); }
       const body = ask(ctx, make, p, overrides[ctx.type]); if (!body) { why = p.prompt; continue; }
       const q = assemble(ctx, p.cardId, body), s = staleness(q, ctx.avoid); if (s === 0) return q;
       if (!best || s < best.s) best = { q, s };

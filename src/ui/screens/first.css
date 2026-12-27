@@ -22,12 +22,13 @@
 [dir='rtl'] .door small { text-align: right; }
 
 /* the wagon whose windows are the children */
-.who .bar-title { display: grid; font-size: 30px; line-height: 1.1; }
+.who .bar-title { display: grid; font-size: 28px; line-height: 1.1; }
+.who .bar > .btn { padding-inline: 14px; }
 .who .bar-title small { font: 700 20px/1.2 'Baloo 2', var(--title); }
-.who .body { gap: 0; padding-bottom: 14px; }
-.car { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 210px)); align-content: center; gap: 12px; padding: 18px 16px 30px; background: var(--nile); border: 3px solid var(--ink); border-radius: 34px 34px 12px 12px; box-shadow: inset 0 -16px 0 var(--sun), inset 0 -19px 0 var(--ink); }
+.who .body { gap: 0; padding-bottom: 14px; justify-content: center; }
+.car { flex: 0 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 230px)); align-content: center; gap: 12px; padding: 18px 16px 30px; background: var(--nile); border: 3px solid var(--ink); border-radius: 34px 34px 12px 12px; box-shadow: inset 0 -16px 0 var(--sun), inset 0 -19px 0 var(--ink); }
 .car.one { grid-template-columns: minmax(0, 250px); justify-content: center; }
-.car.even { grid-template-rows: repeat(var(--rows), minmax(0, 210px)) 92px; }
+.car.even { grid-template-rows: repeat(var(--rows), minmax(0, 230px)) 92px; }
 .car.even .new { grid-column: 1 / -1; flex-direction: row; }
 .car.even .new .glass { flex: none; width: 110px; }
 .car.even .new .plate { flex: 1; border-top: 0; border-inline-start: 3px solid var(--ink); }
@@ -119,7 +120,5 @@
 
 @media (min-width: 700px) {
   .who .body, .doors { max-width: 720px; }
-  .who .body { justify-content: center; }
-  .car { max-height: 900px; }
   .start-guide { inset-inline-start: 60px; }
 }

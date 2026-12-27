@@ -1,5 +1,5 @@
 /** Every lesson that is written, every type it lists or its games need, every help level, many seeds.
- *  One lesson: LESSON=a-3-3 npx vitest run tests/content   One stage: LESSON=a-3   Ten times as many seeds: FULL=1 */
+ *  One lesson: LESSON=a-3-3 npx vitest run tests/content/questions.test.ts   One stage: STAGE=a-3   Ten times as many seeds: FULL=1 */
 import { describe, expect, it } from 'vitest';
 import { gameType } from '../../src/games/support';
 import { generateQuestion, levelsOf, TYPE_INFO, typesFor } from '../../src/engine/generators';
@@ -8,7 +8,7 @@ import { VOICE_FILES } from '../../src/content/voice';
 import type { Lesson, Question, QuestionType, SupportLevel } from '../../src/types';
 import { chiSquare, CHI_LIMIT, inspect } from './questions-solver';
 
-const only = process.env.LESSON, SEEDS = process.env.FULL ? 200 : 20, files = import.meta.glob<{ default?: Lesson[] }>('../../src/content/lessons/*.ts', { eager: true });
+const only = process.env.LESSON ?? process.env.STAGE, SEEDS = process.env.FULL ? 200 : 20, files = import.meta.glob<{ default?: Lesson[] }>('../../src/content/lessons/*.ts', { eager: true });
 const lessons = Object.values(files).flatMap((f) => f.default ?? []).filter((l) => !only || l.id === only || l.stage === only || l.id.startsWith(`${only}-`));
 const LEVELS = [1, 2, 3, 4, 5, 6, 7] as const;
 /** the types of the lesson, of its games, and the two every test may add */

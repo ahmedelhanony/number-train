@@ -127,6 +127,6 @@ export function factsIn(op: Op, a: number, b: number, more: number[] = []): Fact
   if (op === '+') [a, b, ...more].map(rev).reduce((x, y) => { y.forEach((d, i) => { if (x[i] && d) out.push({ op, a: x[i]!, b: d }); }); return y; });
   if (op === '-') A.forEach((d, i) => { const s = B[i] ?? 0, t = d < s ? d + 10 : d; if (s && t > s) out.push({ op, a: t, b: s }); });
   if (op === '*') for (const m of B) for (const d of A) if (m > 1 && d > 1) out.push({ op, a: d, b: m });
-  if (op === '/') for (const r of longDivision(a, b).rounds) if (r.digit && b <= 12) out.push({ op: '*', a: r.digit, b }, { op: '/', a: r.product, b });
+  if (op === '/') for (const r of longDivision(a, b).rounds) if (r.digit) out.push(...(b <= 12 ? [{ op: '*' as const, a: r.digit, b }, { op, a: r.product, b }] : B.filter((d) => d > 1 && r.digit > 1).map((d) => ({ op: '*' as const, a: r.digit, b: d }))));
   return out.filter((f) => isRecordedFact(f.op, f.a, f.b));
 }

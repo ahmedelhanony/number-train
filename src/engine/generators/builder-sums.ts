@@ -2,7 +2,7 @@
 import type { Choice, ShapeSpec, SolveStep } from '../../types';
 import { eqAnswerLine, eqClip, eqLine } from '../../speech/clips';
 import { int, pick, shuffle } from '../rng';
-import { atOneLook, array, equalParts, equation, moving, parts } from './kit-pics';
+import { atOneLook, array, equalParts, equation, moving, parts, shows } from './kit-pics';
 import { addWays } from './kit-add';
 import { divWays } from './kit-div';
 import { nearNumbers } from './kit-mistakes';
@@ -17,14 +17,15 @@ const rest = (p: Problem) => p.answer.includes('r');
 const ask = (p: Problem, t: Tools, id: string) => askSum(t.ctx, id, p.op, p.a, p.b);
 
 const chooseNumber: Maker = (p, t) => {
-  const first = t.level === 1 && p.easier, shape = first ? p.after : t.pic ? p.before : null;
+  // the finished picture belongs to the worked example, unless the answer is written in it
+  const c = Number(p.answer), first = t.level === 1 && p.easier, shape = first ? [p.after, p.before].find((s) => s && !shows(s, c)) : t.pic ? p.before : null;
   return {
     prompt: p.prompt, answer: p.answer, ask: first ? t.say('q.worked') : ask(p, t, 'q.choose-number'), widget: GRID, solve: solution(t.ctx, p),
     show: { tokens: first ? [...p.sum, '=', ...p.easier!, '=', '?'] : q(p), ...(shape ? { shape } : {}) }, choices: t.choices(p.answer, p.wrongs, t.n, rest(p) ? answerLabel : undefined),
   };
 };
 const typeAnswer: Maker = (p, t) => {
-  const help = t.level === 5 && p.first;
+  const help = t.level === 5 && p.first && !p.first.tokens.includes(p.answer) ? p.first : null;
   return { prompt: p.prompt, answer: p.answer, ask: help ? t.say('q.type-answer.first') : ask(p, t, 'q.type-answer'), widget: typing(p.answer), solve: solution(t.ctx, p), show: { tokens: q(p), ...(help ? { shape: equation(help.tokens) } : {}) } };
 };
 const matchPicture: Maker = (p, t) => {
@@ -113,7 +114,7 @@ const order: Maker = (p, t) => {
 const compare: Maker = (p, t) => {
   if (rest(p)) return null;
   const two = p.main === 'bigger', left = two ? p.a : Number(p.answer), sum = two ? [String(p.a)] : p.sum, want = pick(t.ctx.rng, ['<', '=', '>'] as const), far = left > 99 ? 10 ** (String(left).length - 2) : left > 20 ? 10 : 1;
-  const other = two ? p.b : want === '=' ? left : want === '<' ? left + far * int(t.ctx.rng, [1, 3]) : left - far * int(t.ctx.rng, [1, 3]); if (other < 0) return null;
+  const other = want === '=' ? left : two ? p.b : want === '<' ? left + far * int(t.ctx.rng, [1, 3]) : left - far * int(t.ctx.rng, [1, 3]); if (other < 0) return null;
   const answer = left < other ? '<' : left > other ? '>' : '=', tokens = [...sum, '?', String(other)];
   return {
     prompt: `${two ? p.a : p.prompt}?${other}`, answer, ask: t.say('q.compare'), widget: ROW, show: { tokens, ...(t.pic && p.before && !two ? { shape: p.before } : {}) },

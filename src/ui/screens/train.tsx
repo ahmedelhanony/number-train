@@ -75,7 +75,7 @@ export default function Train({ params: { childId } }: { params: Routes['train']
     return !s.passedStages.includes(id) && stageIsOpen(s, id) ? { label: label('skip'), icon: 'check', go: () => go('test', { childId, kind: 'skip', ref: id }) } : null;
   };
   const { places, tops, total } = useMemo(() => {
-    const places = STATIONS.map((id, i) => piece(i, id === here, open === id && id !== 'aswan' ? Math.ceil(lessonsOf(id).length / IN_ROW) : 0, open === id && footOf(id) !== null)), tops: number[] = []; let y = 0;
+    const places = STATIONS.map((id, i) => piece(i, id === here, open === id && id !== 'aswan' ? Math.ceil(lessonsOf(id).length / IN_ROW) : 0, open === id && footOf(id) !== null, placeOf(who, id).topic.length > 23 ? 2 : 1)), tops: number[] = []; let y = 0;
     for (const p of places) { tops.push(y); y += p.h * k; }
     return { places, tops, total: y };
   }, [here, open, k, s, who.lang]);
@@ -105,7 +105,7 @@ export default function Train({ params: { childId } }: { params: Routes['train']
     <main className="screen train" data-screen="train">
       <header className="train-top">
         <button type="button" className="face-btn" aria-label={t(who, 'app.who.change')} onClick={() => go('who', {}, { replace: true })}><Face kind={s.profile.avatar} size={56} /></button>
-        <Button ticket className="today" onClick={() => { void speak(who, say('app.train.hi', who.gender)); startSession(childId); }}><span className="stub"><Icon name="wagon" size={36} /></span><span className="today-in"><b>{t(who, goes ? 'app.train.goOn' : over ? 'app.train.again' : 'app.train.today')}</b><Fit max={20}><Txt>{soon}</Txt></Fit></span></Button>
+        <Button ticket className="today" onClick={() => { void speak(who, say('app.train.hi', who.gender)); startSession(childId); }}><span className="stub"><Icon name="wagon" size={36} /></span><span className="today-in"><Fit as="b" max={25}>{t(who, goes ? 'app.train.goOn' : over ? 'app.train.again' : 'app.train.today')}</Fit><Fit max={20}><Txt>{soon}</Txt></Fit></span></Button>
       </header>
       <div className="map" ref={box} onScroll={see} tabIndex={-1} aria-label={t(who, 'app.train.map')}>
         <div className="map-in" style={{ height: total }}>

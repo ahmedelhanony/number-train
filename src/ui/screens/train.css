@@ -2,10 +2,10 @@
 .train { background: #8ED0E8; }
 .train-top { flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--ground); border-bottom: 3px solid var(--ink); z-index: 2; }
 .face-btn { width: 64px; height: 64px; flex: none; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--white); display: grid; place-items: center; overflow: hidden; }
-.btn.today { flex: 1; min-height: 72px; padding-block: 6px; justify-content: flex-start; text-align: start; }
+.btn.today { flex: 1; min-height: 72px; padding: 6px 22px; justify-content: flex-start; text-align: start; }
 .today-in { flex: 1; display: grid; }
-.today b { font: 700 25px/1.15 var(--title); }
-.today .fit { font-family: var(--body); font-weight: 600; }
+.today b.fit { font-family: var(--title); font-weight: 700; }
+.today span.fit { font-family: var(--body); font-weight: 600; }
 .map { flex: 1; min-height: 0; position: relative; overflow: hidden auto; overscroll-behavior: contain; outline: none; background: #F8E8C4; }
 .map-in { position: relative; overflow: hidden; }
 .piece { position: absolute; inset-inline: 0; contain: layout paint style; }

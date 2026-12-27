@@ -4,7 +4,7 @@ import type { Widget } from '../../types';
 
 /** what to show for a widget when no game does it; choosing and typing need no hand */
 export const HAND: Partial<Record<Widget['w'], string[]>> = {
-  'tap-all': ['0', '1'], place: ['.q-carry', '[data-drop="bed"]'], line: ['[data-train]', '.q-line'], order: ['[data-item]', '[data-drop="at:0"]'], pairs: ['[data-end="l0"]', '[data-end="r0"]'], trace: ['.q-pen', '.q-trace svg'],
+  'tap-all': ['0', '1'], place: ['.q-carry', '[data-drop="bed"]'], line: ['[data-train]', '.q-line'], order: ['[data-item]', '[data-drop="at:0"]'], pairs: ['[data-end="l0"]', '[data-end="r0"]'], trace: ['.q-pen', '.q-trace > svg'],
   sort: ['[data-item]', '[data-bin="0"]'], pick: ['[data-item="0"]', '[data-item="1"]'], cells: ['.q-cells i', '.q-cells'], bank: ['[data-plus]', '[data-plus]'], bar: ['[data-item]', '[data-drop="at:0"]'],
 };
 export function Hand({ root, steps, onEnd }: { root: RefObject<HTMLElement | null>; steps: string[]; onEnd(): void }) {

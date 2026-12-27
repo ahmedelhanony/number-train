@@ -8,7 +8,8 @@ import { ADD } from '../../src/engine/generators/kit-add';
 import { DIV } from '../../src/engine/generators/kit-div';
 import { levelsOf } from '../../src/engine/generators/kit-levels';
 import { MUL } from '../../src/engine/generators/kit-mul';
-import { fitsRule, needsCarry } from '../../src/engine/generators/kit-numbers';
+import { gate } from '../../src/engine/generators/kit-gate';
+import { fitsRule, needsCarry, numbers } from '../../src/engine/generators/kit-numbers';
 import { withNoun } from '../../src/engine/generators/kit-stories';
 import { SUB } from '../../src/engine/generators/kit-sub';
 import { bigger, expr, number, solved, three, written } from '../../src/engine/generators/kit-sums';
@@ -74,6 +75,22 @@ describe('small parts', () => {
     const r = makeRng(11), l = lesson('d-5-3', 'divide'), who = { lesson: l, gender: 'm' as const };
     for (let i = 0; i < 10000; i++) { const op = pick(r, ['+', '-', '*', '/'] as const), big = 10 ** int(r, [2, 6]), x = int(r, [10, big]), y = op === '*' ? int(r, [2, 999]) : op === '/' ? int(r, [2, Math.min(x, i % 2 ? 9 : 99)]) : int(r, [1, big]), a = op === '-' ? Math.max(x, y) : x, b = op === '-' ? Math.min(x, y) : y, g = writtenGrid(who, op, a, b); if (gridAnswer(g) !== result(`${a}${op}${b}`)) throw new Error(`${a}${op}${b}: ${gridAnswer(g)}`); if (op === '/') expect(longDivisionCells(a, b).map((c) => c.id + c.digit)).toEqual(g.steps.map((s) => s.cell + s.digit)); }
   });
+  it('5,000 subtractions with breaks through several places, rewritten digit by digit', () => {
+    const who = { lesson: lesson('a-10-4', 'add-subtract'), gender: 'f' as const }, cells = (a: number, b: number) => writtenGrid(who, '-', a, b).steps.map((s) => `${s.cell}=${s.digit}`).join(' ');
+    expect(cells(534, 278)).toBe('b2=4 b1=12 b0=14 r0=6 r1=5 r2=2'); expect(cells(503, 287)).toBe('b2=4 b1=9 b0=13 r0=6 r1=1 r2=2'); expect(cells(1000, 364)).toBe('b3=0 b2=9 b1=9 b0=10 r0=6 r1=3 r2=6'); expect(cells(711, 49)).toBe('b2=6 b1=10 b0=11 r0=2 r1=6 r2=6');
+    const r = makeRng(534); let several = 0;
+    while (several < 5000) {
+      const top = 10 ** int(r, [2, 7]), a = int(r, [Math.floor(top / 10), top - 1]), b = int(r, [1, a]), g = writtenGrid(who, '-', a, b), A = String(a).split('').reverse().map(Number), B = String(b).split('').reverse().map(Number), now = [...A], done: string[] = [];
+      for (const s of g.steps) { const p = Number(s.cell.slice(1)); if (done.includes(s.cell)) throw new Error(`${a}-${b}: ${s.cell} twice`); done.push(s.cell); if (s.cell[0] === 'b') now[p] = Number(s.digit); else if (now[p]! - (B[p] ?? 0) !== Number(s.digit)) throw new Error(`${a}-${b}: ${s.cell} is ${s.digit}, ${now[p]} - ${B[p] ?? 0}`); }
+      if (now.reduce((t, d, p) => t + d * 10 ** p, 0) !== a) throw new Error(`${a}-${b}: breaking changed the number`); if (now.some((d, p) => d < (B[p] ?? 0) || d < 0 || d > 19)) throw new Error(`${a}-${b}: a place is still too small`); if (gridAnswer(g) !== String(a - b)) throw new Error(`${a}-${b}: ${gridAnswer(g)}`);
+      if (done.filter((c) => c[0] === 'b').length > 2) several++;
+    }
+  });
+  it('spoken questions draw from the heard list, however wide the numbers are', () => {
+    const big = lesson('a-11-4', 'add-subtract', [rule('place', [100000, 9999999])], { heard: ['7346820', '2005000', '2500000', '405300'] }), sums = lesson('a-6-7', 'add-subtract', [rule('+', [11, 89], [11, 89], [30, 99])], { heard: ['47+38', '26+35', '58+24'] }), hear = fromProblem((c) => number(c)), add = fromProblem((c) => solved(c, '+', ...(({ a, b }) => [a, b] as const)(numbers(c)), 'split-places'));
+    for (let i = 0; i < 40; i++) { const q = hear({ lesson: big, type: i % 2 ? 'hear-big' : 'read-big', level: i % 2 ? 6 : 3, rng: makeRng(i), gender: 'm' }), s = add({ lesson: sums, type: 'hear-and-type', level: 6, rng: makeRng(i), gender: 'f' }); expect([...inspect(q, big), ...inspect(s, sums)]).toEqual([]); }
+  });
+  it('a gate gives four questions of its stage', () => { const g = gate('a-3', [['type-answer', fromProblem((c) => solved(c, '+', 8, int(c.rng, [5, 9])))], ['missing-number', fromProblem((c) => solved(c, '+', 9, int(c.rng, [4, 9])))], ['type-answer', fromProblem((c) => solved(c, '+', 7, int(c.rng, [4, 9])))], ['word-problem', fromProblem((c) => solved(c, '+', 6, 6))]]), q = g.make(makeRng(3), 'f'); expect(g.kind).toBe('typed'); expect(q.map((x) => `${x.type} ${x.level} ${x.lessonId}`)).toEqual(['type-answer 6 a-3-1', 'missing-number 6 a-3-1', 'type-answer 6 a-3-1', 'word-problem 6 a-3-1']); expect(q.every((x) => /^\d+$/.test(x.answer))).toBe(true); });
   it('number rules mean the same to the picker and to the solver', () => { const r = makeRng(5); for (const [op, extra] of [['+', { carry: 'required' }], ['-', { carry: 'required' }], ['*', { carry: 'required' }], ['/', { carry: 'required', remainder: 'any' }], ['+', { carry: 'none' }], ['-', { carry: 'none' }], ['/', { zeroIn: 'quotient', remainder: 'any' }]] as const) for (let i = 0; i < 1500; i++) { const a = int(r, [10, 999]), b = int(r, op === '*' || op === '/' ? [2, 9] : [10, 999]); if (op === '-' && b > a) continue; const x = rule(op, [0, 9999], [0, 9999], [0, 99999], extra); if (fitsRule(x, a, b) !== obeys(x, a, b)) throw new Error(`${a}${op}${b} ${JSON.stringify(extra)}: picker ${fitsRule(x, a, b)}, carry ${needsCarry(op, a, b)}`); } });
   it('nouns on the screen', () => { expect(withNoun(5, 'rider', 'ar')).toBe('5 ركاب'); expect(withNoun(12, 'rider', 'ar')).toBe('12 راكب'); expect(withNoun(103, 'rider', 'ar')).toBe('103 ركاب'); expect(withNoun(2, 'town', 'ar')).toBe('بلدين (2)'); expect(withNoun(2, 'pound', 'ar')).toBe('2 جنيه'); expect(withNoun(1, 'box', 'en')).toBe('1 box'); expect(withNoun(6, 'shelf', 'en')).toBe('6 shelves'); });
 });

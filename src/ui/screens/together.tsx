@@ -17,7 +17,8 @@ export default function Together({ params: { childId, lessonId } }: { params: Ro
 }
 function Part({ s, l }: { s: ChildState; l: Lesson }) {
   const at = usePlace(s, l, (_f, kept) => (kept && screenOf(kept.step) === 'together' ? kept : { ...newPlace('full', 'together'), lang: kept?.lang ?? null })), id = s.profile.id;
-  if (at.place.step !== 'offer') return <Ask s={s} l={l} at={at} />;
+  if (at.place.step === 'together') return <Ask s={s} l={l} at={at} />;
+  if (at.place.step !== 'offer') return <main className="q-page" data-screen="together" data-world={at.facts.garden ? 'garden' : 'train'} />;
   return (
     <main data-screen="together" style={{ height: '100%' }}>
       <Stop who={at.who} garden={false} pose="happy" line={say('lesson.understood', s.profile.gender)} action={t(at.who, 'lesson.now')} onGo={() => at.next()} second={t(at.who, 'lesson.tomorrow')} onSecond={() => { at.keep({ step: 'alone' }); finishStep(id); }}>

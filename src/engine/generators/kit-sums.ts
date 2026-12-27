@@ -26,7 +26,7 @@ export function written(ctx: GenCtx, n: { op: Op; a: number; b: number; more?: n
   const { op, a, b, more = [] } = n, base = { op, a, b, written: true, more } as const;
   if (op === '/') return longStory(ctx, a, b);
   const grid = writtenGrid(ctx, op, a, b, more), total = op === '-' ? a - b : op === '*' ? a * b : [b, ...more].reduce((x, y) => x + y, a);
-  const before = op === '*' && b > 9 ? null : bank(piles(op, a, b, more)), ps = byPlace(a), qs = byPlace(b), draft: Partial<Draft> = {};
+  const before = spec('column', columnState(grid, 0)), ps = byPlace(a), qs = byPlace(b), draft: Partial<Draft> = {};
   if (op === '+' && !more.length && ps.length === 2 && qs.length === 2 && a < 100 && b < 100) { const t = ps[0]! + qs[0]!, o = ps[1]! + qs[1]!; draft.easier = `${t}+${o}`; }
   if (op === '*' && b < 10 && ps.length > 1) { draft.easier = ps.map((x) => x * b).join('+'); draft.hole = 2 * (ps.length - 1); draft.box = { across: ps, down: [b] }; }
   if (!draft.easier) draft.first = op === '-' ? null : op === '+' ? [`${[a, b, ...more].map((x) => x % 10).join('+')}=?`, [a, b, ...more].reduce((s, x) => s + (x % 10), 0)] : [`${a % 10}*${b % 10}=?`, (a % 10) * (b % 10)];
@@ -40,7 +40,7 @@ export function written(ctx: GenCtx, n: { op: Op; a: number; b: number; more?: n
 function longStory(ctx: GenCtx, a: number, b: number): Problem {
   const { quotient: q, remainder: r, rounds } = longDivision(a, b), used = rounds.map((x, i) => ({ ...x, unit: 10 ** (rounds.length - 1 - i) })).filter((x) => x.digit > 0);
   // whole wagons and trains are dealt out: a pile is [riders, wagons, trains]
-  const pile = (n: number, unit: number) => [0, 0, 0].map((_, i) => (10 ** i === unit ? n : 0)) as unknown as number, pic = (each: number, left: number, unit: number) => (b <= 6 && unit <= 100 ? share(b, pile(each, unit), 0, pile(left, unit), 'station') : undefined);
+  const pile = (n: number, unit: number) => [0, 0, 0].map((_, i) => (10 ** i === unit ? n : 0)), pic = (each: number, left: number, unit: number) => (b <= 6 && unit <= 100 ? share(b, pile(each, unit), 0, pile(left, unit), 'station') : undefined);
   const steps: SolveStep[] = [], [x, y] = used;
   if (used.length === 1) steps.push(step(ctx, 'how.long.only', `${b}*${q}=${b * q}`, null));
   else {

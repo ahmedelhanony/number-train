@@ -1,4 +1,5 @@
 /** Ways to subtract. The order of the table is the order of 'auto'. */
+import { spec } from '../../shapes/states';
 import { build, waysOf, type Strategies } from './kit-problem';
 import { difference, leaps, leaving, parts, rows, seated, track, wagon } from './kit-pics';
 import { step } from './kit-say';
@@ -9,7 +10,7 @@ const down = (n: number) => Math.floor(n / 10) * 10;
 const up = (n: number) => Math.ceil(n / 10) * 10;
 const unit = (n: number) => 10 ** (String(n).length - 1);
 const birds = (a: number, b: number) => (a <= 20 && b >= 1 && b <= a ? leaving(a, b) : null);
-const back = (a: number, b: number) => (b >= 1 && b < a ? leaps([a, ...(b > 10 && !round(b) ? [a - down(b)] : []), a - b], 1) : null);
+const back = (a: number, b: number) => (b >= 1 && b < a ? leaps([a, ...(b > 10 && !round(b) ? [a - down(b)] : []), a - b]) : null);
 
 export const SUB: Strategies = {
   /** 9 - 1, 8 - 2, 6 - 0, 6 - 6 */
@@ -37,7 +38,7 @@ export const SUB: Strategies = {
   'how-far': {
     fits: (a, b) => a > 10 && a > b && a - b <= 20 && (a <= 20 ? a - b <= 5 : b > 10),
     build: (w, a, b) => { const c = a - b, t = up(b), stop = t > b && t < a; return {
-      easier: stop ? `${t - b}+${a - t}` : null, label: `${b}+?=${a}`, ...(stop ? {} : { first: [`${b}+?=${a}`, c] as [string, number] }), before: a <= 20 ? track(b, b) : leaps([b, ...(stop ? [t] : []), a], 1), after: a <= 20 ? track(b, a) : leaps([b, ...(stop ? [t] : []), a]), draw: birds, slips: [[a - t + 1, 'counted-start']], wrongs: [[c + 1, 'counted-start']],
+      easier: stop ? `${t - b}+${a - t}` : null, label: `${b}+?=${a}`, ...(stop ? {} : { first: [`${b}+?=${a}`, c] as [string, number] }), before: a <= 20 ? track(b, b) : stop ? leaps([b, t, a]) : spec('openLine', { jumps: [], points: [b, a] }), after: a <= 20 ? track(b, a) : leaps([b, ...(stop ? [t] : []), a]), draw: birds, slips: [[a - t + 1, 'counted-start']], wrongs: [[c + 1, 'counted-start']],
       steps: [step(w, 'how.how-far.1', null, leaps(stop ? [b, t] : [b, a], 1)), ...(stop ? [step(w, 'how.how-far.2', `${b}+${t - b}=${t}`, leaps([b, t])), step(w, 'how.how-far.3', `${t}+${a - t}=${a}`, leaps([b, t, a])), step(w, 'how.how-far.4', `${t - b}+${a - t}=${c}`, leaps([b, t, a]))] : [step(w, 'how.how-far.4', `${b}+${c}=${a}`, leaps([b, a]))])],
     }; },
   },
@@ -45,7 +46,7 @@ export const SUB: Strategies = {
   'back-to-ten': {
     fits: (a, b) => a > 10 && b < 10 && b > a % 10 && a % 10 > 0,
     build: (w, a, b) => { const x = a % 10, t = a - x, rest = b - x, small = a < 20; return {
-      easier: `${t}-${rest}`, label: `${a}-${x}-${rest}`, before: small ? wagon(seated(a)) : leaps([a, t, a - b], 1), after: small ? wagon([a - b], b) : leaps([a, t, a - b]), draw: small ? birds : back, slips: [[b, 'forgot-to-take-off'], [x, 'wrong-part']], wrongs: [[t - b, 'forgot-to-take-off']],
+      easier: `${t}-${rest}`, label: `${a}-${x}-${rest}`, before: small ? wagon(seated(a)) : leaps([a, t, a - b], 2), after: small ? wagon([a - b], b) : leaps([a, t, a - b]), draw: small ? birds : back, slips: [[b, 'forgot-to-take-off'], [x, 'wrong-part']], wrongs: [[t - b, 'forgot-to-take-off']],
       steps: [step(w, small ? 'how.back-to-ten.0' : 'how.back-to-ten.00', `${b}=${x}+${rest}`, small ? wagon(seated(a)) : leaps([a, t], 1)), step(w, small ? 'how.back-to-ten.1' : 'how.back-to-ten.11', `${a}-${x}=${t}`, small ? wagon([10], x) : leaps([a, t])), step(w, small ? 'how.back-to-ten.2' : 'how.back-to-ten.22', `${t}-${rest}=${a - b}`, small ? wagon([a - b], b) : leaps([a, t, a - b]))],
     }; },
   },
@@ -92,7 +93,7 @@ export const SUB: Strategies = {
   /** 65 - 19 = 65 - 20 + 1 */
   'round-fix': {
     fits: (a, b) => a > 20 && b > 10 && b % 10 >= 7 && up(b) <= a,
-    build: (w, a, b) => { const t = up(b), d = t - b; return { easier: `${a}-${t}+${d}`, hole: 4, before: leaps([a, a - t, a - b], 1), after: leaps([a, a - t, a - b]), draw: back, slips: [[b % 10, 'wrong-part'], [d + 1, 'off-by-one']], wrongs: [[a - t - d, 'fixed-wrong-way'], [a - t, 'forgot-to-fix']], steps: [step(w, 'how.round-fix.0', `${b}=${t}-${d}`, null), step(w, 'how.sub-round-fix.1', `${a}-${t}=${a - t}`, leaps([a, a - t])), step(w, 'how.sub-round-fix.2', `${a - t}+${d}=${a - b}`, leaps([a, a - t, a - b]))] }; },
+    build: (w, a, b) => { const t = up(b), d = t - b; return { easier: `${a}-${t}+${d}`, hole: 4, before: leaps([a, a - t, a - b], 2), after: leaps([a, a - t, a - b]), draw: back, slips: [[b % 10, 'wrong-part'], [d + 1, 'off-by-one']], wrongs: [[a - t - d, 'fixed-wrong-way'], [a - t, 'forgot-to-fix']], steps: [step(w, 'how.round-fix.0', `${b}=${t}-${d}`, null), step(w, 'how.sub-round-fix.1', `${a}-${t}=${a - t}`, leaps([a, a - t])), step(w, 'how.sub-round-fix.2', `${a - t}+${d}=${a - b}`, leaps([a, a - t, a - b]))] }; },
   },
   /** 71 - 38 = 73 - 40 */
   slide: {
@@ -103,7 +104,7 @@ export const SUB: Strategies = {
   jumps: {
     fits: (a, b) => a > 20 && b > 10 && b < 100 && !round(b) && a > b,
     build: (w, a, b) => { const o = b % 10, t = b - o, m = a - t, c = a - b, cross = m % 10 < o && m % 10 > 0; return {
-      easier: `${m}-${o}`, hole: 0, label: cross ? `${a}-${t}-${m % 10}-${o - (m % 10)}` : `${a}-${t}-${o}`, before: leaps([a, m, c], 1), after: leaps([a, m, c]), draw: back, slips: [[m + 10, 'off-by-ten'], [t, 'wrong-part']],
+      easier: `${m}-${o}`, hole: 0, label: cross ? `${a}-${t}-${m % 10}-${o - (m % 10)}` : `${a}-${t}-${o}`, before: leaps([a, m, c], 2), after: leaps([a, m, c]), draw: back, slips: [[m + 10, 'off-by-ten'], [t, 'wrong-part']],
       steps: [step(w, 'how.jumps.0', `${b}=${t}+${o}`, leaps([a, m, c], 1)), step(w, 'how.sub-jumps.1', `${a}-${t}=${m}`, leaps([a, m])), step(w, 'how.sub-jumps.2', `${m}-${o}=${c}`, leaps([a, m, c]))],
     }; },
   },

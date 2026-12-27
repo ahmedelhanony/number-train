@@ -1,5 +1,6 @@
 /** The app around the lesson screens with one made-up child. Owner: LESSON.
  *  ?screen=lesson|together|practice|lesson-result|test|review &lesson=a-3-3 &variant=ar-arab &age=8 &gender=f &kind=stage&ref=a-3  &fresh=1 forgets everything first.
+ *  &fast=1 does not wait for the sound (the captions stay).
  *  The film screen belongs to FILM: here it ends at once. */
 import '../src/ui/tokens.css';
 import { createRoot } from 'react-dom/client';
@@ -9,10 +10,12 @@ import { register } from '../src/content';
 import { newCard } from '../src/engine';
 import { stageOf, type Digits, type Lang, type Lesson } from '../src/types';
 import { afterFilm } from '../src/ui/lesson';
+import { player } from '../src/audio/player';
 
 const P = new URLSearchParams(location.search), g = (k: string, d = '') => P.get(k) ?? d, [lang, digits] = g('variant', 'ar-arab').split('-') as [Lang, Digits], lessonId = g('lesson', 'a-3-3'), id = 'child-1';
 const drafts = import.meta.glob<{ default: Lesson[] }>('../src/content/lessons/*.ts');
 async function start() {
+  if (P.has('fast')) { const say = player.say.bind(player); player.say = async (...a) => { void say(...a); await new Promise((r) => setTimeout(r, 90)); return true; }; }
   if (P.has('fresh')) { localStorage.clear(); await new Promise((r) => { const x = indexedDB.deleteDatabase('number-train'); x.onsuccess = x.onerror = x.onblocked = r; }); }
   for (const [path, load] of Object.entries(drafts)) if (!path.endsWith('draft.ts')) try { const m = await load(); if (Array.isArray(m.default)) register(m.default); } catch (e) { console.warn(path, e); }
   createRoot(document.getElementById('root')!).render(<App />);

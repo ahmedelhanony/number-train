@@ -47,7 +47,7 @@ function Cover({ s, l, at, done, onGo }: { s: ChildState; l: Lesson; at: Lessoni
       <Stops facts={facts} step={done && fresh ? 'result' : place.step} who={who} />
       <Button wide onClick={onGo} data-go=""><Icon name="play" />{t(who, done && place.step === 'alone' ? 'lesson.practise-again' : fresh ? 'lesson.start' : 'lesson.continue')}</Button>
       {done && <Button wide kind="quiet" data-film="" onClick={() => useApp.getState().go('film', { childId: id, lessonId: l.id, review: true })}>{t(who, 'lesson.watch-again')}</Button>}
-      <div className="q-row">{keys}</div>
+      <div className="q-cover-keys">{keys}</div>
       {open === 'terms' && <Dialog who={who} title={t(who, 'lesson.terms')} onClose={() => { player.stop(); show(null); }}><ul className="q-terms">{words.map((w) => (
         <li key={w.en}><div className="q-word">{(['ar', 'en'] as const).map((x) => <button key={x} type="button" lang={x} dir={x === 'ar' ? 'rtl' : 'ltr'} data-word={x} onClick={() => void player.say(x, [w.clips.word], w[x])}><span>{w[x]}</span><Icon name="sound" size={24} /></button>)}</div>
           <p>{w.explain[lang]}</p></li>))}</ul></Dialog>}

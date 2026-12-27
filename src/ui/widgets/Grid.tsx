@@ -111,15 +111,19 @@ export function Grid(p: GameStageProps) {
   useEffect(() => { const f = (e: KeyboardEvent) => keys.current(e); window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, []);
 
   if (checking) return <Check p={p} g={g} onRight={() => once(() => p.onAnswer(q.answer))} />;
+  // a short long division leaves room beside it: the sharing stands there and the paper stays large
+  const beside = picture && !piles && String(g.a).length <= 3;
   const part = moving && i !== undefined ? partOf(g, i) : null, name = i !== undefined && (level <= 4 || asked || p.hint > 0) ? stepName(me, g, i) : '';
   const act = (x: string) => { if (p.busy || !step) return; p.onTouch(); if (x === part) right(); };
   return (
     <div className="qs q-written" data-guided={guided || undefined}>
+      <div className="q-paper" data-beside={beside || undefined} dir="ltr">
       <GridSheet grid={g} digits={p.digits} typed={typed} now={step?.cell ?? null} glow={level <= 3 || asked || p.hint > 0} bad={bad} notes={notes} note={note} hidden={g.kind === 'longdiv'} plain={free && !guided} {...(notesOn ? { onNote: (n: number) => { if (!p.busy) { p.onTouch(); setNote(note === n ? null : n); } } } : {})} />
       {picture && <div className={`q-written-picture ${moving ? 'q-big' : ''}`} dir="ltr">
         {piles ? [...piles.keys()].reverse().map((n) => <button key={n} type="button" className="q-pile-button" data-pile={n} disabled={!moving} {...press(() => act(String(n)), { disabled: !moving })}><Pile place={n} n={piles[n]!} digits={p.digits} lang={p.lang} glow={part === String(n)} digit={false} size={moving ? (piles[n]! > 12 ? 24 : 30) : piles[n]! > 12 ? 15 : 20} /></button>)
           : <Deals grid={g} done={i ?? g.steps.length} digits={p.digits} part={part} onPart={moving ? act : undefined} />}
       </div>}
+      </div>
       <div className="q-step-line">
         {moving ? <strong className="wide">{name}</strong> : <>
           <button type="button" className="btn quiet" aria-label={t(me, 'lesson.erase')} data-erase="" disabled={p.busy} {...press(erase, { disabled: p.busy })}><Icon name="back" /></button>

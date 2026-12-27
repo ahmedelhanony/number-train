@@ -69,7 +69,8 @@ export function GameShell({ run, game = null, onLeave, onSkipRace, unknown, noDe
 
   const tall = useMemo(() => q?.widget.w === 'grid' && sheetOf(q.widget.grid).rows.length > 10, [q]);
   const pose: Pose = paused ? 'wave' : stage?.result === 'right' ? 'happy' : state.phase === 'solve' ? 'point' : stage?.result === 'wrong' ? 'cheer' : speech.speaking ? 'talk' : state.hint > 0 ? 'point' : 'listen';
-  const readable = !garden || captions || player.missing.size > 0, words = speech.speaking ? speech.caption : q?.ask[lang] ?? '';
+  // a story stands on the question itself, so the bubble only offers to hear it
+  const words = speech.speaking ? speech.caption : q?.ask[lang] ?? '', story = !!q?.show.text && words === q.ask[lang], readable = !story && (!garden || captions || player.missing.size > 0);
   return (
     <StageToolsContext.Provider value={run.tools}>
       <main className="q-shell" data-world={garden ? 'garden' : 'train'} data-tall={tall || undefined} data-phase={state.phase} data-hint={state.hint} data-question={q?.id} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
@@ -81,7 +82,7 @@ export function GameShell({ run, game = null, onLeave, onSkipRace, unknown, noDe
         </header>
         {!tall && <button type="button" className="q-fennok q-shell-fennok" aria-label={t(me, 'lesson.fennok')} data-replay="" {...press(run.replay)}>
           <FennokView pose={pose} size={garden ? 88 : 84} />
-          <span className="q-bubble" data-quiet={!readable || undefined}>{readable ? <span className={words.length > 70 ? 'q-small' : ''}>{words}</span> : null}<Icon name="sound" size={24} /></span></button>}
+          <span className="q-bubble" data-quiet={!readable || undefined}>{readable ? <span className={words.length > 40 ? 'q-small' : ''}>{words}</span> : null}<Icon name="sound" size={24} /></span></button>}
         <div className="q-shell-stage" ref={area}>
           {ready && stage && (state.phase === 'solve'
             ? <Solve q={stage.question} lang={lang} digits={digits} gender={me.gender} motion={stage.motion} onDone={run.solved} />
