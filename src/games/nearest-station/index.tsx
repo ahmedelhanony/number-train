@@ -10,7 +10,7 @@ export const stationsOf = (n: number, to: number): [number, number] => [Math.flo
 export const nearest = (n: number, to: number): number => Math.floor(n / to + 0.5) * to;
 
 function Round(p: GameStageProps) {
-  const g = useGame(p, 'nearest-station'), { q } = g, [, nText, toText] = q.prompt.split(':'), n = Number(nText), to = Number(toText), [lo, hi] = stationsOf(n, to);
+  const g = useGame(p), { q } = g, [, nText, toText] = q.prompt.split(':'), n = Number(nText), to = Number(toText), [lo, hi] = stationsOf(n, to);
   const root = useRef<HTMLDivElement>(null), [at, set] = useState<number | null>(null), [typed, setTyped] = useState('');
   const shown = p.picture === 'visible' || p.hint > 0, typing = !q.choices.length;
   const go = (v: string) => g.move(() => { set(Number(v)); g.answer(v); });
@@ -43,7 +43,7 @@ function Round(p: GameStageProps) {
 }
 /** first each number goes to its round station, then the guess */
 function Estimate(p: GameStageProps) {
-  const g = useGame(p, 'nearest-station'), { q } = g, tokens = q.show.tokens ?? [], [bad, shake] = useShake(), [done, set] = useState<Record<number, number>>({});
+  const g = useGame(p), { q } = g, tokens = q.show.tokens ?? [], [bad, shake] = useShake(), [done, set] = useState<Record<number, number>>({});
   const helps = /[+\-]/.test(q.prompt);
   const nums = tokens.map(Number).filter((n, i) => /^\d+$/.test(tokens[i]!) && n >= 10).slice(0, 2);
   const unit = (n: number) => 10 ** (String(n).length - 1);

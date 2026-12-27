@@ -1,0 +1,15 @@
+4s together hear-pick L1 hear:7
+5s together hear-pick L1 hear:4
+6s together hear-pick L1 hear:6
+9s came back to the same question: true
+9s practice hear-pick L2 hear:5
+12s practice hear-pick L2 hear:7
+13s practice hear-pick L2 hear:4
+15s practice hear-pick L3 hear:6
+16s practice hear-pick L3 hear:6
+18s practice match-quantity L4 match:7
+18s practice quick-look L4 look:5
+19s practice hidden-part L4 part:4:3
+20s practice trace-digit L4 trace:6
+22s g-3-2 ar-arab: route garden, done g-3-2, stars {}, best {}, tickets 1, cards 4, attempts learn 9, exit 4
+

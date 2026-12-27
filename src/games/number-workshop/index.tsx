@@ -12,7 +12,7 @@ const Stick = ({ kinds, onCube }: { kinds: string[]; onCube?: ((i: number) => vo
 );
 /** two rods into the machine, chosen so that they make the asked number */
 function Pick(p: GameStageProps) {
-  const g = useGame(p, 'number-workshop'), { q } = g, { items, count } = q.widget as { items: Label[]; count: number };
+  const g = useGame(p), { q } = g, { items, count } = q.widget as { items: Label[]; count: number };
   const [on, set] = useState<number[]>([]), want = q.answer.split(',').map(Number), size = (i: number) => Number((items[i] as { v: string }).v);
   const toggle = (i: number) => g.move(() => set((x) => (x.includes(i) ? x.filter((k) => k !== i) : [...x, i].slice(-count))));
   useFirstMove(p, () => set([want[0]!]));
@@ -27,7 +27,7 @@ function Pick(p: GameStageProps) {
   );
 }
 function Build(p: GameStageProps) {
-  const g = useGame(p, 'number-workshop'), { q } = g, f = frame(q.show.tokens), [n, set] = useState(0), [typed, setTyped] = useState('');
+  const g = useGame(p), { q } = g, f = frame(q.show.tokens), [n, set] = useState(0), [typed, setTyped] = useState('');
   const works = !!f && f.base >= 0 && f.target >= 0 && f.base <= 30 && f.target <= 30 && p.picture !== 'hidden';
   const most = f ? (f.sign > 0 ? 30 - f.base : f.base) : 0;
   const change = (by: number) => g.move(() => set((x) => Math.max(0, Math.min(most, x + by))));

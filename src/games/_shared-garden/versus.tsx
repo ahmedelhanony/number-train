@@ -13,7 +13,7 @@ export function Versus({ p, id, kinds, harvest }: { p: GameStageProps; id: strin
   const two = rows > 10, per = two ? 10 : rows, size = Math.min(46, Math.floor(300 / Math.max(5, per)));
   const linked = (i: number) => i < pairs && (tied.includes(i) || p.hint >= 1 || wrong || p.result === 'right');
   const item = (side: 0 | 1, i: number) => (
-    <button type="button" className="gg-row-item" data-count={`${side}:${i}`} aria-label={g.num(i + 1)} data-lonely={(i >= pairs && (p.hint >= 1 || wrong || p.result === 'right')) || undefined} style={{ height: size + 2 }} onPointerDown={() => tap(side, i)}>
+    <button type="button" className="gg-row-item" data-count={`${side}:${i}`} aria-label={g.num(i + 1)} data-lonely={(i >= pairs && (p.hint >= 1 || wrong || p.result === 'right')) || undefined} style={{ height: size + 2 }} onPointerDown={() => tap(side, i)} onClick={(e) => { if (e.detail === 0) tap(side, i); }}>
       <Art kind={kind[side]} size={size} />
     </button>
   );

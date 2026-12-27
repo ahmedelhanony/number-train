@@ -8,7 +8,7 @@ import { Board, Go, Key, useFirstMove, useGame } from '../_shared-a/kit';
 
 const SIGN: Record<string, string> = { '*': '×', '/': '÷', '-': '−' };
 function Stage(p: GameStageProps) {
-  const g = useGame(p, 'station-scale'), { q } = g, f = frame(q.show.tokens), [n, set] = useState(0), [typed, setTyped] = useState('');
+  const g = useGame(p), { q } = g, f = frame(q.show.tokens), [n, set] = useState(0), [typed, setTyped] = useState('');
   const { spec } = usePicture(p), live = p.hint > 0 || (q.type === 'balance' ? p.picture === 'visible' : p.picture === 'visible' || !!spec);
   const change = (by: number) => g.move(() => set((x) => Math.max(0, Math.min(999, x + by))));
   useFirstMove(p, () => set(1));

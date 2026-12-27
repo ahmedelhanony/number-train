@@ -34,7 +34,7 @@ export function trip(q: GameStageProps['question']): Trip | null {
 }
 
 function Line({ p, trip: t, stops }: { p: GameStageProps; trip: Trip; stops: number[] }) {
-  const g = useGame(p, 'station-jumps'), at = stops.at(-1)!, lo = Math.min(t.lo, ...stops), hi = Math.max(t.hi, ...stops);
+  const g = useGame(p), at = stops.at(-1)!, lo = Math.min(t.lo, ...stops), hi = Math.max(t.hi, ...stops);
   const x = (v: number) => 24 + ((v - lo) / Math.max(1, hi - lo)) * 312, Y = 150;
   const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 100000, 1000000].find((s) => (hi - lo) / s <= 20) ?? 1000000;
   const ticks = Array.from({ length: Math.floor(hi / step) - Math.ceil(lo / step) + 1 }, (_, i) => (Math.ceil(lo / step) + i) * step);
@@ -57,7 +57,7 @@ function Line({ p, trip: t, stops }: { p: GameStageProps; trip: Trip; stops: num
 }
 
 function Jumps({ p, t }: { p: GameStageProps; t: Trip }) {
-  const g = useGame(p, 'station-jumps'), [stops, set] = useState<number[]>([t.start]), at = stops.at(-1)!;
+  const g = useGame(p), [stops, set] = useState<number[]>([t.start]), at = stops.at(-1)!;
   const jump = (by: number) => g.move(() => { if (at + by >= 0) set((s) => [...s, at + by]); });
   useFirstMove(p, () => set([t.start, Math.max(0, t.start + t.first)]));
   const value = t.count ? stops.length - 1 : at, moved = stops.length > 1;
@@ -79,7 +79,7 @@ function Jumps({ p, t }: { p: GameStageProps; t: Trip }) {
 }
 function Stage(p: GameStageProps) {
   const t = trip(p.question), [typed, setTyped] = useState('');
-  const g = useGame(p, 'station-jumps');
+  const g = useGame(p);
   if (t) return <Jumps p={p} t={t} />;
   return (
     <Board p={p} name="station-jumps" arc={false}>

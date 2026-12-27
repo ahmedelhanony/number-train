@@ -40,7 +40,7 @@ function repaired(s: ShapeSpec, cell: string, v: string): ShapeSpec {
 }
 
 function Stage(p: GameStageProps) {
-  const g = useGame(p, 'mistake-detective'), { q } = g, paper = q.widget.w === 'tap-part';
+  const g = useGame(p), { q } = g, paper = q.widget.w === 'tap-part';
   const [found, set] = useState<string | null>(null), [fixed, setFixed] = useState(false), [typed, setTyped] = useState(''), [bad, shake] = useShake();
   const d = found === null ? null : diagnose(q, found);
   const touch = (hit: string) => g.move(() => {
@@ -67,7 +67,7 @@ function Stage(p: GameStageProps) {
         <div className="qs-mid"><div className="ga-lines">
           {q.choices.map((c) => {
             const label = labelOf(c), mine = found === c.value;
-            return <Key key={c.value} p={p} className={`${mine ? 'ga-glow' : p.hint === 1 && found === null ? '' : ''} ${bad === c.value ? 'ga-shake' : ''}`} data-choice={c.value} disabled={found !== null && !mine} onPress={() => touch(c.value)}>
+            return <Key key={c.value} p={p} className={`${mine || (p.hint === 1 && found === null) ? 'ga-glow' : ''} ${bad === c.value ? 'ga-shake' : ''}`} data-choice={c.value} disabled={found !== null && !mine} onPress={() => touch(c.value)}>
               <LabelView label={mine && fixed && label.t === 'eq' ? { t: 'eq', tokens: [...label.tokens.slice(0, -1), d!.right] } : label} lang={p.lang} digits={p.digits} size={34} />
             </Key>;
           })}

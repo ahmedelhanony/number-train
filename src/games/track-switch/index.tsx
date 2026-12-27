@@ -9,7 +9,7 @@ import { evaluate, mix } from '../_shared-a/math';
 import { Board, Engine, Key, useFirstMove, useGame, useShake } from '../_shared-a/kit';
 
 function Stage(p: GameStageProps) {
-  const g = useGame(p, 'track-switch'), { q } = g, { spec } = usePicture(p), [on, set] = useState<string | null>(null), [solving, setSolving] = useState(false), [typed, setTyped] = useState(''), [bad, shake] = useShake();
+  const g = useGame(p), { q } = g, { spec } = usePicture(p), [on, set] = useState<string | null>(null), [solving, setSolving] = useState(false), [typed, setTyped] = useState(''), [bad, shake] = useShake();
   const sum = evaluate(q.show.tokens ?? []), value = sum !== null && Number.isInteger(sum) && sum >= 0 ? sum : null;
   useEffect(() => {
     if (on === null || solving) return;
@@ -28,7 +28,7 @@ function Stage(p: GameStageProps) {
       {spec && !solving && <div className="qs-mid"><Pic p={p} spec={spec} /></div>}
       <div className="ga-tracks">
         {q.choices.filter((c) => !solving || c.value === on).map((c) => (
-          <Key key={c.value} p={p} className={`ga-track ${p.hint > 0 && c.value === q.answer && p.hint > 1 ? 'ga-glow' : ''}`} data-choice={c.value} disabled={on !== null} onPress={() => g.move(() => set(c.value))}>
+          <Key key={c.value} p={p} className={`ga-track ${p.hint > 1 && c.value === q.answer ? 'ga-glow' : ''}`} data-choice={c.value} disabled={on !== null} onPress={() => g.move(() => set(c.value))}>
             <LabelView label={labelOf(c)} lang={p.lang} digits={p.digits} size={32} />
             <span className="ga-rail"><i className="ga-flag" /><span data-at={on === c.value ? (c.value === q.answer ? 'fast' : 'slow') : undefined}><Engine size={36} /></span></span>
           </Key>

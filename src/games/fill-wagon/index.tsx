@@ -19,7 +19,7 @@ export function load(p: Pick<GameStageProps, 'question'>) {
 }
 
 function Stage(p: GameStageProps) {
-  const g = useGame(p, 'fill-wagon'), { q } = g, start = load(p), root = useRef<HTMLDivElement>(null);
+  const g = useGame(p), { q } = g, start = load(p), root = useRef<HTMLDivElement>(null);
   const [moved, set] = useState(0), [typed, setTyped] = useState(''), picture = usePicture(p);
   const look = q.prompt.startsWith('look:'), shut = look ? picture.covered : !picture.spec && p.picture !== 'visible' && p.hint === 0;
   const typing = !start.move && !q.choices.length, tens = [start.seated, start.waiting].every((n) => n % 10 === 0) && start.seated + start.waiting >= 30;

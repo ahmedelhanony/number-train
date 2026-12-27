@@ -6,7 +6,7 @@ import { Ask, Pic, usePicture } from '../../ui/widgets/parts';
 import { Board, Engine, useGame } from '../_shared-a/kit';
 
 function Stage(p: GameStageProps) {
-  const g = useGame(p, 'train-race'), race = g.tools.race, [typed, setTyped] = useState(''), { spec } = usePicture(p);
+  const g = useGame(p), race = g.tools.race, [typed, setTyped] = useState(''), { spec } = usePicture(p);
   const right = p.result === 'right' ? 1 : 0;
   // in a race the road is as long as the better of the two runs needs
   const goal = race ? Math.max(10, race.right + 4, (race.shadow ?? 0) + 4) : p.rounds;

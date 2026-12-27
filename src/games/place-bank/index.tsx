@@ -21,7 +21,7 @@ export function placesFor(q: GameStageProps['question']): number {
 }
 
 function Bank({ p, places }: { p: GameStageProps; places: number }) {
-  const g = useGame(p, 'place-bank'), { q } = g, b = binary(q.prompt), pieces = p.picture === 'visible' || p.hint > 0;
+  const g = useGame(p), { q } = g, b = binary(q.prompt), pieces = p.picture === 'visible' || p.hint > 0;
   const [counts, set] = useState<number[]>(() => digitsIn(pieces && (b?.op === '+' || b?.op === '-') ? b.a : 0, places));
   const want = digitsIn(Number(q.answer), places), bad = [...want.keys()].reverse().find((i) => counts[i] !== want[i]) ?? -1;
   const change = (f: (c: number[]) => number[]) => g.move(() => set(f));
@@ -35,7 +35,7 @@ function Bank({ p, places }: { p: GameStageProps; places: number }) {
         {counts.map((_, k) => places - 1 - k).map((i) => {
           const n = counts[i]!, ten = n >= 10 && i < places - 1, empty = n === 0 && counts.some((c, k) => k > i && c > 0);
           return (
-            <div key={i} className="ga-window" data-window={i}>
+            <div key={i} className="ga-window" data-window={i} data-n={n}>
               {ten ? <Key p={p} className="ga-word ga-glow" data-trade={i} onPress={() => change((c) => trade(c, i))}>{g.word('swap')}</Key>
                 : <Key p={p} data-plus={i} aria-label={g.word('add-one')} onPress={() => add(i, 1)}>+</Key>}
               {pieces ? <div className={p.hint === 1 && i === bad ? 'ga-glow' : undefined} style={{ minHeight: 0 }}><Pile place={i} n={n} digits={p.digits} lang={p.lang} /></div> : <output className={p.hint === 1 && i === bad ? 'ga-glow' : undefined}>{g.d(n)}</output>}
@@ -52,12 +52,12 @@ function Bank({ p, places }: { p: GameStageProps; places: number }) {
 
 /** a column sum, one place at a time: carrying and breaking are moves, the digits are keys */
 function Column({ p, grid }: { p: GameStageProps; grid: WrittenGrid }) {
-  const g = useGame(p, 'place-bank'), [k, setK] = useState(0), [typed, set] = useState<Record<string, string>>({}), [slips, setSlips] = useState(0), [bad, setBad] = useState<string | null>(null), [part, setPart] = useState('');
+  const g = useGame(p), [k, setK] = useState(0), [typed, set] = useState<Record<string, string>>({}), [slips, setSlips] = useState(0), [bad, setBad] = useState<string | null>(null), [part, setPart] = useState('');
   const step = grid.steps[k], move = step?.step === 'carry' || step?.step === 'break';
   const write = () => {
     if (!step) return;
     const next = { ...typed, [step.cell]: step.digit }; set(next); setK(k + 1); setSlips(0); setBad(null); setPart('');
-    if (g.q.level <= 2) g.tools.say(step.say);
+    if (g.q.level <= 2 && step.say) g.tools.say(step.say);
     if (k + 1 >= grid.steps.length) g.answer(gridAnswer({ ...grid, steps: grid.steps.map((s) => ({ ...s, digit: next[s.cell] ?? '' })) }));
   };
   const key = (d: string) => g.move(() => {

@@ -1,6 +1,7 @@
 /** Everything the parent page shows, as data. Pure: the engine measures, this only gathers. */
 import { STAGE_IDS, stageNumber, stageOf, worldOf, type Attempt, type ChildState, type SpeedMedians, type StageId } from '../types';
 import { answersBehind, answersLeft, computeMetrics, currentStage, filmStops, gardenMeasures, lessonIds, nextLesson, playDays, playMs, speedChange, stageRuns, summary, weeklyReport, writtenReport, type MetricKey } from '../engine';
+import { factOf, groupOfFact } from '../engine/facts';
 
 export const METRICS: MetricKey[] = ['accuracy', 'thinkingMs', 'perMinute', 'helpShare', 'retention'];
 export type Mark = 'ahead' | 'passed' | 'now' | 'return';
@@ -43,6 +44,7 @@ export function behind(s: ChildState, key: MetricKey | keyof Report['garden'] | 
   const list = (METRICS as string[]).includes(key) ? answersBehind(key as MetricKey, s.attempts, { world: 'trains' })
     : key.startsWith('error:') ? first.filter((a) => !a.correct && a.mode !== 'video' && a.errorType === key.slice(6))
     : key.startsWith('card:') ? s.attempts.filter((a) => a.firstTry && a.cardId === key.slice(5))
+    : key.startsWith('group:') ? first.filter((a) => a.correct && a.timeValid && factOf(a.cardId) !== null && groupOfFact(factOf(a.cardId)!) === key.slice(6))
     : key === 'written' ? first.filter((a) => a.step !== null || ['a-9', 'a-10', 'a-12', 'm-7', 'm-8', 'd-5', 'd-6'].includes(stageOf(a.lessonId)))
     : key === 'stops' ? first.filter((a) => a.mode === 'video')
     : key === 'pictureSums' ? garden.filter((a) => !a.hintUsed && ['g-7', 'g-8'].includes(stageOf(a.lessonId)))

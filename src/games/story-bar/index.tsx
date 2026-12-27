@@ -21,7 +21,7 @@ export function barOf(prompt: string, seed: string): Bar | null {
 const fits = (bar: Bar, slot: number, piece: number): number[] => (bar.equal || slot === 0 ? [bar.want[slot]!] : [bar.want[1]!, bar.want[2]!]).filter((x) => x === piece);
 
 function Build({ p, pieces, bar, onFull, submit }: { p: GameStageProps; pieces: Label[]; bar: Bar | null; onFull(): void; submit?: ((v: string) => void) | undefined }) {
-  const g = useGame(p, 'story-bar'), root = useRef<HTMLDivElement>(null), [row, set] = useState<(number | null)[]>([null, null, null]), [bad, shake] = useShake();
+  const g = useGame(p), root = useRef<HTMLDivElement>(null), [row, set] = useState<(number | null)[]>([null, null, null]), [bad, shake] = useShake();
   const next = row.indexOf(null), want = submit ? g.q.answer.split(',').map(Number) : bar!.want;
   const put = (piece: number, slot: number) => {
     if (slot < 0 || row[slot] !== null) return;
@@ -54,7 +54,7 @@ function Build({ p, pieces, bar, onFull, submit }: { p: GameStageProps; pieces: 
 }
 
 function Stage(p: GameStageProps) {
-  const g = useGame(p, 'story-bar'), { q } = g, [phase, set] = useState<'bar' | 'op' | 'solve'>('bar'), [bad, shake] = useShake(), [typed, setTyped] = useState(''), { spec } = usePicture(p);
+  const g = useGame(p), { q } = g, [phase, set] = useState<'bar' | 'op' | 'solve'>('bar'), [bad, shake] = useShake(), [typed, setTyped] = useState(''), { spec } = usePicture(p);
   if (q.widget.w === 'bar') {
     return <Board p={p} name="story-bar"><Ask p={p} alone={false} replay={g.tools.replay} /><Build p={p} pieces={q.widget.pieces} bar={barOf(q.prompt.replace('bar:', ''), q.id)} onFull={() => {}} submit={g.answer} /></Board>;
   }

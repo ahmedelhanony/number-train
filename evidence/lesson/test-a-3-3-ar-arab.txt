@@ -1,0 +1,25 @@
+3s test missing-number L4 9+?=18
+4s test choose-number L4 7+9
+5s test word-problem L4 10+10
+6s test next-step L4 5+6
+6s test hear-and-type L5 6+6
+7s test match-pairs L4 pairs:7+6,8+7,8+8,5+9
+8s test type-answer L5 8+3
+9s test flash L4 look:12
+10s test hear-and-type L6 7+7
+11s test next-step L6 9+4
+12s test missing-number L6 5+?=10
+13s test type-answer L6 10+9
+14s test word-problem L6 7+4
+15s test word-problem L6 8+8
+15s test missing-number L6 8+?=14
+16s test type-answer L6 3+10
+17s test hear-and-type L6 9+6
+18s test next-step L6 9+5
+19s test missing-number L6 ?+5=10
+20s test hear-and-type L6 8+7
+20s test missing-number L4 9+?=18
+22s test choose-number L4 7+9
+23s test word-problem L4 10+10
+25s a-3-3 ar-arab: route train, done a-3-2, stars {}, best {}, tickets 0, cards 32, attempts stage 20, learn 3
+

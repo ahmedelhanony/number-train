@@ -12,9 +12,8 @@ import { press, useOnce } from '../../ui/widgets/touch';
 import { useTools } from '../../ui/widgets/tools';
 import { who } from '../../ui/widgets/parts';
 
-export function useGame(p: GameStageProps, game: string) {
+export function useGame(p: GameStageProps) {
   const q = p.question, once = useOnce(p.busy, q.id), tools = useTools(p.lang, q.ask), me = who(p);
-  useEffect(() => { if (p.result === 'right' && p.rounds > 1 && p.round >= p.rounds) tools.say(say(`game.${game}.done`, p.gender)); }, [p.result]); // eslint-disable-line react-hooks/exhaustive-deps
   return {
     q, me, tools,
     answer: (v: string) => once(() => p.onAnswer(v)),
@@ -39,6 +38,9 @@ export function useShake(): [string | null, (id: string) => void] {
 }
 
 export function Board({ p, name, children, arc = true }: { p: GameStageProps; name: string; children: ReactNode; arc?: boolean }) {
+  const tools = useTools(p.lang, p.question.ask);
+  // the finish line, once, when the last question of the round is solved
+  useEffect(() => { if (p.result === 'right' && p.rounds > 1 && p.round >= p.rounds) tools.say(say(`game.${name}.done`, p.gender)); }, [p.result]); // eslint-disable-line react-hooks/exhaustive-deps
   return <div className={`qs ga ga-${name}`} data-still={p.motion ? undefined : ''}>{arc && p.rounds > 1 && <Arc p={p} kind={name} />}{children}</div>;
 }
 /** The story of the round: one more thing built for every question solved, and the train leaves when all are there. */

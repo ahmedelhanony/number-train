@@ -14,7 +14,7 @@ export function coinsFor(answer: string): number[] | null {
 const Queue = ({ p }: { p: GameStageProps }) => <div className="ga-queue" aria-hidden="true">{Array.from({ length: Math.max(1, Math.min(8, p.rounds - p.round + (p.result === 'right' ? 0 : 1))) }, (_, i) => <Rider key={p.round + i} look={(p.round + i) % 10} size={i ? 32 : 46} sit={false} />)}</div>;
 
 function Pay(p: GameStageProps) {
-  const g = useGame(p, 'ticket-window'), { q } = g, coins = coinsFor(q.answer), { spec } = usePicture(p), [paid, set] = useState<number[]>([]), [typed, setTyped] = useState('');
+  const g = useGame(p), { q } = g, coins = coinsFor(q.answer), { spec } = usePicture(p), [paid, set] = useState<number[]>([]), [typed, setTyped] = useState('');
   const total = paid.reduce((a, b) => a + b, 0);
   useFirstMove(p, () => { const c = coins?.find((x) => x <= Number(q.answer)); if (c) set([c]); });
   return (
@@ -37,7 +37,7 @@ function Pay(p: GameStageProps) {
 }
 /** what to do with the riders that are left over */
 function Leftover(p: GameStageProps) {
-  const g = useGame(p, 'ticket-window'), { q } = g, b = binary(q.prompt), full = b ? Math.floor(b.a / b.b) : 0, rest = b ? b.a % b.b : 0, [picked, set] = useState<string | null>(null);
+  const g = useGame(p), { q } = g, b = binary(q.prompt), full = b ? Math.floor(b.a / b.b) : 0, rest = b ? b.a % b.b : 0, [picked, set] = useState<string | null>(null);
   const right = p.result === 'right';
   useFirstMove(p, () => set(q.answer));
   return (

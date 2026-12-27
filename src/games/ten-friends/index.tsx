@@ -9,7 +9,7 @@ import { frame } from '../_shared-a/math';
 import { Board, Rider, useFirstMove, useGame, useShake } from '../_shared-a/kit';
 
 function Couple(p: GameStageProps) {
-  const g = useGame(p, 'ten-friends'), { q } = g, w = q.widget as { left: Label[]; right: Label[] }, root = useRef<HTMLDivElement>(null);
+  const g = useGame(p), { q } = g, w = q.widget as { left: Label[]; right: Label[] }, root = useRef<HTMLDivElement>(null);
   const want = new Map(q.answer.split(',').map((s) => s.split('-').map(Number) as [number, number]));
   const [done, set] = useState<number[]>([]), [on, setOn] = useState<string | null>(null), [bad, shake] = useShake();
   const next = w.left.findIndex((_, i) => !done.includes(i));
@@ -40,7 +40,7 @@ function Couple(p: GameStageProps) {
 }
 /** the missing friend: the empty seats show how many, and the right car is brought to the gap */
 function Missing(p: GameStageProps) {
-  const g = useGame(p, 'ten-friends'), { q } = g, f = frame(q.show.tokens), root = useRef<HTMLDivElement>(null), [typed, setTyped] = useState('');
+  const g = useGame(p), { q } = g, f = frame(q.show.tokens), root = useRef<HTMLDivElement>(null), [typed, setTyped] = useState('');
   const whole = f ? (f.sign > 0 ? f.target : f.base) : 0, known = f ? (f.sign > 0 ? f.base : f.target) : 0, shown = (p.picture === 'visible' || p.hint > 0) && whole > 0 && whole <= 20;
   const drag = useDrag(root, { disabled: p.busy, onDown: p.onTouch, onTap: (v) => g.answer(v), onDrop: (v) => g.answer(v) });
   return (
