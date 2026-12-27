@@ -202,7 +202,7 @@ An override `(p, t, base) => Body | null` gets the problem, the tools and the no
 **garden**: all 16 garden types, and `choose-number`, `missing-number`, `number-line`, `match-pairs`, `drag-number` with pictures. Above 20: no `count-touch`, `put-in-basket`, `quick-look`, `more-less`, `sort`, `hidden-part`, `story-picture`.
 
 ## Help levels
-Exactly as in `docs/QUESTION_TYPES.md`. Types that are typed have levels up to 7, the others 1 to 4 (garden 1 to 4, planting and ordering to 5). Any other level becomes the nearest one and `question.level` says which. Level 5 of `type-answer` puts the first step as an `equation` picture above the sum. The engine can ask every train lesson for `type-answer` and `missing-number`, listed or not.
+Exactly as in `docs/QUESTION_TYPES.md`. Types that are typed have levels up to 7, the others 1 to 4 (garden 1 to 4, planting and ordering to 5). Any other level becomes the nearest one and `question.level` says which. Level 5 of `type-answer` writes the first step in the sum, `8 + 3 = 10 + 1 = ?`, when the way has an `easier` form; a picture would not be seen, because LESSON hides helping pictures from level 4 on. The engine can ask every train lesson for `type-answer` and `missing-number`, listed or not.
 
 ## Voice lines
 In `src/content/voice/<world>.ts`; an id may exist once in the whole app.

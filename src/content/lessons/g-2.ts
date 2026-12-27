@@ -32,7 +32,7 @@ export default stage('g-2', { terms: ['counting', 'number', 'digit'], youtube: {
   },
   {
     id: 'g-2-4', gen: 'garden-number', strategy: 'last-number', args: { range }, numbers: [rule('count', [2, 5])], stops: 3, terms: ['counting', 'number', 'altogether'],
-    types: ['count-touch', 'match-quantity', 'put-in-basket', 'hear-pick', 'sort'], mistakes: ['stopped-early', 'counted-twice'],
+    types: ['count-touch', 'match-quantity', 'put-in-basket', 'hear-pick'], mistakes: ['stopped-early', 'counted-twice'],
     parent: {
       goal: ['يعرف إن آخر رقم قاله هو المجموع', 'Know that the last number said is how many'],
       idea: ['واحد، اتنين، تلاتة: يبقوا تلاتة كلهم', 'One, two, three: three altogether'],
@@ -59,7 +59,7 @@ export default stage('g-2', { terms: ['counting', 'number', 'digit'], youtube: {
   },
   {
     id: 'g-2-7', gen: 'garden-number', strategy: 'count-and-stop', args: { focus: 4, range }, numbers: [rule('count', [1, 5])],
-    types: ['put-in-basket', 'count-touch', 'hear-pick', 'match-quantity', 'sort'], mistakes: ['stopped-early', 'counted-twice'],
+    types: ['put-in-basket', 'count-touch', 'hear-pick', 'match-quantity'], mistakes: ['stopped-early', 'counted-twice'],
     parent: {
       goal: ['يجيب العدد المطلوب ويقف عنده', 'Fetch the number asked for and stop there'],
       idea: ['هات أربعة: نعدّ ونقف عند أربعة', 'Bring four: count and stop at four'],

@@ -4,7 +4,7 @@ import { rule, stage } from './draft';
 
 export default stage('d-1', { targetMs: 5000, youtube: { ar: ['TVqkjibkdzg', 'EQBPq_FiO64'], en: ['KGMf314LUc0'] } }, [
   {
-    id: 'd-1-1', gen: 'sum', strategy: 'share-turns', numbers: [rule('/', [4, 30], [2, 6], [2, 6])],
+    id: 'd-1-1', gen: 'sum', strategy: 'share-turns', buildsOn: ['m-1-1', 'm-2-1'], numbers: [rule('/', [4, 30], [2, 6], [2, 6])],
     args: { way: 'share' },
     types: ['match-picture', 'choose-number', 'type-answer', 'missing-number', 'next-step', 'true-false', 'word-problem'],
     mistakes: ['neighbour-fact', 'wrong-operation'], terms: ['division', 'sharing', 'equal-groups'],

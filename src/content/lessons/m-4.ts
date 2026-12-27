@@ -84,7 +84,7 @@ export default stage('m-4', { targetMs: 3000, terms: ['times-table', 'array', 's
     ],
   },
   {
-    id: 'm-4-6', gen: 'table', args: { way: 'ten-plus' }, strategy: 'ten-plus', targetMs: 10000,
+    id: 'm-4-6', gen: 'table', args: { way: 'ten-plus' }, strategy: 'cut-off-ten', targetMs: 10000,
     numbers: [rule('*', [11, 12], [2, 12]), rule('*', [2, 12], [11, 12])],
     types: ['fill-box', 'type-answer', 'choose-number', 'missing-number', 'next-step', 'fix-mistake', 'true-false', 'word-problem', 'hear-and-type'],
     mistakes: ['wrong-group', 'forgot-to-fix', 'neighbour-fact'],

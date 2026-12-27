@@ -55,7 +55,7 @@ export default stage('m-1', { targetMs: 3000, terms: ['multiplication', 'equal-g
     ],
   },
   {
-    id: 'm-1-4', gen: 'jumps', strategy: 'equal-jumps',
+    id: 'm-1-4', gen: 'jumps', strategy: 'jumps-of-one-size',
     numbers: [rule('*', [2, 5], [2, 5])],
     types: ['number-line', 'number-pattern', 'choose-number', 'type-answer', 'missing-number', 'next-step', 'true-false', 'word-problem'],
     mistakes: ['added-factors', 'wrong-group', 'neighbour-fact'],

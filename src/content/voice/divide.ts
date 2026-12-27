@@ -126,7 +126,7 @@ const TOLD: Record<string, string> = {
   'd-7-5': 'f-avg-score f-avg-egg f-avg-read f-avg-fish',
   'd-7-6': 'f-mul-sub f-mul-add f-diff-div f-add-mul2',
   'd-7-7': 'f-two-mul f-mul-sub-div f-mul-sub-add f-sum-mul-sub',
-  'd-7-8': 'x-pens x-bus f-add-mul2 f-mul-sub',
+  'd-7-8': 'x-pens x-bus f-mul-sub f-add-mul2',
 };
 const of = (lesson: string): Told[] => TOLD[lesson]!.split(' ').map((k) => STORIES[k]!);
 export const storiesOf = (lesson: string): StoryDraft[] => of(lesson).map(({ said: _said, ...s }) => s);
@@ -222,7 +222,7 @@ export const divide: VoiceLines = {
   'praise.check-back': we('حلو إن الضَّرْب أكّد القسمة.', 'Nice, you used times to check.'),
   'praise.use-rest': we('حلو إنك رجعت للحكاية قبل ما تجاوب.', 'Nice, you went back to the story first.'),
   'praise.shift-places': we('حلو إن كل رقم نزل في مكانه.', 'Nice, every digit moved down to its place.'),
-  'praise.tens-first': we('حلو إنك شفت العشرات كأنها آحاد.', 'Nice, you treated the tens like ones.'),
+  'praise.tens-like-ones': we('حلو إنك شفت العشرات كأنها آحاد.', 'Nice, you treated the tens like ones.'),
   'praise.split-places': we('حلو إن كل خانة اتقسمت لوحدها.', 'Nice, you divided each place on its own.'),
   'praise.split-smart': we('حلو إن العدد اتفك لأجزاء سهلة.', 'Nice, you split it into easy parts.'),
   'praise.halve-twice': we('حلو إنك نصّصت مرتين.', 'Nice, you halved it twice.'),

@@ -11,7 +11,7 @@ import { bank, leaps, parts, place, share, wagon } from './kit-pics';
 import { numbers } from './kit-numbers';
 import { canSayNumber, step, tokensOf } from './kit-say';
 import { sub } from './kit-sub';
-import { columnState, piles, writtenGrid } from './kit-written';
+import { columnState, writtenGrid } from './kit-written';
 import type { GenCtx, Op, Problem } from './types';
 
 /** one sum of this lesson, solved by `way`; the operation comes from the lesson's own rules */
@@ -62,12 +62,12 @@ function longStory(ctx: GenCtx, a: number, b: number): Problem {
 }
 /** A number and what its places are worth: 345 = 300 + 40 + 5. For reading, writing, building, ordering, rounding. */
 export function number(ctx: GenCtx, n = numbers(ctx, { ops: 'countplace' }).a, opt: { roundTo?: number; jump?: number; main?: Problem['main'] } = {}): Problem {
-  const ps = byPlace(n), one = ps.length < 2, top = 10 ** (String(n).length - 1), u = n > top || n < 2 ? top : top / 10 || 1, pic = n < 10000 ? place(n) : bank(digitsOf(n));
+  const ps = byPlace(n), one = ps.length < 2, top = 10 ** (String(n).length - 1), u = n > top || n < 2 ? top : top / 10 || 1, pic = n < 10000 ? place(n) : bank(digitsOf(n)), apart = n < 10000 || one ? pic : spec('cards', { n, apart: 1 });
   const heard = canSayNumber(ctx, n), main = opt.main ?? (opt.roundTo ? 'round' : opt.jump ? 'number-pattern' : null);
   return problem(ctx, {
     op: null, a: one ? Math.max(0, n - u) : ps[0]!, b: one ? Math.min(n, u) : ps[1]!, way: 'places', sum: one ? `${Math.max(0, n - u)}+${Math.min(n, u)}` : ps.join('+'), answer: n, number: n,
     ...(one ? {} : { first: [`${n}=${ps.slice(0, -1).join('+')}+?`, ps.at(-1)!] as [string, number] }), slips: one ? [] : [[String(ps.at(-1)!)[0]!, 'wrong-place'], [ps.at(-1)! * 10, 'wrong-place']],
-    before: pic, after: pic, steps: [step(ctx, 'how.places.1', null, pic), step(ctx, 'how.places.2', one ? null : `${ps.join('+')}=${n}`, n < 10000 ? spec('cards', { n, apart: 0 }) : pic)],
+    before: apart, after: pic, steps: [step(ctx, 'how.places.1', null, pic), step(ctx, 'how.places.2', one ? null : `${ps.join('+')}=${n}`, n < 10000 ? spec('cards', { n, apart: 0 }) : pic)],
     wrongs: [...swaps(n), ...(ps.length > 1 ? [[Number(ps.map((x) => String(x)[0]).join('')), 'lost-zero'] as [number, string]] : [])].filter(([x]) => x !== n),
     ...(opt.roundTo ? { roundTo: opt.roundTo } : {}), ...(opt.jump ? { jump: opt.jump } : {}), ...(main && (main !== 'hear-big' || heard) ? { main } : {}),
   });

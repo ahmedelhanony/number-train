@@ -39,7 +39,7 @@ export default stage('d-2', { targetMs: 3000, youtube: { ar: ['HgiZyiuc27U'], en
     },
   },
   {
-    id: 'd-2-4', gen: 'sure-fact', strategy: 'sure-fact', numbers: [rule('/', [18, 90], 9, [2, 10]), rule('/', [14, 70], 7, [2, 10])],
+    id: 'd-2-4', gen: 'sure-fact', strategy: 'sure-fact', numbers: [rule('/', [14, 70], 7, [2, 10]), rule('/', [18, 90], 9, [2, 10])],
     types: ['type-answer', 'missing-number', 'choose-number', 'match-pairs', 'make-question', 'next-step', 'hear-and-type', 'word-problem'],
     mistakes: ['neighbour-fact', 'wrong-operation', 'stopped-early'], terms: ['division', 'times-table', 'fact-family'],
     stories: storiesOf('d-2-4'),

@@ -1,12 +1,12 @@
 /** Questions on screen. Owner: LESSON.
- *  ?sheet=samples|more&from=0&to=12     many stages side by side, still; &h=495 height of one stage; &hint=1 shows a help level
+ *  ?sheet=real|samples|more&from=0&to=12   many stages side by side, still (real = one generated question of each type from the lessons); &h=495 height of one stage; &hint=1 shows a help level
  *  ?q=type-answer | ?q=3 | ?more=2       one sample inside the real shell (nothing is recorded; answers land in window.__attempts)
  *  ?lesson=a-3-3&type=choose-number&level=2&seed=1   a real generated question in the shell;  &sheet=1 shows every type of the lesson
  *  all: &variant=ar-arab|ar-latn|en-latn &gender=f */
 import '../src/ui/tokens.css';
 import { createRoot } from 'react-dom/client';
-import type { Attempt, Digits, Lang, Question, SupportLevel, QuestionType } from '../src/types';
-import { loadLesson, lesson } from '../src/content';
+import { GARDEN_TYPES, TRAIN_TYPES, type Attempt, type Digits, type Lang, type Lesson, type Question, type QuestionType, type SupportLevel } from '../src/types';
+import { loadLesson, lesson, lessonList, register } from '../src/content';
 import { generateQuestion } from '../src/engine/generators';
 import { levelsOf } from '../src/engine/generators/kit-levels';
 import { makeRng } from '../src/engine';
@@ -32,14 +32,27 @@ function One({ q }: { q: Question }) {
   window.__question = run.state.q;
   return <GameShell run={run} noDemo={!P.has('demo')} onLeave={() => {}} />;
 }
+const drafts = import.meta.glob<{ default: Lesson[] }>('../src/content/lessons/*.ts');
+/** one real question of every type, each from another lesson where possible; the sample where no lesson has it yet */
+function real(all: Lesson[]): Question[] {
+  const used = new Set<string>();
+  return [...GARDEN_TYPES, ...TRAIN_TYPES].map((t, i) => {
+    const has = all.filter((l) => l.questionTypes.includes(t)).sort((a, b) => lessonList.findIndex((x) => x.id === a.id) - lessonList.findIndex((x) => x.id === b.id)), l = has.filter((x) => !used.has(x.id))[Math.floor(has.length / 3)] ?? has[0];
+    if (!l) return SAMPLES.find((q) => q.type === t)!;
+    used.add(l.id); const levels = levelsOf(t, l.world), level = levels[Math.min(levels.length - 1, 1 + (i % 4))]!;
+    try { return generateQuestion(l, t, level, makeRng(Number(g('seed', '7')) + i), { gender }); } catch (e) { console.warn(t, l.id, e); return SAMPLES.find((q) => q.type === t)!; }
+  });
+}
 async function start() {
+  const all: Lesson[] = [];
+  if (P.has('lesson') || g('sheet') === 'real') for (const [path, load] of Object.entries(drafts)) if (!path.endsWith('draft.ts')) try { const m = await load(); if (Array.isArray(m.default)) { all.push(...m.default); register(m.default); } } catch (e) { console.warn(path, e); }
   const root = createRoot(document.getElementById('root')!);
   if (P.has('lesson')) {
     const l = await loadLesson(g('lesson')).then(() => lesson(g('lesson'))), seed = Number(g('seed', '1')), make = (t: QuestionType, lv: SupportLevel) => generateQuestion(l, t, lv, makeRng(seed), { gender });
     if (P.has('sheet')) { root.render(<Sheet list={l.questionTypes.flatMap((t) => { const all = levelsOf(t, l.world), want = P.has('level') ? [Number(g('level')) as SupportLevel] : [all[Math.floor((all.length - 1) / 2)]!, all.at(-1)!]; return [...new Set(want)].map((lv) => make(t, lv)); })} />); return; }
     document.body.className = 'one'; root.render(<One q={make(g('type', l.questionTypes[0]) as QuestionType, Number(g('level', '3')) as SupportLevel)} />); return;
   }
-  if (P.has('sheet')) { root.render(<Sheet list={(g('sheet') === 'more' ? MORE : SAMPLES).slice(Number(g('from', '0')), Number(g('to', '99')))} />); return; }
+  if (P.has('sheet')) { root.render(<Sheet list={(g('sheet') === 'real' ? real(all) : g('sheet') === 'more' ? MORE : SAMPLES).slice(Number(g('from', '0')), Number(g('to', '99')))} />); return; }
   document.body.className = 'one';
   const key = g('q', '0'), q = P.has('more') ? MORE[Number(g('more'))]! : /^\d+$/.test(key) ? SAMPLES[Number(key)]! : SAMPLES.find((x) => x.type === key)!;
   root.render(<One q={q} />);

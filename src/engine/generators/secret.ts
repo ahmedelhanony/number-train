@@ -60,7 +60,7 @@ export const secret: Generators = {
     const n = pair(ctx, (a) => fewDoubles(a)), { a, b } = n, list = doubles(a).map((p) => p * b);
     const chain = [2, 4, 8].filter((p) => p <= a).map((p) => step(ctx, 'how.egypt.double', `${(p * b) / 2}+${(p * b) / 2}=${p * b}`));
     return trick(ctx, '*', a, b, join(list), join([`${b}*${a - 3}`, b, b, b]), {
-      before: box(byPlace(b), [a], [byPlace(b).map((x) => x * a)]), wrongs: [[a * b - list[0]!, 'lost-leftover'], [2 ** Math.floor(Math.log2(a)) * b, 'stopped-early']],
+      before: box(byPlace(b), [a], [byPlace(b).map(() => null)]), wrongs: [[a * b - list[0]!, 'lost-leftover'], [2 ** Math.floor(Math.log2(a)) * b, 'stopped-early']],
       steps: [...chain, step(ctx, 'how.egypt.pick', `${join(doubles(a))}=${a}`), step(ctx, 'how.egypt.add', `${join(list)}=${a * b}`)],
     });
   }),

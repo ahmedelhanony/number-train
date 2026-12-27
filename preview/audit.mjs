@@ -15,7 +15,7 @@ export async function audit(page, { min, digits, scroll = false } = {}) {
     const skip = (e) => e.closest('[data-audit="skip"], .sr, [hidden]');
     const visible = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0.05; };
     /** the nearest box that cuts this element, and whether it scrolls */
-    const cutter = (e, axis) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p), o = axis === 'y' ? s.overflowY : s.overflowX; if (o !== 'visible') return { box: p.getBoundingClientRect(), scrolls: o === 'auto' || o === 'scroll', e: p }; } return null; };
+    const cutter = (e, axis) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p), o = axis === 'y' ? s.overflowY : s.overflowX; if (o !== 'visible') return { box: p.getBoundingClientRect(), scrolls: o === 'auto' || o === 'scroll', e: p }; } return null; };
     const inScroll = (e) => { for (let p = e.parentElement; p; p = p.parentElement) { const s = getComputedStyle(p); if ((s.overflowY === 'auto' || s.overflowY === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p; } return null; };
 
     const touch = [...root.querySelectorAll('button, a[href], input:not([type=file]), select, textarea, [role=button], [role=radio], [role=switch], [data-hit]')].filter((e) => visible(e) && !skip(e));

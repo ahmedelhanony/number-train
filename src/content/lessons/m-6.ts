@@ -1,0 +1,150 @@
+/** Beni Mazar: tens, hundreds and the box */
+import { rule, stage } from './draft';
+
+export default stage('m-6', { targetMs: 10000 }, [
+  {
+    id: 'm-6-1', gen: 'shift', strategy: 'digits-move', targetMs: 4000,
+    numbers: [rule('*', [11, 999], 10)],
+    types: ['build-number', 'type-answer', 'choose-number', 'missing-number', 'true-false', 'compare', 'number-pattern', 'word-problem'],
+    mistakes: ['lost-zero', 'wrong-operation', 'extra-zero'],
+    terms: ['place-value', 'tens', 'digit'],
+    parent: {
+      goal: ["يضرب أي عدد في ١٠", "Multiply any number by 10"],
+      idea: ["كل رقم بيتحرك خانة لفوق: ٣٤ × ١٠ = ٣٤٠", "Every digit moves up one place: 34 × 10 = 340"],
+      offline: ["نرسم خانات على ورقة ونحط أرقام على ورق صغير، وهو يحركهم خانة لما نضرب في عشرة.", "Draw place columns, put digits on paper scraps, and slide each one up for times ten."],
+    },
+    stories: [
+      { op: '*', text: ["في المخزن {a:carton}، وفي كل كرتونة {b:box}. كام علبة؟", "{a:carton} hold {b:box} each. How many boxes?"] },
+      { op: '*', text: ["المدرسة جابت {a:bag}، وفي كل شنطة {b:book}. كام كتاب؟", "A school gets {a:bag} with {b:book} each. How many books?"] },
+      { op: '*', text: ["الكشك باع {a:ticket}، وكل تذكرة بـ {b:pound}. جمع كام جنيه؟", "A booth sells {a:ticket} at {b:pound}. How much money?"] },
+      { op: '*', text: ["المصنع عبى {a:crate}، وفي كل قفص {b} إزازات. كام إزازة؟", "A factory fills {a:crate} with {b} bottles each. How many bottles?"] },
+    ],
+  },
+  {
+    id: 'm-6-2', gen: 'shift', strategy: 'two-or-three-places', targetMs: 4000,
+    numbers: [rule('*', [3, 99], 100), rule('*', [3, 99], 1000)],
+    types: ['build-number', 'type-answer', 'choose-number', 'missing-number', 'true-false', 'compare', 'estimate', 'word-problem'],
+    mistakes: ['lost-zero', 'extra-zero', 'wrong-operation'],
+    terms: ['place-value', 'hundreds', 'thousands'],
+    parent: {
+      goal: ["يضرب في ١٠٠ و١٬٠٠٠", "Multiply by 100 and 1,000"],
+      idea: ["في مية الأرقام بتتحرك خانتين، وفي ألف تلات خانات: ٧ × ١٠٠ = ٧٠٠", "Times 100 moves digits two places, times 1,000 three: 7 × 100 = 700"],
+      offline: ["نلعب بنك: ٧ ورقات مكتوب عليها ١٠٠. معانا كام؟ وبعدين ورق مكتوب عليه ١٬٠٠٠.", "Play bank with paper notes marked 100, then 1,000. Ask what 7 notes are worth."],
+    },
+    stories: [
+      { op: '*', text: ["معانا {a} ورقات من فئة {b:pound}. معانا كام جنيه؟", "We have {a} notes of {b:pound}. How much money?"] },
+      { op: '*', text: ["القطر الواحد بيشيل {b:rider}. {a} قطرات يشيلوا كام راكب؟", "One train carries {b:rider}. How many on {a} trains?"] },
+      { op: '*', text: ["مكنة بتطبع {b:ticket} في الساعة. في {a} ساعات كام تذكرة؟", "A machine prints {b:ticket} an hour. How many in {a} hours?"] },
+      { op: '*', text: ["الأرض فيها {a} صفوف قمح، وفي كل صف {b} عود. كام عود؟", "A field has {a} rows of {b} stalks. How many stalks?"] },
+    ],
+  },
+  {
+    id: 'm-6-3', gen: 'zero-facts', strategy: 'count-the-tens', targetMs: 10000,
+    numbers: [rule('*', [2, 9], [20, 90]), rule('*', [20, 90], [2, 9]), rule('*', [20, 60], [20, 50])],
+    types: ['type-answer', 'choose-number', 'missing-number', 'next-step', 'true-false', 'compare', 'build-number', 'word-problem'],
+    mistakes: ['lost-zero', 'extra-zero', 'wrong-operation', 'neighbour-fact'],
+    terms: ['tens', 'hundreds', 'times-table'],
+    parent: {
+      goal: ["يضرب عشرات بحقايق الجدول", "Multiply tens using table facts"],
+      idea: ["٦ × ٤٠ يعني ست مرات أربع عشرات = ٢٤ عشرة = ٢٤٠", "6 × 40 is 6 times 4 tens, which is 24 tens, 240"],
+      offline: ["نعمل ٦ كومات، كل كومة ٤ ورقات عشرة جنيه لعبة، ونعد العشرات.", "Make 6 piles of 4 play ten-pound notes and count the tens."],
+    },
+    stories: [
+      { op: '*', text: ["في كل أتوبيس {b:rider}. {a} أتوبيسات فيهم كام راكب؟", "Each bus has {b:rider}. How many on {a} buses?"] },
+      { op: '*', text: ["الدفتر فيه {b} ورقة، ومعانا {a} دفاتر. كام ورقة؟", "A pad has {b} sheets. We have {a} pads. How many sheets?"] },
+      { op: '*', text: ["الفرن بيخبز {b:bread} في المرة، وخبز {a} مرات. كام رغيف؟", "An oven bakes {b:bread} at a time. How many in {a} rounds?"] },
+      { op: '*', text: ["الصف في الملعب فيه {b:chair}، وفيه {a} صفوف. كام كرسي؟", "A row has {b:chair}. There are {a} rows. How many chairs?"] },
+    ],
+  },
+  {
+    id: 'm-6-4', gen: 'box-two', strategy: 'box', targetMs: 10000,
+    numbers: [rule('*', [12, 49], [3, 9])],
+    types: ['fill-box', 'type-answer', 'choose-number', 'missing-number', 'next-step', 'fix-mistake', 'estimate', 'between', 'word-problem'],
+    mistakes: ['missing-parts', 'added-part', 'neighbour-fact', 'forgot-carry'],
+    terms: ['area-model', 'partial-products', 'splitting'],
+    parent: {
+      goal: ["يضرب عدد من خانتين في رقم بالفك", "Multiply two digits by one by splitting"],
+      idea: ["١٤ × ٦ = ١٠ × ٦ + ٤ × ٦ = ٦٠ + ٢٤ = ٨٤", "14 × 6 = 10 × 6 + 4 × 6 = 60 + 24 = 84"],
+      offline: ["نرسم مستطيل ونقسمه حتتين: عشرة وأربعة، وهو يكتب ناتج كل حتة.", "Draw a rectangle split into 10 and 4, and let the child write each part."],
+    },
+    stories: [
+      { op: '*', text: ["في كل عربية {a:rider}، والقطر فيه {b:wagon}. كام راكب؟", "Each wagon has {a:rider}. The train has {b:wagon}. How many riders?"] },
+      { op: '*', text: ["الفصل فيه {a:student}، والمدرسة فيها {b} فصول زيه. كام تلميذ؟", "A class has {a:student}. There are {b} such classes. How many students?"] },
+      { op: '*', text: ["القفص فيه {a:orange}، واشترينا {b} أقفاص. كام برتقانة؟", "A crate has {a:orange}. We buy {b} crates. How many oranges?"] },
+      { op: '*', text: ["العلبة فيها {a} قلم، ومعانا {b:box}. كام قلم؟", "A box has {a} pens. We have {b:box}. How many pens?"] },
+    ],
+  },
+  {
+    id: 'm-6-5', gen: 'box-three', strategy: 'box-three', targetMs: 10000,
+    numbers: [rule('*', [112, 489], [3, 9])],
+    types: ['fill-box', 'type-answer', 'choose-number', 'missing-number', 'next-step', 'estimate', 'between', 'fix-mistake', 'word-problem'],
+    mistakes: ['missing-parts', 'added-part', 'off-by-hundred', 'forgot-carry'],
+    terms: ['area-model', 'partial-products', 'place-value'],
+    parent: {
+      goal: ["يضرب مئات وعشرات وآحاد كل واحدة لوحدها", "Multiply hundreds, tens and ones one at a time"],
+      idea: ["٢٤٧ × ٣ = ٦٠٠ + ١٢٠ + ٢١ = ٧٤١", "247 × 3 = 600 + 120 + 21 = 741"],
+      offline: ["نلعب بفلوس ورق: ٣ ناس كل واحد معاه ورقتين مية و٤ عشرات و٧ جنيه.", "Give 3 players two hundreds, four tens and seven ones each, then total by kind."],
+    },
+    stories: [
+      { op: '*', text: ["المصنع بيعمل {a} شنطة في اليوم. في {b} أيام كام شنطة؟", "A factory makes {a} bags a day. How many in {b} days?"] },
+      { op: '*', text: ["القطر بيمشي {a:meter} في اللفة. في {b} لفات كام متر؟", "A toy train runs {a:meter} a lap. How far in {b} laps?"] },
+      { op: '*', text: ["المكتبة فيها {b} دواليب، وفي كل دولاب {a:book}. كام كتاب؟", "A library has {b} cases with {a:book} each. How many books?"] },
+      { op: '*', text: ["المزرعة جمعت {a:egg} كل يوم لمدة {b} أيام. كام بيضة؟", "A farm collects {a:egg} a day for {b} days. How many eggs?"] },
+    ],
+  },
+  {
+    id: 'm-6-6', gen: 'round-then-fix', strategy: 'round-then-fix', targetMs: 10000,
+    numbers: [rule('*', [19, 99], [3, 9])],
+    types: ['fastest-way', 'choose-number', 'type-answer', 'next-step', 'order-steps', 'missing-number', 'estimate', 'fix-mistake', 'true-false', 'word-problem'],
+    mistakes: ['forgot-to-fix', 'wrong-group', 'fixed-wrong-way', 'longer-way'],
+    terms: ['compensation', 'rounding', 'product'],
+    games: { apply: 'ticket-window' },
+    parent: {
+      goal: ["يقرب العدد ويعدل بعدها", "Round a factor, then adjust"],
+      idea: ["١٩ × ٦ = ٢٠ × ٦ − ٦ = ١٢٠ − ٦ = ١١٤", "19 × 6 = 20 × 6 − 6 = 120 − 6 = 114"],
+      offline: ["حاجة بـ ١٩ جنيه ومعانا ٦ منها: نحسب بعشرين ونرجع الباقي.", "Six things at 19 pounds: price them at 20 and hand back the change."],
+    },
+    stories: [
+      { op: '*', text: ["الساندوتش بـ {a:pound}، واشترينا {b}. ندفع كام؟", "A sandwich costs {a:pound}. We buy {b}. What do we pay?"] },
+      { op: '*', text: ["الأتوبيس فيه {a:seat}، ومعانا {b} أتوبيسات. كام كرسي؟", "A bus has {a:seat}. We have {b} buses. How many seats?"] },
+      { op: '*', text: ["الكراسة فيها {a} ورقة، ومعانا {b} كراسات. كام ورقة؟", "A notebook has {a} sheets. We have {b}. How many sheets?"] },
+      { op: '*', text: ["الفراشة بتزور {a:flower} في اليوم. في {b} أيام كام وردة؟", "A butterfly visits {a:flower} a day. How many in {b} days?"] },
+    ],
+  },
+  {
+    id: 'm-6-7', gen: 'double-halve', strategy: 'double-and-halve', targetMs: 10000,
+    numbers: [rule('*', [12, 48], 5), rule('*', 5, [12, 48]), rule('*', 25, [12, 48])],
+    types: ['type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'compare', 'fastest-way', 'match-pairs', 'word-problem'],
+    mistakes: ['forgot-to-double', 'forgot-to-halve', 'longer-way', 'off-by-one'],
+    terms: ['doubling-and-halving', 'half', 'double'],
+    parent: {
+      goal: ["يضرب في ٥ و٢٥ بإنه ينصص ويضاعف", "Multiply by 5 and 25 by halving and doubling"],
+      idea: ["١٦ × ٥ = ٨ × ١٠ = ٨٠", "16 × 5 = 8 × 10 = 80"],
+      offline: ["١٦ مجموعة صغيرة من ٥ حبات: نضم كل مجموعتين يبقوا ٨ مجموعات من عشرة.", "Take 16 groups of 5 beans and join them in pairs to get 8 groups of ten."],
+    },
+    stories: [
+      { op: '*', text: ["معانا {a:bag}، وفي كل شنطة {b:date}. كام تمرة؟", "{a:bag} hold {b:date} each. How many dates?"] },
+      { op: '*', text: ["فيه {a:team}، وكل فريق {b:player}. كام لاعب؟", "{a:team} have {b:player} each. How many players?"] },
+      { op: '*', text: ["الكانتين باع {a:box} عصير، والعلبة بـ {b:pound}. جمع كام؟", "A shop sells {a:box} of juice at {b:pound}. How much money?"] },
+      { op: '*', text: ["الرحلة فيها {a} ترابيزة، على كل ترابيزة {b:sandwich}. كام ساندوتش؟", "A trip sets {a} tables with {b:sandwich} each. How many?"] },
+    ],
+  },
+  {
+    id: 'm-6-8', gen: 'about', strategy: 'about-how-much', targetMs: 10000,
+    numbers: [rule('*', [21, 89], [3, 9])],
+    types: ['estimate', 'round', 'choose-number', 'type-answer', 'missing-number', 'between', 'true-false', 'compare', 'word-problem'],
+    mistakes: ['far-guess', 'far-station', 'wrong-place'],
+    terms: ['estimate', 'rounding', 'product'],
+    parent: {
+      goal: ["يقدر ناتج الضرب قبل ما يحسبه", "Estimate a product before working it out"],
+      idea: ["٣٨ × ٦ قريب من ٤٠ × ٦ = ٢٤٠", "38 × 6 is close to 40 × 6 = 240"],
+      offline: ["في السوق: الكيلو بكام تقريبًا؟ و٦ كيلو يطلعوا حوالي كام؟", "At the market, round a price per kilo and guess the cost of 6 kilos."],
+    },
+    stories: [
+      { op: '*', text: ["تذكرة الرحلة بـ {a:pound}، ورايحين {b}. ندفع كام؟", "A trip ticket is {a:pound}. {b} of us go. What is the cost?"] },
+      { op: '*', text: ["الصندوق فيه {a} مانجة، واشترينا {b} صناديق. كام مانجة؟", "A case has {a} mangoes. We buy {b} cases. How many mangoes?"] },
+      { op: '*', text: ["المركب بتشيل {a:rider}، وعملت {b} رحلات. شالت كام راكب؟", "A boat carries {a:rider} and makes {b} trips. How many riders?"] },
+      { op: '*', text: ["الخيط طوله {a:meter}، ومعانا {b} بكرات. كام متر؟", "A spool has {a:meter} of thread. How many on {b} spools?"] },
+    ],
+  },
+]);

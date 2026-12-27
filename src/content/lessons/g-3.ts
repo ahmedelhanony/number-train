@@ -50,7 +50,7 @@ export default stage('g-3', { terms: ['counting', 'number', 'digit'], youtube: {
   },
   {
     id: 'g-3-6', gen: 'garden-number', args: { range: [0, 10], looks: ['scatter'] }, numbers: [rule('count', [5, 10])], strategy: 'mark-as-you-count', stops: 3,
-    types: ['count-touch', 'match-quantity', 'put-in-basket', 'hear-pick', 'sort'], mistakes: ['stopped-early', 'counted-twice'],
+    types: ['count-touch', 'match-quantity', 'put-in-basket', 'hear-pick'], mistakes: ['stopped-early', 'counted-twice'],
     parent: {
       goal: ['يعدّ حاجات متلخبطة من غير ما ينط أو يكرر', 'Count a messy group with no skips or repeats'],
       idea: ['كل حاجة نعدّها نحرّكها على جنب', 'Move each thing aside once it is counted'],
@@ -59,7 +59,7 @@ export default stage('g-3', { terms: ['counting', 'number', 'digit'], youtube: {
   },
   {
     id: 'g-3-7', gen: 'garden-number', args: { range: [0, 10], looks: ['scatter', 'bed', 'fingers'] }, numbers: [rule('count', [5, 9])], strategy: 'moving-keeps-number',
-    types: ['sort', 'match-quantity', 'count-touch', 'quick-look', 'put-in-basket'], mistakes: ['stopped-early', 'counted-twice'],
+    types: ['match-quantity', 'count-touch', 'quick-look', 'put-in-basket', 'hear-pick'], mistakes: ['stopped-early', 'counted-twice'],
     parent: {
       goal: ['يعرف إن العدد ما بيتغيرش لما الحاجات تتحرك', 'Know that moving things keeps the number'],
       idea: ['سبعة لازقين أو متفرقين: هم سبعة', 'Seven close or spread apart is still seven'],

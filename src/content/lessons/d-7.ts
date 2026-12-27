@@ -1,0 +1,116 @@
+/** Luxor: all four operations together */
+import { storiesOf } from '../voice/divide';
+import { rule, stage } from './draft';
+
+export default stage('d-7', { targetMs: 10000 }, [
+  {
+    id: 'd-7-1', gen: 'order-ops', strategy: 'order-signs', numbers: [rule('*', [2, 9], [2, 9])],
+    args: { forms: ['a+b*c', 'a*b+c', 'a-b*c', 'a*b-c'], vars: { a: [2, 40], b: [2, 9], c: [2, 9] } },
+    types: ['which-first', 'type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'word-problem', 'fix-mistake'],
+    mistakes: ['left-to-right', 'off-by-one', 'right-line', 'neighbour-fact'], terms: ['order-of-operations', 'operation', 'equation'],
+    youtube: { ar: ['cs8Uptk4X28'] },
+    games: { learn: 'traffic-light' },
+    stories: storiesOf('d-7-1'),
+    parent: {
+      goal: ['يعرف الضرب والقسمة قبل الجمع والطرح', 'Do times and divide before plus and minus'],
+      idea: ['٣ + ٤ × ٢ = ٣ + ٨ = ١١', '3 + 4 × 2 = 3 + 8 = 11'],
+      offline: ['نحكي: ٣ جنيه ومعاهم ٤ عملات بـ ٢، المجموع كام؟ ونكتبها.', 'Three pounds plus four 2-pound coins: find the total, then write it.'],
+    },
+  },
+  {
+    id: 'd-7-2', gen: 'order-ops', strategy: 'brackets-first', numbers: [rule('*', [2, 9], [2, 9])],
+    args: { forms: ['(a+b)*c', 'a*(b+c)', '(a-b)*c', '(a+b)/c'], vars: { a: [6, 30], b: [2, 9], c: [2, 9] } },
+    types: ['which-first', 'type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'word-problem', 'compare'],
+    mistakes: ['left-to-right', 'off-by-one', 'neighbour-fact', 'not-equal'], terms: ['parentheses', 'order-of-operations', 'operation'],
+    youtube: { ar: ['cs8Uptk4X28'] },
+    games: { learn: 'traffic-light' },
+    stories: storiesOf('d-7-2'),
+    parent: {
+      goal: ['يبدأ من جوه الأقواس', 'Start inside the parentheses'],
+      idea: ['(٣ + ٤) × ٢ = ١٤', '(3 + 4) × 2 = 14'],
+      offline: ['نرتّب ٢ أطباق في كل واحد ٣ بلحات و٤ لوز، ونكتبها بأقواس.', 'Two plates, each with 3 dates and 4 nuts: write it with parentheses.'],
+    },
+  },
+  {
+    id: 'd-7-3', gen: 'friendly-three', strategy: 'friendly-pair', numbers: [rule('*', [2, 9], [2, 9])],
+    targetMs: 10000, types: ['fastest-way', 'type-answer', 'choose-number', 'missing-number', 'next-step', 'true-false', 'word-problem'],
+    mistakes: ['longer-way', 'stopped-early', 'off-by-ten', 'off-by-one'], terms: ['associative-property', 'product', 'factor'],
+    youtube: {},
+    games: { learn: 'track-switch' },
+    stories: storiesOf('d-7-3'),
+    parent: {
+      goal: ['يختار الرقمين السهلين الأول', 'Multiply the two easy numbers first'],
+      idea: ['٤ × ٢٧ × ٢٥ = ١٠٠ × ٢٧ = ٢٧٠٠', '4 × 27 × 25 = 100 × 27 = 2700'],
+      offline: ['ندوّر في أسعار السوق على ٢٥ و٤ و٥ و٢ ونضربهم الأول.', 'Hunt for 25 and 4, or 5 and 2, and multiply those first.'],
+    },
+  },
+  {
+    id: 'd-7-4', gen: 'which-operation', strategy: 'picture-first', numbers: [rule('+', [12, 90], [12, 90]), rule('-', [30, 99], [11, 29]), rule('*', [2, 5], [2, 9]), rule('/', [6, 40], [2, 5], [2, 8])],
+    targetMs: null, types: ['word-problem', 'build-bar', 'missing-sign', 'choose-number', 'type-answer', 'missing-number', 'make-question'],
+    mistakes: ['wrong-operation', 'neighbour-fact', 'added-all', 'off-by-ten'], terms: ['bar-model', 'word-problem', 'operation'],
+    youtube: {},
+    games: { learn: 'story-bar' },
+    stories: storiesOf('d-7-4'),
+    parent: {
+      goal: ['يختار العملية من العلاقة مش من كلمة', 'Choose the operation from the relationship'],
+      idea: ['نرسم: معانا الأجزاء ولا الكل؟ وبعدها نختار', 'Draw it: do we know the parts or the whole?'],
+      offline: ['نحكي حكايتين فيهم كلمة «فضل» وكل واحدة بعملية مختلفة.', 'Tell two stories with the word "left" that need different operations.'],
+    },
+  },
+  {
+    id: 'd-7-5', gen: 'fair-share', strategy: 'fair-share', numbers: [rule('/', [6, 90], 3)],
+    args: { forms: ['(a+b+c)/d'], vars: { a: [1, 2], b: [1, 2], c: [1, 2], d: [3, 3] } },
+    targetMs: null, types: ['type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'word-problem', 'fix-mistake'],
+    mistakes: ['forgot-to-share', 'neighbour-fact', 'left-to-right', 'off-by-one', 'right-line'], terms: ['average', 'sharing', 'sum'],
+    youtube: {},
+    games: { learn: 'share-riders' },
+    stories: storiesOf('d-7-5'),
+    parent: {
+      goal: ['يحسب المتوسط', 'Work out the average'],
+      idea: ['٦ و٨ و١٠: مجموعهم ٢٤، على ٣ = ٨', '6, 8 and 10 make 24, shared by 3 is 8'],
+      offline: ['نعمل ٣ أبراج مكعبات مختلفة ونسوّيهم، ونقيس الطول.', 'Build 3 towers of blocks, level them, and count the height.'],
+    },
+  },
+  {
+    id: 'd-7-6', gen: 'order-ops', strategy: 'two-steps', numbers: [rule('*', [2, 9], [2, 9])],
+    args: { forms: ['a*b-c', 'a*b+c', '(a-b)/c', 'a+b*c'], vars: { a: [3, 90], b: [3, 30], c: [2, 9] } },
+    targetMs: null, types: ['word-problem', 'type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'estimate'],
+    mistakes: ['left-to-right', 'far-guess', 'off-by-one', 'off-by-ten'], terms: ['two-step-problem', 'word-problem', 'operation'],
+    youtube: {},
+    games: { learn: 'ticket-window', apply: 'story-bar' },
+    stories: storiesOf('d-7-6'),
+    parent: {
+      goal: ['يحل مسائل من خطوتين', 'Solve two-step problems'],
+      idea: ['٣ كراتين × ٢٤، باع ٥٠، فضل ٢٢', '3 boxes of 24, sell 50, 22 left'],
+      offline: ['من السوق: ٣ كيلو بـ ١٥، ودفعنا ٥٠، الباقي كام؟', 'From the market: 3 kilos at 15, paid 50. What change comes back?'],
+    },
+  },
+  {
+    id: 'd-7-7', gen: 'order-ops', strategy: 'small-questions', numbers: [rule('*', [2, 9], [2, 9])],
+    args: { forms: ['a*b+c*d', '(a*b-c)/d', 'a*b-c+d', '(a+b)*c-d'], vars: { a: [6, 30], b: [3, 12], c: [2, 9], d: [2, 9] } },
+    targetMs: null, types: ['word-problem', 'type-answer', 'choose-number', 'next-step', 'missing-number', 'true-false', 'order-steps'],
+    mistakes: ['left-to-right', 'far-guess', 'off-by-one', 'off-by-ten'], terms: ['two-step-problem', 'word-problem', 'equation'],
+    youtube: {},
+    games: { learn: 'ticket-window', apply: 'story-bar' },
+    stories: storiesOf('d-7-7'),
+    parent: {
+      goal: ['يحل مسائل من تلات خطوات', 'Solve problems with three steps'],
+      idea: ['نكتب كل سؤال صغير لوحده، ونحل بالترتيب', 'Write each small question and solve them in order'],
+      offline: ['نخطط ليوم خروج: تذاكر وأكل ومواصلات، سؤال ورا سؤال.', 'Plan an outing: tickets, food and transport, one question at a time.'],
+    },
+  },
+  {
+    id: 'd-7-8', gen: 'order-ops', strategy: 'reasonable', numbers: [rule('*', [2, 9], [2, 9])],
+    args: { forms: ['a+b-c', 'a+b-c', 'a*b-c', 'a+b*c'], vars: { a: [19, 49], b: [11, 29], c: [12, 19] } },
+    targetMs: null, types: ['fix-mistake', 'estimate', 'word-problem', 'true-false', 'between', 'type-answer', 'choose-number', 'missing-number'],
+    mistakes: ['left-to-right', 'far-guess', 'off-by-ten', 'wrong-place', 'right-line'], terms: ['reasonable-answer', 'extra-information', 'estimate'],
+    youtube: {},
+    games: { learn: 'mistake-detective' },
+    stories: storiesOf('d-7-8'),
+    parent: {
+      goal: ['يراجع الإجابة ويشيل المعلومة الزيادة', 'Check an answer and drop extra facts'],
+      idea: ['نقدّر الأول: ٤٨ + ٣١ حوالي ٨٠', 'Estimate first: 48 + 31 is about 80'],
+      offline: ['نقول معلومة زيادة في الحكاية، والطفل يقول «مش لازمانا».', 'Add a useless fact to a story and let the child catch it.'],
+    },
+  },
+]);

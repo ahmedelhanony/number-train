@@ -6,7 +6,7 @@ import { eq, ROW, solution, STACK, finish, valueOf, type Tools } from './builder
 import { fromProblem, type Make, type Override, type Overrides } from './builder';
 import { nearNumbers } from './kit-mistakes';
 import { numbers } from './kit-numbers';
-import { array, cutArray, seated, wagon } from './kit-pics';
+import { array, box, cutArray, seated, wagon } from './kit-pics';
 import { step, tokensOf } from './kit-say';
 import { tell } from './kit-stories';
 import { expr, solved, sum, three, written } from './kit-sums';
@@ -177,7 +177,7 @@ const nines: Make = (ctx) => {
   const [a, b] = pair(ctx, () => true), n = b === 9 ? a : b, c = 9 * n;
   const p = solved(ctx, '*', a, b, 'ten-minus');
   return {
-    ...p, first: firstStep(`${n}-1=?`, n - 1), slips: [wrong(n, 'forgot-to-fix'), wrong(n + 1, 'wrong-group')],
+    ...p, first: firstStep(`${a}*${b}=?*10+${10 - n}`, n - 1), slips: [wrong(n, 'forgot-to-fix'), wrong(n + 1, 'wrong-group')],
     steps: [step(ctx, 'how.m.nine.1', `${n}-1=${n - 1}`, cutArray(10, n, 9)), step(ctx, 'how.m.nine.2', `${n - 1}+${10 - n}=9`, null), step(ctx, 'how.m.nine.3', `${a}*${b}=${c}`, array(a, b))],
   };
 };
@@ -229,10 +229,10 @@ const divisors = (n: number) => Array.from({ length: n }, (_, i) => i + 1).filte
 const pairsLine = (n: number) => divisors(n).filter((d) => d * d <= n).map((d) => fact(d, n / d));
 const factors: Make = (ctx) => {
   const p = sum(ctx, 'auto'), c = p.a * p.b;
-  return { ...p, before: spec('doors', { n: c, open: [] }), after: spec('doors', { n: c, open: divisors(c) }), draw: arrays, steps: [step(ctx, 'how.m.doors.1', `1*${c}=${c}`, spec('doors', { n: c, open: [1, c] })), step(ctx, 'how.m.doors.2', `${p.a}*${p.b}=${c}`, spec('doors', { n: c, open: divisors(c) }))] };
+  return { ...p, before: null, after: null, draw: arrays, steps: [step(ctx, 'how.m.doors.1', `1*${c}=${c}`, spec('doors', { n: c, open: [1, c] })), step(ctx, 'how.m.doors.2', `${p.a}*${p.b}=${c}`, spec('doors', { n: c, open: divisors(c) }))] };
 };
 const factorLine = detective((p, t) => {
-  const c = p.a * p.b, good = shuffle(t.ctx.rng, pairsLine(c)).slice(0, 2), d = pick(t.ctx.rng, [2, 3, 4, 5, 6, 7, 8, 9].filter((x) => c % x !== 0)), m = Math.ceil(c / d);
+  const c = p.a * p.b, good = shuffle(t.ctx.rng, pairsLine(c)).slice(0, 2), d = pick(t.ctx.rng, [2, 3, 4, 5, 6, 7, 8, 9].filter((x) => c % x !== 0 && (x < c || c < 6))), m = Math.ceil(c / d);
   return { good, bad: `${d}*${m}=${c}`, right: `${d}*${m}=${d * m}` };
 });
 /** how many doors (factors) has this number? */
@@ -243,7 +243,7 @@ const doorCount: Override = (p, t) => {
   const wrongs = [wrong(count - 2, 'lost-one-self'), wrong(count - 1, 'lost-one-self'), wrong(count + 1, 'off-by-one'), wrong(n, 'factor-multiple'), ...nearNumbers(count)];
   return typedOr(t, {
     prompt: `${n}-${n}+${count}`, answer, ask: t.say('q.m.doors'), show: { tokens: [String(n)], ...(t.level <= 2 ? { shape: spec('doors', { n, open: [] }) } : {}) },
-    solve: [step(t.ctx, 'how.m.doors.count', null, spec('doors', { n, open: list })), finish(t.ctx, [String(n), '-', String(n), '+', answer, '=', answer], spec('doors', { n, open: list }))],
+    solve: [step(t.ctx, 'how.m.doors.count', null, spec('doors', { n, open: list })), finish(t.ctx, [answer], spec('doors', { n, open: list }))],
   }, wrongs);
 };
 
@@ -275,10 +275,15 @@ const twoStepStory: Override = (p, t, base) => {
 /* ------------------------------------------------------------------- tens, hundreds and the box (stage 6) */
 const shift: Make = (ctx) => sum(ctx, 'place-shift');
 const round_ = (n: number) => n % 10 === 0;
-const zeroFacts: Make = (ctx) => solved(ctx, '*', ...pair(ctx, (a, b) => round_(a) || round_(b)), 'zeros');
+/** both sides are a table digit or whole tens, at least one of them tens */
+const tensSum = (a: number, b: number) => (round_(a) || a < 10) && (round_(b) || b < 10) && (a > 9 || b > 9);
+const zeroFacts: Make = (ctx) => solved(ctx, '*', ...pair(ctx, tensSum), 'zeros');
 const noZero = (n: number) => !String(n).includes('0');
 const twoBox: Make = (ctx) => solved(ctx, '*', ...pair(ctx, (a) => a % 10 !== 0), 'box');
 const threeBox: Make = (ctx) => solved(ctx, '*', ...pair(ctx, noZero), 'box');
+
+/** the box would show the very part that is asked for */
+const plainStep: Override = (_p, _t, base) => { const b = base(); return b && { ...b, show: { tokens: b.show.tokens! } }; };
 
 const roundFix: Make = (ctx) => {
   const [a, b] = pair(ctx, (x) => x % 10 >= 8), t = Math.ceil(a / 10) * 10, d = t - a, p = solved(ctx, '*', a, b, 'round-fix');
@@ -307,6 +312,13 @@ const nearTen: Override = (p, t) => {
 const column: Make = (ctx) => written(ctx);
 const carries = (a: number, b: number): number => { let c = 0, k = 0; for (const d of String(a).split('').reverse().slice(0, -1)) { c = Math.floor((+d * b + c) / 10); if (c) k++; } return k; };
 const columnOf = (ok: (a: number, b: number) => boolean): Make => (ctx) => { const [a, b] = pair(ctx, ok); return written(ctx, { op: '*', a, b }); };
+/** the box is shown first, then the same numbers in a column */
+const boxFirst: Make = (ctx) => {
+  const p = written(ctx), b = p.box;
+  if (!b) return p;
+  const cells = b.down.map((d) => b.across.map((x) => x * d));
+  return { ...p, steps: [step(ctx, 'how.box.2', null, box(b.across, b.down, cells)), ...p.steps] };
+};
 /** the typical slips of the column, put in front of the choices */
 function slipsOfColumn(a: number, b: number): Wrong[] {
   const out: Wrong[] = [];
@@ -373,19 +385,19 @@ export const multiply: Generators = {
   'times-as-many': t(asMany, { 'word-problem': twoStepStory }),
   'shift': t(shift),
   'zero-facts': t(zeroFacts),
-  'box-two': t(twoBox),
+  'box-two': t(twoBox, { 'next-step': plainStep }),
   'box-three': t(threeBox),
   'round-then-fix': t(roundFix),
   'double-halve': t(halve),
   'about': t(about, { round: nearTen }),
-  'box-to-column': t(withSlips(column)),
+  'box-to-column': t(withSlips(boxFirst)),
   'carry-once': t(withSlips(columnOf((a, b) => carries(a, b) === 1))),
   'carry-chain': t(withSlips(columnOf((a, b) => carries(a, b) >= 2))),
   'zero-middle': t(withSlips(columnOf((a) => String(a).slice(1, -1).includes('0')))),
   'column-mul': t(withSlips(column)),
   'whole-tens': t(wholeTens),
-  'box-four': t(withSlips(twoBox)),
+  'box-four': t(withSlips((ctx) => solved(ctx, '*', ...pair(ctx, (a, b) => a % 10 !== 0 && b % 10 !== 0), 'box')), { 'next-step': plainStep }),
   'two-lines': t(twoLines),
-  'zeros-inside': t(withSlips(columnOf((a, b) => String(a).includes('0') || String(b).includes('0')))),
+  'zeros-inside': t(withSlips(columnOf((a) => String(a)[1] === '0'))),
   'head-or-paper': t(headOrPaper),
 };

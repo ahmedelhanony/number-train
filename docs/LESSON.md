@@ -55,5 +55,16 @@ return <GameShell run={run} game="fill-wagon" onLeave={() => goHome(childId)} />
 - `<GameShell unknown />` adds "I don't know yet" (counts as a mistake). `noDemo` skips the hand. `game` may be the `GameDef` itself while you write it.
 - Each answer is saved with `store.attempt` and the engine's `onAnswer`, times by the measuring rules (`src/ui/lesson/watch.ts`). `record: false` for previews; `onAttempt` hands you the record.
 
+## The lesson journey, for the other areas
+
+- Steps (`src/ui/lesson/journey.ts`): trains `remember → film → together → offer → alone → race → apply → exit → repair → champion → how → result`, garden `film → together → alone → exit → repair → result`. The place is kept in this phone after every answer; opening any lesson route goes on from it.
+- FILM: when the film of a lesson ends or is skipped call `afterFilm(childId, lessonId)` from `src/ui/lesson`. With `review: true` just go back. The language chosen for this lesson: `placeOf(childId, lessonId)?.lang ?? profile.lang`.
+- WORLD: optional lines are found by name: `lesson.<id>` is said when the lesson opens, `praise.<strategy>` after right answers, `cure.<error-name>` after the first slip and at the start of a short cure. `games.apply` gets two `word-problem` questions (levels 3 and 4 to 6), `games.speed` level 7. Look at one lesson: `preview/widgets.html?lesson=<id>&sheet=1&variant=en-latn`.
+- PLACEMENT: `useRun({ mode: 'placement', rules: 'test', slots: [{ lessonId, type, level, ready: question }], … })` with `<GameShell unknown noDemo />`; `onAttempt` gives the time and the answer.
+- APP: `finishStep` is called when a step of today's session ends inside these screens; `practice` reads `currentStep` to know a cure (`strengthen:`) or a race on its own (`speed`).
+- `cardQuestion(cardId, level, rng, gender, avoid)` turns any review card into a question.
+- Attributes for tests: `.q-shell[data-phase][data-hint][data-question]`, `[data-choice]`, `[data-item]`, `[data-drop]`, `[data-hit]`, `[data-key]`, `[data-done]`, `[data-help]`, `[data-pause]`, `[data-go]`, `[data-second]`, `[data-solved]`.
+
 ## Trying your game by hand and by script
+`preview/lesson.html?lesson=a-3-3&variant=ar-arab&fresh=1` opens the real app at a lesson with a made-up child (`&fast=1` does not wait for the sound); `preview/lesson.play.mjs` plays the whole lesson by touch and comes back in the middle.
 `preview/play.ts` answers any question of the standard widgets; `preview/widgets.play.mjs` does it with real touches on a phone and compares the record. Copy its `hands` for your own game.

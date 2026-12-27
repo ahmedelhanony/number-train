@@ -46,7 +46,7 @@
 
 .films { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .films > li { display: grid; gap: 8px; padding: 12px 14px; border-radius: 18px; background: var(--white); border: 3px solid var(--ink); }
-.film-row { display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; text-align: start; min-height: 56px; }
+.film-row { display: flex; align-items: center; gap: 14px; padding: 8px 0; border: 0; background: none; text-align: start; min-height: 56px; }
 .film-row > i { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--sunset); display: grid; place-items: center; }
 .film-row small { display: block; }
 .film-row b { display: block; font: 700 21px/1.25 var(--title); }

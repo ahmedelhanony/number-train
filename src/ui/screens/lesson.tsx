@@ -7,7 +7,7 @@ import { useApp, useChild } from '../../app/store';
 import type { ChildState, Lesson } from '../../types';
 import { stageOf } from '../../types';
 import { getStage, loadLesson, stageTitle } from '../../content';
-import { say } from '../../content/voice';
+import { hasLine, say } from '../../content/voice';
 import terms from '../../content/terms.json';
 import { lessonMeta, lessonStatus, toLatn } from '../../engine';
 import { t } from '../../i18n';
@@ -18,7 +18,7 @@ import { Scene } from '../kit/art';
 import { GameShell, savePlace, useRun } from '../lesson';
 import { firstStep, newPlace, placeKey, runKey, screenOf, slotsOf } from '../lesson/journey';
 import { Stop, Stops, useLesson, usePlace, type Lessoning } from '../lesson/pages';
-import { Words } from '../widgets';
+import { speak, Words } from '../widgets';
 
 interface Term { ar: string; en: string; explain: { ar: string; en: string }; clips: { word: string; explain: string } }
 const TERMS = terms as unknown as Record<string, Term>;
@@ -33,10 +33,13 @@ function Start({ s, l }: { s: ChildState; l: Lesson }) {
   const id = s.profile.id, done = s.doneLessons.includes(l.id), at = usePlace(s, l, (f, kept) => (kept && kept.step !== 'result' && kept.way === 'full' ? kept : newPlace('full', done ? 'alone' : firstStep(f), kept?.lang ?? null))), [going, go] = useState(false);
   if (going && at.place.step === 'remember') return <Remember s={s} l={l} at={at} />;
   if (going && at.place.step === 'reminder') return <Reminder s={s} l={l} at={at} />;
+  if (going) return <main className="q-page" data-screen="lesson" />;
   return <Cover s={s} l={l} at={at} done={done} onGo={() => { const to = screenOf(at.place.step); if (to === 'lesson') go(true); else useApp.getState().go(to, { childId: id, lessonId: l.id }); }} />;
 }
 function Cover({ s, l, at, done, onGo }: { s: ChildState; l: Lesson; at: Lessoning; done: boolean; onGo(): void }) {
   const { who, lang, facts, place } = at, id = s.profile.id, stage = l.world === 'secret' ? null : getStage(stageOf(l.id)), [open, show] = useState<'terms' | 'parent' | null>(null), fresh = place.step === firstStep(facts), words = l.terms.map((k) => TERMS[k]).filter((x) => !!x);
+  // the world writers give each lesson one line that says what it brings
+  useEffect(() => { if (hasLine(`lesson.${l.id}`)) void speak(say(`lesson.${l.id}`, s.profile.gender), lang); return () => player.stop(); }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   const keys = [...(words.length ? [<Button key="t" kind="quiet" onClick={() => show('terms')} data-terms=""><Icon name="sound" />{t(who, 'lesson.terms')}</Button>] : []), <Button key="p" kind="quiet" onClick={() => show('parent')} data-parent="">{t(who, 'lesson.parent')}</Button>];
   return (
     <main className="q-page" data-screen="lesson" data-world={facts.garden ? 'garden' : 'train'} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>

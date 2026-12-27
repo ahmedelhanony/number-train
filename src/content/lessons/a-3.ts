@@ -3,7 +3,7 @@ import { rule, stage } from './draft';
 
 export default stage('a-3', { targetMs: 3000, terms: ['make-ten', 'sum', 'altogether'] }, [
   {
-    id: 'a-3-1', gen: 'by-way', args: { way: 'ten-plus' }, strategy: 'ten-plus', numbers: [rule('+', 10, [1, 9]), rule('+', [1, 9], 10)],
+    id: 'a-3-1', gen: 'by-way', args: { way: 'ten-plus' }, strategy: 'ten-plus-some', numbers: [rule('+', 10, [1, 9]), rule('+', [1, 9], 10)],
     types: ['choose-number', 'match-picture', 'type-answer', 'missing-number', 'flash', 'hear-and-type', 'word-problem', 'true-false', 'match-pairs'],
     mistakes: ['lost-ten', 'glued-digits'], terms: ['teen-numbers', 'tens', 'ones'],
     parent: {

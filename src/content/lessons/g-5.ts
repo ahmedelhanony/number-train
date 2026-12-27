@@ -5,7 +5,7 @@ import { rule, stage } from './draft';
 const wide: [number, number] = [0, 100];
 export default stage('g-5', { terms: ['teen-numbers', 'ten-frame', 'number'], youtube: { ar: ['4Y8pceGAdAg', '2xgyEC9WCA4'], en: ['NjAg_Tb7wVc'] } }, [
   {
-    id: 'g-5-1', gen: 'garden-number', strategy: 'ten-and-more', args: { focus: 11, range: [0, 20] }, numbers: [rule('count', [10, 12])],
+    id: 'g-5-1', gen: 'garden-number', strategy: 'ten-then-extra', args: { focus: 11, range: [0, 20] }, numbers: [rule('count', [10, 12])],
     types: ['put-in-basket', 'count-touch', 'hear-pick', 'match-quantity', 'complete-bed', 'hidden-part'], mistakes: ['stopped-early', 'counted-twice', 'lost-ten'],
     parent: {
       goal: ['يعرف حداشر: عشرة وواحد', 'Know eleven: ten and one'],
@@ -14,7 +14,7 @@ export default stage('g-5', { terms: ['teen-numbers', 'ten-frame', 'number'], yo
     },
   },
   {
-    id: 'g-5-2', gen: 'garden-number', strategy: 'ten-and-more', args: { focus: 12, range: wide }, numbers: [rule('count', [10, 13])],
+    id: 'g-5-2', gen: 'garden-number', strategy: 'ten-then-extra', args: { focus: 12, range: wide }, numbers: [rule('count', [10, 13])],
     types: ['hear-pick', 'match-quantity', 'quick-look', 'complete-bed', 'hidden-part', 'put-in-basket'], mistakes: ['lost-ten', 'stopped-early', 'reversed-digits', 'counted-twice'],
     parent: {
       goal: ['يعرف اتناشر: عشرة واتنين', 'Know twelve: ten and two'],
@@ -59,7 +59,7 @@ export default stage('g-5', { terms: ['teen-numbers', 'ten-frame', 'number'], yo
     },
   },
   {
-    id: 'g-5-7', gen: 'garden-number', strategy: 'ten-first', args: { range: [0, 20] }, numbers: [rule('count', [11, 20])], terms: ['counting', 'teen-numbers', 'ten-frame'],
+    id: 'g-5-7', gen: 'garden-number', strategy: 'ten-pile-first', args: { range: [0, 20] }, numbers: [rule('count', [11, 20])], terms: ['counting', 'teen-numbers', 'ten-frame'],
     types: ['put-in-basket', 'count-touch', 'hear-pick', 'match-quantity', 'complete-bed'], mistakes: ['stopped-early', 'counted-twice', 'lost-ten', 'teen-or-ty'],
     parent: {
       goal: ['يعدّ ويجيب لحد عشرين', 'Count out any number up to twenty'],

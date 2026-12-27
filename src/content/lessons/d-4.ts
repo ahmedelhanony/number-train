@@ -1,0 +1,128 @@
+/** Tahta: dividing in the head and in chunks */
+import { storiesOf } from '../voice/divide';
+import { rule, stage } from './draft';
+
+export default stage('d-4', { }, [
+  {
+    id: 'd-4-1', gen: 'sum', strategy: 'shift-places', numbers: [rule('/', [20, 990], 10, [2, 99]), rule('/', [200, 9900], 100, [2, 99]), rule('/', [2000, 9000], 1000, [2, 9])],
+    args: { way: 'place-shift' },
+    targetMs: 4000, types: ['type-answer', 'choose-number', 'missing-number', 'true-false', 'compare', 'match-pairs', 'word-problem'],
+    mistakes: ['extra-zero', 'wrong-operation', 'neighbour-fact', 'off-by-one'], terms: ['division', 'place-value', 'zero'],
+    youtube: {},
+    games: { learn: 'place-bank' },
+    stories: storiesOf('d-4-1'),
+    parent: {
+      goal: ['يقسم على ١٠ و١٠٠ و١٠٠٠', 'Divide by 10, 100 and 1000'],
+      idea: ['٤٥٠٠ ÷ ١٠٠ = ٤٥، كل رقم نزل خانتين', '4500 ÷ 100 = 45, each digit drops two places'],
+      offline: ['بالفلوس: ٣٠٠ جنيه فيها كام عشرة؟ وكام مية؟', 'With money: how many tens are in 300 pounds? How many hundreds?'],
+    },
+  },
+  {
+    id: 'd-4-2', gen: 'zeros-divide', strategy: 'tens-like-ones', numbers: [rule('/', [80, 810], [2, 9], [20, 90])],
+    targetMs: 4000, types: ['type-answer', 'choose-number', 'missing-number', 'next-step', 'true-false', 'compare', 'word-problem'],
+    mistakes: ['lost-zero', 'extra-zero', 'neighbour-fact'], terms: ['division', 'tens', 'place-value'],
+    youtube: {},
+    games: { learn: 'table-tower' },
+    stories: storiesOf('d-4-2'),
+    parent: {
+      goal: ['يقسم الأعداد اللي آخرها صفر', 'Divide numbers that end in zero'],
+      idea: ['٢٤٠ ÷ ٦: أربع وعشرين عشرة على ٦ = ٤ عشرات', '240 ÷ 6: 24 tens split 6 ways is 4 tens'],
+      offline: ['نعمل ٨ حزم عيدان بعشرة، ونوزّعها على ٤، ونعدّ العيدان.', 'Bundle sticks in tens, share 8 bundles by 4, and count.'],
+    },
+  },
+  {
+    id: 'd-4-3', gen: 'split-places', strategy: 'split-places', numbers: [rule('/', [22, 99], [2, 4], [11, 49]), rule('/', [222, 999], [2, 3], [111, 333])],
+    targetMs: 10000, types: ['type-answer', 'choose-number', 'next-step', 'missing-number', 'fix-mistake', 'true-false', 'word-problem'],
+    mistakes: ['wrong-part', 'neighbour-fact', 'off-by-ten', 'off-by-one', 'right-line'], terms: ['division', 'splitting', 'place-value'],
+    youtube: {},
+    games: { learn: 'place-bank' },
+    stories: storiesOf('d-4-3'),
+    parent: {
+      goal: ['يقسم خانة خانة في دماغه', 'Divide place by place in the head'],
+      idea: ['٨٤ ÷ ٢ = ٤٠ + ٢', '84 ÷ 2 = 40 + 2'],
+      offline: ['٤ ورقات بعشرة و٨ جنيه على ٤: الأول العشرات، وبعدها الفكة.', 'Share four 10-pound notes and 8 coins by 4: notes first, then coins.'],
+    },
+  },
+  {
+    id: 'd-4-4', gen: 'sum', strategy: 'split-smart', numbers: [rule('/', [36, 99], [3, 8], [11, 19])],
+    args: { way: 'split-smart' },
+    targetMs: 10000, types: ['fill-box', 'type-answer', 'choose-number', 'next-step', 'missing-number', 'fix-mistake', 'true-false', 'word-problem'],
+    mistakes: ['lost-leftover', 'wrong-part', 'neighbour-fact', 'right-line', 'off-by-one'], terms: ['division', 'splitting', 'area-model'],
+    youtube: { ar: ['GmQelkgFwl8'] },
+    games: { learn: 'area-box' },
+    stories: storiesOf('d-4-4'),
+    parent: {
+      goal: ['يفك العدد لأجزاء بتتقسم', 'Split a number into parts that divide'],
+      idea: ['٩٦ ÷ ٦ = ٦٠ ÷ ٦ + ٣٦ ÷ ٦ = ١٦', '96 ÷ 6 = 60 ÷ 6 + 36 ÷ 6 = 16'],
+      offline: ['نقسم ٥٢ حبة على ٤: الأول ٤٠، وبعدها ١٢، ونجمع النصيبين.', 'Share 52 beans by 4: first 40, then 12, and add the shares.'],
+    },
+  },
+  {
+    id: 'd-4-5', gen: 'sum', strategy: 'halve-twice', numbers: [rule('/', [24, 600], 4, [6, 150])],
+    args: { way: 'half-half' },
+    targetMs: 10000, types: ['type-answer', 'choose-number', 'next-step', 'missing-number', 'fastest-way', 'true-false', 'word-problem'],
+    mistakes: ['halved-once', 'halved-twice', 'wrong-operation', 'longer-way'], terms: ['half', 'quarter', 'doubling-and-halving'],
+    youtube: {},
+    games: { learn: 'track-switch' },
+    stories: storiesOf('d-4-5'),
+    parent: {
+      goal: ['يقسم على ٤ بالنص مرتين', 'Divide by 4 by halving twice'],
+      idea: ['٩٦ ÷ ٤: نص ٩٦ هو ٤٨، ونص ٤٨ هو ٢٤', '96 ÷ 4: half is 48, half again is 24'],
+      offline: ['رغيف أو برتقانة: نص، وبعدها نص النص، ونقول كل واحد من الأربعة أخد إيه.', 'Halve an orange, then halve each half, for four people.'],
+    },
+  },
+  {
+    id: 'd-4-6', gen: 'sum', strategy: 'chunks', numbers: [rule('/', [66, 297], [3, 9], [11, 39])],
+    args: { way: 'chunks' },
+    targetMs: 10000, types: ['type-answer', 'choose-number', 'next-step', 'missing-number', 'fix-mistake', 'true-false', 'word-problem'],
+    mistakes: ['forgot-to-add-chunks', 'lost-leftover', 'neighbour-fact', 'right-line', 'off-by-one'], terms: ['division', 'partial-quotients', 'repeated-addition'],
+    youtube: { ar: ['BbOlqPi7-jg', 'GmQelkgFwl8'], en: ['KGMf314LUc0'] },
+    games: { learn: 'chunk-division' },
+    stories: storiesOf('d-4-6'),
+    parent: {
+      goal: ['يقسم على دفعات لحد ما يخلص', 'Divide in chunks until nothing is left'],
+      idea: ['١٣٨ ÷ ٦: عشرة، وعشرة، وتلاتة = ٢٣', '138 ÷ 6: ten, ten and three make 23'],
+      offline: ['من ٧٨ حبة نشيل عشر أطباق في كل واحد ٦، وبعدها تلاتة كمان.', 'From 78 beans take ten groups of 6, then three more groups.'],
+    },
+  },
+  {
+    id: 'd-4-7', gen: 'sum', strategy: 'chunks', numbers: [rule('/', [303, 999], [3, 8], [101, 199])],
+    args: { way: 'chunks' },
+    targetMs: 10000, types: ['type-answer', 'choose-number', 'missing-number', 'next-step', 'between', 'true-false', 'word-problem'],
+    mistakes: ['forgot-to-add-chunks', 'lost-leftover', 'neighbour-fact', 'off-by-ten'], terms: ['partial-quotients', 'hundreds', 'division'],
+    youtube: { ar: ['BbOlqPi7-jg', 'GmQelkgFwl8'], en: ['KGMf314LUc0'] },
+    games: { learn: 'chunk-division' },
+    stories: storiesOf('d-4-7'),
+    parent: {
+      goal: ['ياخد دفعات كبيرة ويقلل الخطوات', 'Take big chunks and use fewer steps'],
+      idea: ['٤٩٢ ÷ ٤ = ١٠٠ + ٢٠ + ٣', '492 ÷ 4 = 100 + 20 + 3'],
+      offline: ['بفلوس لعب: نوزّع ٤٦٨ على ٤، مية مية الأول، وبعدها عشرة عشرة.', 'With play money, share 468 by 4: hundreds first, then tens.'],
+    },
+  },
+  {
+    id: 'd-4-8', gen: 'division-box', strategy: 'box-side', numbers: [rule('/', [204, 999], [3, 8], [41, 199])],
+    targetMs: 10000, types: ['fill-box', 'type-answer', 'choose-number', 'missing-number', 'next-step', 'fix-mistake', 'word-problem'],
+    mistakes: ['forgot-to-add-chunks', 'lost-leftover', 'neighbour-fact', 'right-line', 'off-by-ten'], terms: ['area-model', 'division', 'factor'],
+    youtube: { ar: ['GmQelkgFwl8'] },
+    games: { learn: 'area-box' },
+    stories: storiesOf('d-4-8'),
+    parent: {
+      goal: ['يلاقي الضلع الناقص في الصندوق', 'Find the missing side of the box'],
+      idea: ['المساحة ٤٩٢ والضلع ٤، يبقى الضلع التاني ١٢٣', 'Area 492 with side 4 means the other side is 123'],
+      offline: ['على ورق مربعات نرسم مستطيل ٤ صفوف فيه ٤٨ مربع، ونعدّ طول الصف.', 'On squared paper draw 48 squares in 4 rows and count a row.'],
+    },
+  },
+  {
+    id: 'd-4-9', gen: 'estimate-first', strategy: 'estimate-first', numbers: [rule('/', [120, 810], [3, 9], [31, 89])],
+    targetMs: 10000, types: ['estimate', 'between', 'type-answer', 'choose-number', 'missing-number', 'true-false', 'word-problem'],
+    mistakes: ['far-guess', 'wrong-place', 'off-by-ten', 'stopped-early', 'neighbour-fact'], terms: ['estimate', 'division', 'rounding'],
+    youtube: {},
+    games: { learn: 'nearest-station' },
+    stories: storiesOf('d-4-9'),
+    parent: {
+      goal: ['يقدّر ناتج القسمة قبل الحساب', 'Estimate a quotient before working it'],
+      idea: ['٤٣٢ ÷ ٦ بين ٧٠ و٨٠', '432 ÷ 6 is between 70 and 80'],
+      offline: ['قبل توزيع كيس كبير نخمّن: كل واحد هياخد حوالي كام؟ وبعدها نعدّ.', 'Before sharing a big bag, guess each share, then count.'],
+    },
+  },
+]);

@@ -41,7 +41,7 @@ export default stage('g-4', { terms: ['number-line', 'before', 'after'] }, [
   },
   {
     id: 'g-4-5', gen: 'garden-walk', strategy: 'count-then-compare', args: { range }, numbers: [rule('count', [1, 10])], terms: ['more', 'fewer', 'compare'],
-    types: ['more-less', 'match-quantity', 'order-three', 'count-touch', 'match-pairs'], mistakes: ['wrong-group-picked', 'not-equal', 'counted-twice', 'stopped-early'], youtube: { ar: ['nQ-v9tX3kHc'] },
+    types: ['more-less', 'match-quantity', 'order-three', 'count-touch', 'hear-pick'], mistakes: ['wrong-group-picked', 'not-equal', 'counted-twice', 'stopped-early'], youtube: { ar: ['nQ-v9tX3kHc'] },
     parent: {
       goal: ['يقارن مجموعتين بالعدد مش بالحجم', 'Compare groups by number, not by size'],
       idea: ['٧ حبات صغيرة أكتر من ٥ حبات كبيرة', '7 small things are more than 5 big ones'],

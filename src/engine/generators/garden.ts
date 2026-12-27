@@ -23,12 +23,12 @@ const argsOf = (ctx: GenCtx): Args => (ctx.lesson.gen.args ?? {}) as Args;
 const picture = (v: ShapeSpec): Label => ({ t: 'shape', v });
 const say = (t: GardenTools, id: string) => line(t.ctx, id);
 const w = (value: number, error: string): Wrong => ({ value: String(value), error });
-const loose = (n: number, kind: Thing, seed: number) => quantity(n, n > 10 ? 'bed' : 'scatter', kind, seed);
+const loose = (n: number, kind: Thing, seed: number) => spec('scatter', { kind, n, seed, big: true });
 const near = (n: number): Wrong[] => [w(n - 1, 'stopped-early'), w(n + 1, 'counted-twice'), w(n + 2, 'off-by-one'), w(n + 3, 'off-by-one'), w(n - 2, 'off-by-one')].filter((x) => +x.value >= 1 && +x.value <= 10);
 const kindsOf = (ctx: GenCtx): [Thing, Thing] => argsOf(ctx).kinds ?? pick(ctx.rng, [['rabbit', 'carrot'], ['bird', 'flower'], ['duck', 'fish'], ['butterfly', 'flower']] as [Thing, Thing][]);
 
 /* ------------------------------------------------------------ before numbers: pictures are the choices */
-const pictureChoices = (p: GardenProblem, t: GardenTools, kind: Thing) => t.choose(String(p.n), near(p.n), (v) => picture(loose(+v, kind, t.seed + +v)));
+const pictureChoices = (p: GardenProblem, t: GardenTools, kind: Thing) => t.choose(String(p.n), near(p.n), (v) => picture(loose(+v, kind, t.seed + +v)), undefined, false);
 const oneToOne = (t: GardenTools, n: number, m: number, [a, b]: [Thing, Thing]) => spec('group', { kind: a, here: n, pair: { kind: b, n: m }, joined: true });
 const samePicture: GardenOverride = (p, t) => {
   if (p.n < 1 || p.n > 6) return null; const [a, b] = kindsOf(t.ctx);
@@ -48,7 +48,7 @@ const pairedGroups: GardenOverride = (p, t) => {
   const [a, b] = t.ctx.rng() < 0.5 ? [p.n, y] : [y, p.n], more = t.ctx.rng() < 0.6;
   if (a < 1 || b < 1 || a > 10 || b > 10 || (a === b && !same)) return null;
   const answer = a === b ? 'same' : a > b === more ? 'left' : 'right';
-  const list = [{ value: 'left', label: picture(spec('scatter', { kind: kinds[0], n: 1, seed: 1 })) }, { value: 'right', label: picture(spec('scatter', { kind: kinds[1], n: 1, seed: 1 })) }, ...(t.level >= 3 ? [{ value: 'same', label: words('قد بعض', 'the same') }] : [])];
+  const list = [{ value: 'left', label: picture(loose(1, kinds[0], 1)) }, { value: 'right', label: picture(loose(1, kinds[1], 1)) }, ...(t.level >= 3 ? [{ value: 'same', label: words('قد بعض', 'the same') }] : [])];
   return { prompt: `${more ? 'more' : 'less'}:${a}:${b}`, answer, ask: say(t, `q.garden.${more ? 'more' : 'less'}-kind`), show: { shape: spec('group', { kind: kinds[0], here: a, pair: { kind: kinds[1], n: b } }) }, widget: ROW, choices: list.map((c) => ({ ...c, errorType: c.value === answer ? null : c.value === 'same' ? 'not-equal' : 'wrong-group-picked' })), solve: [step(t.ctx, 'how.garden.one-to-one', null, oneToOne(t, a, b, kinds)), finish(t.ctx, [String(a), a > b ? '>' : a < b ? '<' : '=', String(b)])] };
 };
 const touchOnly: GardenOverride = (_p, _t, base) => { const b = base(); return b && { ...b, choices: [] }; };
@@ -98,7 +98,7 @@ const findPlace: GardenOverride = (p, t) => {
   const k = p.n; if (k < 1 || k > 10) return null; const len = k <= 5 ? 5 : 10;
   const wrongs = shuffle(t.ctx.rng, Array.from({ length: len }, (_, i) => i + 1).filter((x) => x !== k)).map((x) => w(x, x === len + 1 - k ? 'wrong-side' : 'off-by-one'));
   const same = (x: number) => spec('beads', { beads: Array.from({ length: len }, () => 0), glow: [x - 1] });
-  return { prompt: `hear:${k}`, answer: String(k), ask: say(t, `q.garden.ordinal.${k}`), show: {}, widget: GRID, choices: t.choose(String(k), wrongs, (v) => picture(same(+v))), solve: [step(t.ctx, 'how.garden.queue', null, same(k)), { say: numLine(k), tokens: [String(k)], shape: same(k) }] };
+  return { prompt: `hear:${k}`, answer: String(k), ask: say(t, `q.garden.ordinal.${k}`), audioId: say(t, `q.garden.ordinal.${k}`).clips[0]!, show: {}, widget: GRID, choices: t.choose(String(k), wrongs, (v) => picture(same(+v))), solve: [step(t.ctx, 'how.garden.queue', null, same(k)), { say: numLine(k), tokens: [String(k)], shape: same(k) }] };
 };
 const moreTiles: GardenOverride = (p, t, base) => (argsOf(t.ctx).ordinal ? findPlace(p, t, base) : base());
 export const WALK: Partial<Record<QuestionType, GardenOverride>> = {
@@ -139,12 +139,6 @@ export const HOUSE: Partial<Record<QuestionType, GardenOverride>> = {
     return { prompt: `${p.a}+?=${whole}`, answer: String(p.b), ask: say(t, 'q.hidden-part'), show: { shape: spec('house', { whole, left: p.a, right: null, ...(whole <= 10 ? { dots: true } : {}) }) }, widget: ROW, choices: t.choose(String(p.b), [w(whole, 'copied-number'), w(p.a, 'copied-number'), ...gardenWrongs(p.b, p.range)]), solve: [step(t.ctx, 'how.garden.part', null, house(whole, p.a)), finish(t.ctx, [String(p.a), '+', String(p.b), '=', String(whole)], house(whole, p.a))] };
   },
   'complete-bed': (p, t) => { const { whole, left } = partsOf(p); return GARDEN_MAKERS['complete-bed']!({ ...p, start: left, goal: whole }, t); },
-  'match-pairs': (p, t) => {
-    const whole = partsOf(p).whole, size = Math.min(whole + 1, t.level >= 4 ? 4 : 3); if (size < 3) return null;
-    const left = shuffle(t.ctx.rng, Array.from({ length: whole + 1 }, (_, i) => i)).slice(0, size), rest = left.map((a) => whole - a), right = shuffle(t.ctx.rng, rest);
-    const item = (a: number) => picture(spec('house', { whole, left: a, right: null, dots: true }));
-    return { prompt: `pairs:${left.map((a) => `${a}+?=${whole}`).join(',')}`, answer: rest.map((b, i) => `${i}-${right.indexOf(b)}`).join(','), ask: say(t, 'q.garden.pair-parts'), show: {}, widget: { w: 'pairs', left: left.map(item), right: right.map(num) }, solve: left.map((a) => ({ say: numLine(whole - a), tokens: [String(whole - a)], shape: house(whole, a) })) };
-  },
 };
 const COUNTED: QuestionType[] = ['put-in-basket', 'count-touch', 'quick-look', 'match-quantity', 'hear-pick', 'before-after', 'hidden-number'];
 /** counting questions of a sum lesson are about its whole, or about what is there at the end of a story */
@@ -177,11 +171,11 @@ const hop: GardenOverride = (p, t) => {
   return { prompt: sumText(p).join(''), answer: String(x), ask: join(say(t, add ? 'q.garden.hop' : 'q.garden.hop-back'), ...(canSay(t.ctx, p.op, p.a, p.b) ? [eqLine(p.a, p.op, p.b)] : [])), show: { tokens: [...sumText(p), '=', '?'], shape: track(false) }, widget: { w: 'line', from: 0, to: 10, step: 1, snap: 1 }, solve: [step(t.ctx, add ? 'how.garden.pocket' : 'how.garden.hop-back', null, track(false)), finish(t.ctx, [...sumText(p), '=', String(x)], track(true))] };
 };
 const sumPairs: GardenOverride = (p, t) => {
-  const size = t.level >= 4 ? 4 : 3, compare = argsOf(t.ctx).compare, kinds = kindsOf(t.ctx), list: GardenProblem[] = [p];
+  const size = t.level >= 4 ? 4 : 3, list: GardenProblem[] = [p];
   for (let i = 0; i < 80 && list.length < size; i++) { const q = gardenSum(t.ctx); if (list.every((y) => total(y) !== total(q))) list.push(q); }
-  if (list.length < size || list.some((q) => q.a < 1 || q.a > 10 || total(q) < 0 || (compare && q.b < 1))) return null;
+  if (list.length < size || list.some((q) => q.a < 1 || q.a > 10 || total(q) < 0)) return null;
   const left = shuffle(t.ctx.rng, list), right = shuffle(t.ctx.rng, left.map(total));
-  return { prompt: `pairs:${left.map((q) => sumText(q).join('')).join(',')}`, answer: left.map((q, i) => `${i}-${right.indexOf(total(q))}`).join(','), ask: say(t, compare ? 'q.garden.pair-difference' : 'q.match-pairs'), show: {}, widget: { w: 'pairs', left: left.map((q): Label => (compare ? picture(rowsOf(q, kinds)) : { t: 'eq', tokens: sumText(q) })), right: right.map(num) }, solve: left.map((q) => { const shape = compare ? rowsOf(q, kinds, true) : moving(q.a, q.op, q.b, q.thing); return { say: numLine(total(q)), tokens: [...sumText(q), '=', String(total(q))], shape }; }) };
+  return { prompt: `pairs:${left.map((q) => sumText(q).join('')).join(',')}`, answer: left.map((q, i) => `${i}-${right.indexOf(total(q))}`).join(','), ask: say(t, 'q.match-pairs'), show: {}, widget: { w: 'pairs', left: left.map((q): Label => ({ t: 'eq', tokens: sumText(q) })), right: right.map(num) }, solve: left.map((q) => { return { say: numLine(total(q)), tokens: [...sumText(q), '=', String(total(q))], shape: moving(q.a, q.op, q.b, q.thing) }; }) };
 };
 export const STORY: Partial<Record<QuestionType, GardenOverride>> = {
   'choose-number': howMany,

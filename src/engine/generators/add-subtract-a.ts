@@ -81,7 +81,7 @@ export const addSubtractA: Generators = {
   'fast-sub': fromProblem((ctx) => { const n = nums(ctx); return sub(ctx, n.a, n.b, n.a === 2 * n.b ? 'half' : 'how-far'); }),
 
   /** 30 = three full wagons */
-  'whole-tens': fromProblem((ctx) => {
+  'full-wagons': fromProblem((ctx) => {
     const n = one(ctx), pic = wagon(seated(n));
     return { ...number(ctx, n), before: pic, after: pic, steps: [step(ctx, 'how.a.tens.1', null, pic), step(ctx, 'how.a.tens.2', `${n - 10}+10=${n}`, pic)] };
   }),
@@ -123,7 +123,7 @@ export const addSubtractA: Generators = {
   'pairs-up': fromProblem((ctx) => {
     const n = one(ctx), k = Math.floor(n / 2), r = n - 2 * k;
     return problem(ctx, {
-      op: '+', a: k + r, b: k, way: 'pairs-up', number: n, jump: 2, before: rows(k + r, k), after: rows(k + r, k), draw: (x, y) => (x >= 1 && y >= 1 && x <= 11 && y <= 11 ? rows(x, y) : null),
+      op: '+', a: k + r, b: k, way: 'pairs-up', number: n, jump: 2, first: [`${k}+${k}=?`, 2 * k], before: rows(k + r, k), after: rows(k + r, k), draw: (x, y) => (x >= 1 && y >= 1 && x <= 11 && y <= 11 ? rows(x, y) : null),
       steps: [step(ctx, 'how.a.pairs.1', `${k}+${k}=${2 * k}`, rows(k, k)), step(ctx, r ? 'how.a.pairs.odd' : 'how.a.pairs.even', `${k + r}+${k}=${n}`, rows(k + r, k))],
     });
   }, {

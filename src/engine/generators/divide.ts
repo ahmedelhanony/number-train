@@ -94,15 +94,17 @@ function fromForm(ctx: GenCtx): Problem {
   for (let i = 0; i < 400; i++) {
     const v: Record<string, number> = {};
     const text = form.replace(/[a-d]/g, (k) => String((v[k] ??= int(ctx.rng, vars[k]!))));
-    try { const p = expr(ctx, text); if (Number(p.answer) > 0) return p; } catch { /* a step is not whole: draw again */ }
+    // a hidden divisor must stay below the biggest number of the line
+    const all = text.match(/\d+/g)!.map(Number), lone = [...text.matchAll(/\/(\d+)/g)].some((m) => +m[1]! >= Math.max(...all));
+    try { const p = expr(ctx, text); if (Number(p.answer) > 0 && !lone) return p; } catch { /* a step is not whole: draw again */ }
   }
   throw new Error(`Lesson ${ctx.lesson.id}: no numbers for ${form}`);
 }
-/** every form has its own story: story n belongs to form n */
+/** story n belongs to form n of the list; a form may stand twice to have two stories */
 const formStory: Overrides = {
   'word-problem': (p, t) => {
-    const forms = arg<string[]>(t.ctx, 'forms')!, n = forms.findIndex((f) => f.replace(/\d+|[a-d]/g, 'n') === shapeOf(p.sum)) + 1;
-    const stories = arg<{ n: number }[]>(t.ctx, 'stories')!.filter((s) => s.n === n), lesson = t.ctx.lesson;
+    const forms = arg<string[]>(t.ctx, 'forms')!, lesson = t.ctx.lesson;
+    const stories = arg<{ n: number }[]>(t.ctx, 'stories')!.filter((s) => forms[s.n - 1]!.replace(/\d+|[a-d]/g, 'n') === shapeOf(p.sum));
     return NUMBERS['word-problem'](p, { ...t, ctx: { ...t.ctx, lesson: { ...lesson, gen: { ...lesson.gen, args: { ...lesson.gen.args, stories } } } } });
   },
 };
@@ -131,7 +133,7 @@ export const divide: Generators = {
   halves: fromProblem((ctx) => { const n = pair(ctx); return div(ctx, n.a, n.b, n.b === 2 ? 'half' : 'half-half'); }),
   'times-or-share': fromProblem((ctx) => { const n = pair(ctx); return n.op === '*' ? mul(ctx, n.a, n.b, 'groups') : div(ctx, n.a, n.b, 'share'); }),
   /** a fact above five times is built on the five-times fact that is sure */
-  'sure-fact': fromProblem((ctx) => { const n = pair(ctx); return div(ctx, n.a, n.b, n.a / n.b > 5 ? 'known-fact' : 'think-times'); }),
+  'sure-fact': fromProblem((ctx) => { ctx.rng(); const n = pair(ctx); return div(ctx, n.a, n.b, n.a / n.b > 5 ? 'known-fact' : 'think-times'); }),
   'short-way': fromProblem((ctx) => { const n = pair(ctx); return div(ctx, n.a, n.b, n.b === 4 && n.a >= 24 ? 'half-half' : 'think-times'); }),
   'last-digit': fromProblem((ctx) => { const n = pair(ctx); return divisible(ctx, n.a, n.b, 'how.last-digit'); }),
   'digit-rule': fromProblem((ctx) => { const n = pair(ctx); return divisible(ctx, n.a, n.b, n.b === 4 ? 'how.last-two' : 'how.all-digits'); }, { 'type-answer': (_p, t) => digitSum(t) }),
@@ -146,7 +148,7 @@ export const divide: Generators = {
     return { ...p, way: 'box', box: { across, down: [b] }, easier: tokensOf(across.join('+')), after: box(across, [b], cells, a) };
   }),
   'estimate-first': fromProblem((ctx) => {
-    const { a, b } = pair(ctx), q = a / b, lo = q - (q % 10);
+    const { a, b } = pair(ctx, (x) => (x.a / x.b) % 10 !== 0), q = a / b, lo = q - (q % 10);
     return problem(ctx, {
       op: '/', a, b, way: 'estimate', first: [`${b}*?=${a}`, q], before: place(a), after: place(q), slips: [[lo, 'stopped-early']],
       steps: [step(ctx, 'how.estimate.low', `${lo}*${b}=${lo * b}`, null), step(ctx, 'how.estimate.high', `${lo + 10}*${b}=${(lo + 10) * b}`, null), step(ctx, 'how.estimate.between', `${lo * b}<${a}`, null)],

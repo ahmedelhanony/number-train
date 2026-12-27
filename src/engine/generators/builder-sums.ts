@@ -25,8 +25,9 @@ const chooseNumber: Maker = (p, t) => {
   };
 };
 const typeAnswer: Maker = (p, t) => {
-  const help = t.level === 5 && p.first && !p.first.tokens.includes(p.answer) ? p.first : null;
-  return { prompt: p.prompt, answer: p.answer, ask: help ? t.say('q.type-answer.first') : ask(p, t, 'q.type-answer'), widget: typing(p.answer), solve: solution(t.ctx, p), show: { tokens: q(p), ...(help ? { shape: equation(help.tokens) } : {}) } };
+  // level 5: the first step is written in the sum itself, because a helping picture is hidden from level 4 on
+  const help = t.level === 5 && p.easier && !p.easier.includes(p.answer) ? p.easier : null;
+  return { prompt: p.prompt, answer: p.answer, ask: help ? t.say('q.type-answer.first') : ask(p, t, 'q.type-answer'), widget: typing(p.answer), solve: solution(t.ctx, p), show: { tokens: help ? [...p.sum, '=', ...help, '=', '?'] : q(p) } };
 };
 const matchPicture: Maker = (p, t) => {
   if (!p.op || !p.draw) return null;
@@ -59,7 +60,7 @@ const missingNumber: Maker = (p, t) => {
   } else solve.push(...p.steps.slice(0, 2));
   wrongs.push({ value: String(c), error: 'copied-number' }, ...nearNumbers(h));
   const shape = !t.pic || !p.op ? null : p.op === '+' ? (c <= 1000 ? parts(c, last ? [known, null] : [null, known]) : null) : p.op === '-' ? (last ? parts(p.a, [null, c]) : parts(null, [known, c])) : p.op === '*' ? (last && p.a <= 10 ? equalParts(c, p.a, null) : null) : last ? null : p.b <= 10 ? equalParts(null, p.b, c) : null;
-  return typedOr(t, { prompt: tokens.join(''), answer: hidden, ask: t.say('q.missing-number'), show: { tokens, ...(shape ? { shape } : t.level === 5 && solve[0]?.tokens && p.op ? {} : {}) }, solve: [...solve, finish(t.ctx, full)] }, wrongs);
+  return typedOr(t, { prompt: tokens.join(''), answer: hidden, ask: t.say('q.missing-number'), show: { tokens, ...(shape ? { shape } : {}) }, solve: [...solve, finish(t.ctx, full)] }, wrongs);
 };
 /** choices up to level 4, the number pad from 5 */
 export function typedOr(t: Tools, b: Omit<Body, 'widget'>, wrongs: Wrong[], label?: Parameters<Tools['choices']>[3]): Body {
@@ -132,7 +133,7 @@ const WAYS = { '+': addWays, '-': subWays, '*': mulWays, '/': divWays } as const
 const fastestWay: Maker = (p, t) => {
   const all = p.ways.length ? p.ways : p.op && !rest(p) ? WAYS[p.op](t.ctx, p.a, p.b) : [], own = all.find((w) => w.id === p.way && signs(w) > 0), best = own ?? [...all].filter((w) => signs(w) > 0).sort((x, y) => signs(x) - signs(y))[0];
   if (!best) return null;
-  const slower = all.filter((w) => signs(w) > signs(best) && signs(w) <= 7), ways = new Map(all.map((w) => [w.id, w])); if (!slower.length) return null;
+  const looks = new Set([best.tokens.join('')]), slower = all.filter((w) => signs(w) > signs(best) && signs(w) <= 7 && !looks.has(w.tokens.join('')) && looks.add(w.tokens.join(''))), ways = new Map(all.map((w) => [w.id, w])); if (!slower.length) return null;
   return { prompt: p.prompt, answer: best.id, ask: t.say('q.fastest-way'), show: { tokens: p.sum, ...(t.pic && p.before ? { shape: p.before } : {}) }, widget: STACK, choices: t.choices(best.id, shuffle(t.ctx.rng, slower).map((w) => ({ value: w.id, error: 'longer-way' })), Math.min(t.n, slower.length + 1), (v) => eq(ways.get(v)!.tokens), false), solve: [step(t.ctx, 'how.fastest-way'), ...solution(t.ctx, p)] };
 };
 const nextStep: Maker = (p, t) => {

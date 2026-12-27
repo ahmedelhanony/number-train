@@ -87,7 +87,10 @@ export default stage('a-10', { targetMs: null, terms: ['column-subtraction', 're
     },
   },
   {
-    id: 'a-10-9', gen: 'paper-or-head', strategy: 'head-or-paper', numbers: [rule('-', [201, 906], [197, 899], [2, 9]), rule('-', [421, 945], [134, 389], [45, 690], { carry: 'required' })],
+    id: 'a-10-9', gen: 'paper-or-head', strategy: 'paper-or-head', numbers: [
+      rule('-', [301, 306], [297, 299], [2, 9]), rule('-', [501, 506], [497, 499], [2, 9]), rule('-', [701, 706], [697, 699], [2, 9]),
+      rule('-', [421, 545], [134, 289], undefined, { carry: 'required' }), rule('-', [621, 745], [234, 389], undefined, { carry: 'required' }), rule('-', [821, 945], [334, 489], undefined, { carry: 'required' }),
+    ],
     types: ['fastest-way', 'type-answer', 'choose-number', 'written', 'missing-number', 'fix-mistake', 'estimate'], mistakes: ['longer-way', 'smaller-from-larger'], terms: ['difference', 'column-subtraction'],
     parent: {
       goal: ['يقرر: في دماغي ولا على الورقة؟', 'Decide: in my head or on paper?'],

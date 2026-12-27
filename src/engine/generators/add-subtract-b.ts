@@ -2,10 +2,10 @@
 import { int, pick } from '../rng';
 import { fromProblem, type Overrides } from './builder';
 import { numbers, sumOfPrompt } from './kit-numbers';
-import { bank, leaps, place } from './kit-pics';
+import { bank, leaps, parts, place } from './kit-pics';
 import { problem } from './kit-problem';
 import { step } from './kit-say';
-import { bigger, number, solved, written } from './kit-sums';
+import { bigger, expr, number, solved, written } from './kit-sums';
 import type { GenCtx, Generators, Op, Problem } from './types';
 
 /** the way a good solver takes: count up for close numbers, round or slide for a second number near a ten */
@@ -78,9 +78,7 @@ function placed(ctx: GenCtx): Problem {
 function twoNumbers(ctx: GenCtx): Problem {
   const x = numbers(ctx, { ops: 'place' }).a, d = String(x), head = 10 ** (d.length - 1);
   const shorter = head - 1 - int(ctx.rng, [0, Math.floor(head / 10)]), near = Number(d[0]! + [...d.slice(1)].reverse().join(''));
-  const other = ctx.rng() < 0.4 || near === x ? (ctx.rng() < 0.5 || d.length < 3 ? shorter : Math.min(999, x + 10 ** int(ctx.rng, [1, d.length - 2]))) : near;
-  // "equal" is one of the three signs a child can choose, so it must be right sometimes
-  if (ctx.type === 'compare' && ctx.rng() < 1 / 3) return bigger(ctx, x, x);
+  const other = ctx.rng() < 0.4 || near === x ? (ctx.rng() < 0.5 || d.length < 3 ? shorter : Math.min(10 * head - 1, x + 10 ** int(ctx.rng, [1, d.length - 2]))) : near;
   const y = other === x ? shorter : other;
   return ctx.rng() < 0.5 ? bigger(ctx, x, y) : bigger(ctx, y, x);
 }
@@ -127,7 +125,65 @@ const spoiled: Overrides = {
   },
 };
 
+/** ten of a number: every digit moves one place up */
+function tenTimes(ctx: GenCtx): Problem {
+  const { a, b } = numbers(ctx, { ops: '*', ok: (x) => /^[1-9]0*$/.test(String(x.a)) });
+  return solved(ctx, '*', a, b, 'place-shift');
+}
+/** count on by one or by a thousand, over the places that all turn together */
+function countFrom(ctx: GenCtx): Problem {
+  const n = numbers(ctx, { ops: 'place' }).a, jump = ctx.rng() < 0.6 ? 1 : 1000;
+  return { ...number(ctx, n, { jump }), first: null };
+}
+/** 450 thousand + 300 thousand: add the thousands like ones */
+function bigUnits(ctx: GenCtx): Problem {
+  const unit = ctx.rng() < 0.7 ? 1000 : 1000000, op = ctx.rng() < 0.5 ? '+' : '-';
+  const x = 10 * int(ctx.rng, [12, 68]), y = 10 * int(ctx.rng, op === '+' ? [11, 30] : [2, 11]), a = x * unit, b = y * unit, z = op === '+' ? x + y : x - y, c = z * unit;
+  const bar = leaps([a, c], 1), done = leaps([a, c]);
+  return problem(ctx, {
+    op, a, b, way: 'big-units', first: [`${x}${op}${y}=?`, z], before: bar, after: done,
+    steps: [step(ctx, unit === 1000 ? 'how.big-units.thousands' : 'how.big-units.millions', `${x}${op}${y}=${z}`, bar), step(ctx, 'how.big-units.back', `${a}${op}${b}=${c}`, done)],
+    wrongs: [[c / 10, 'lost-zero'], [c * 10, 'extra-zero'], [z, 'lost-zero']],
+  });
+}
+/** two numbers close to whole thousands, so rounding shows the size of the answer */
+function nearThousands(ctx: GenCtx): Problem {
+  const op = ctx.rng() < 0.6 ? '+' : '-', near = (k: number) => k * 1000 + (ctx.rng() < 0.5 ? -1 : 1) * int(ctx.rng, [3, 45]);
+  const big = int(ctx.rng, [5, 9]), small = int(ctx.rng, [2, big - 2]);
+  return written(ctx, { op, a: near(big), b: near(small) });
+}
+/** adding and subtracting columns in one lesson */
+function mixedColumns(ctx: GenCtx): Problem {
+  const n = numbers(ctx, { ops: '+-' });
+  return written(ctx, { op: n.op as Op, a: n.a, b: n.b });
+}
+/** money back: count up from the price to the note */
+function change(ctx: GenCtx): Problem {
+  const { a, b } = numbers(ctx, { ops: '-', ok: (x) => x.a % 50 === 0 && x.b % 10 > 0 }), ten = Math.ceil(b / 10) * 10, hundred = Math.ceil(ten / 100) * 100;
+  const stops = [b, ten, hundred, a].filter((v, i, all) => v <= a && v !== all[i - 1]), jumps = stops.slice(1).map((v, i) => v - stops[i]!);
+  return problem(ctx, {
+    op: '-', a, b, way: 'change', first: [`${b}+?=${ten}`, ten - b], before: leaps([b, ten], 1), after: leaps(stops),
+    steps: [step(ctx, 'how.change.ten', `${b}+${ten - b}=${ten}`, leaps([b, ten])), ...stops.slice(2).map((v, i) => step(ctx, 'how.change.on', `${stops[i + 1]}+${v - stops[i + 1]!}=${v}`, leaps(stops.slice(0, i + 3)))), step(ctx, 'how.change.all', jumps.length > 1 ? `${jumps.join('+')}=${a - b}` : null, leaps(stops))],
+    wrongs: [[a - b + 10, 'forgot-to-lower'], [a - b + 100, 'off-by-hundred']],
+  });
+}
+/** two steps: the hidden number first, then the one that is asked */
+function twoStep(ctx: GenCtx): Problem {
+  const { a, b } = numbers(ctx, { ops: '-' }), c = 10 * int(ctx.rng, [3, Math.max(4, Math.floor((a - b) / 20))]) + int(ctx.rng, [1, 9]);
+  // the stories of the lesson are all "had, got, gave", so a word problem keeps that order
+  const plus = ctx.type === 'word-problem' || ctx.rng() < 0.5, first = plus ? a + b : a - b;
+  const picture = (v: number | null) => (plus ? parts(v, [a, b]) : parts(a, [b, v]));
+  return expr(ctx, plus ? `${a}+${b}-${c}` : `${a}-${b}-${c}`, { before: picture(null), after: picture(first), wrongs: [[first, 'stopped-early'], [plus ? first + c : a - b + c, 'wrong-operation']] });
+}
+
 export const addSubtractB: Generators = {
+  'ten-times': fromProblem(tenTimes),
+  'count-from': fromProblem(countFrom),
+  'big-units': fromProblem(bigUnits),
+  'near-thousands': fromProblem(nearThousands, spoiled),
+  'mixed-columns': fromProblem(mixedColumns, spoiled),
+  change: fromProblem(change),
+  'two-step': fromProblem(twoStep),
   columns: fromProblem(columns, spoiled),
   'three-columns': fromProblem(threeColumns, spoiled),
   'take-columns': fromProblem(takeColumns, spoiled),
