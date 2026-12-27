@@ -6,8 +6,8 @@ import { give } from '../../app/give';
 import { applyUpdate, downloadStage, DownloadError, removeStage, stagePack, stageState, storageUse, updateReady, type Pack } from '../../app/offline';
 import type { Routes } from '../../app/routes';
 import { useApp } from '../../app/store';
-import { counted, nameOf, parentTongue } from '../../app/words';
-import { getStage, lessonsOf, stageTitle } from '../../content';
+import { counted, nameOf, parentTongue, placeOf } from '../../app/words';
+import { lessonsOf } from '../../content';
 import { currentStage, formatNumber } from '../../engine';
 import { t, type Tongue } from '../../i18n';
 import { backupIsDue, makeBackup } from '../../profiles/backup';
@@ -64,7 +64,7 @@ function ChildCard({ s, who: base }: { s: ChildState; who: Tongue }) {
 }
 /** the films and sounds of the child's stage on this phone */
 function StageFiles({ s, who }: { s: ChildState; who: Tongue }) {
-  const stage = currentStage(s) ?? 'd-7', place = stageTitle(getStage(stage), who.lang).place, [pack, setPack] = useState<Pack | null>(null), [part, setPart] = useState<number | null>(null), [note, setNote] = useState<string | null>(null), stop = useRef<AbortController | null>(null);
+  const stage = currentStage(s) ?? 'd-7', place = placeOf(who, stage).place, [pack, setPack] = useState<Pack | null>(null), [part, setPart] = useState<number | null>(null), [note, setNote] = useState<string | null>(null), stop = useRef<AbortController | null>(null);
   useEffect(() => { void stagePack(s.profile, stage).then(setPack); return () => stop.current?.abort(); }, [stage, s.profile.lang, s.profile.digits]);
   if (!pack) return null;
   if (!pack.urls.length) return <p className="hint">{t(who, 'app.set.stageNone')}</p>;

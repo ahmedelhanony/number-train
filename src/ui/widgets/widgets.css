@@ -1,5 +1,6 @@
 /* Question widgets. The answer is a train ticket: notched at both ends, punched when it is right. In the garden it is a sign standing in the soil. */
-.qs { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 12px; color: var(--ink); --edge: 2.5px solid var(--ink); --drop: 0 4px 0 rgb(18 48 74 / 0.2); }
+:root { --edge: 2.5px solid #12304A; --drop: 0 4px 0 rgb(18 48 74 / 0.2); }
+.qs { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 12px; color: var(--ink); }
 .q-stage > .qs { flex: 1 1 0; }
 .qs button { touch-action: manipulation; }
 .qs [data-drag], .qs .q-cells, .qs .q-line, .qs .q-trace svg { touch-action: none; }

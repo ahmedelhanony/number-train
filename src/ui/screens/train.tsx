@@ -5,8 +5,8 @@ import type { Routes } from '../../app/routes';
 import { currentStep, goHome, sessionToday, startSession } from '../../app/session';
 import { hush, sayLine, speak } from '../../app/sound';
 import { tongue, useApp, useChild } from '../../app/store';
-import { counted } from '../../app/words';
-import { getStage, lessonInfo, lessonsOf, stageTitle } from '../../content';
+import { counted, placeOf, titled } from '../../app/words';
+import { lessonInfo, lessonsOf } from '../../content';
 import { say } from '../../content/voice';
 import { lessonStatus, nextUp, stageIsOpen, stagesOfWorld } from '../../engine';
 import { t, type Tongue } from '../../i18n';
@@ -25,7 +25,6 @@ function standsAt(s: ChildState): StageId {
   if (n.kind === 'lesson' || n.kind === 'stage-test') return n.stage.startsWith('g-') ? 'a-1' : n.stage;
   return n.kind === 'world-test' ? (n.world === 'garden' ? 'a-1' : stagesOfWorld(n.world).at(-1)!) : 'aswan';
 }
-const placeName = (id: StageId, who: Tongue): { place: string; topic: string } => (id === 'aswan' ? { place: who.lang === 'ar' ? 'أسوان' : 'Aswan', topic: t(who, 'app.train.aswan') } : stageTitle(getStage(id), who.lang));
 interface Foot { label: string; icon: 'check' | 'flower' | 'medal' | 'star'; go(): void }
 
 /** the wagons of a closed station as small as toys on its platform */
@@ -40,7 +39,7 @@ function toys(p: Place, s: ChildState, room: number, paint: string, rtl: boolean
 interface PieceProps { p: Place; top: number; k: number; side: number; width: number; s: ChildState; here: boolean; who: Tongue; foot: Foot | null; onStation(id: StageId): void; onLesson(id: LessonId): void }
 const Piece = memo(function Piece({ p, top, k, side, width, s, here, who, foot, onStation, onLesson }: PieceProps) {
   const finished = isFinished(s), paint = paintOf(s.decor, finished), open = p.yard !== null, back = s.returnStages.includes(p.id), passed = p.id === 'aswan' ? finished : s.passedStages.includes(p.id), reached = here || back || passed || (p.id !== 'aswan' && stageIsOpen(s, p.id));
-  const { place, topic } = placeName(p.id, who), px = (x: number) => (x + side) * k, rtl = who.digits === 'arab';
+  const { place, topic } = placeOf(who, p.id), px = (x: number) => (x + side) * k, rtl = who.digits === 'arab';
   const train = useMemo(() => (here ? myTrain(s.decor.filter((d) => !d.endsWith('~')), p.right, finished) : null), [here, s.decor, p.right, finished]);
   const items = useMemo((): Prim[] => [{ k: 'g', x: side * k, s: k, items: [...drawPiece(p, side), ...(open || here || p.id === 'aswan' ? [] : toys(p, s, p.platform[1] - p.platform[0] - 30, paint, rtl))] }], [p, side, k, s.doneLessons, s.passedStages, s.openStages, s.returnStages, paint, here, open, rtl]);
   const lessons = open ? lessonsOf(p.id) : [], ys = p.yard, gap = ys ? (ys.x1 - ys.x0 - 14) / IN_ROW : 0;
@@ -48,14 +47,14 @@ const Piece = memo(function Piece({ p, top, k, side, width, s, here, who, foot, 
   return (
     <section className="piece" style={{ top, height: p.h * k, width }}>
       <PrimCanvas items={items} w={width} h={Math.ceil(p.h * k)} />
-      <button type="button" className={`station ${state} ${here ? 'here' : ''}`} style={{ left: px(p.middle), top: (p.sign - 88) * k, height: (p.rail - p.sign + 96) * k, width: (p.i ? 210 : 170) * k }} aria-expanded={open} aria-label={`${place}، ${topic}، ${t(who, `app.state.${state}`)}${here ? `، ${t(who, 'app.train.here')}` : ''}`} onClick={() => onStation(p.id)}>
+      <button type="button" className={`station ${state} ${here ? 'here' : ''}`} style={{ left: px(p.middle), top: (p.sign - 88) * k, height: (p.rail - p.sign + 96) * k, width: (p.i ? 258 : 170) * k }} aria-expanded={open} aria-label={`${place}، ${topic}، ${t(who, `app.state.${state}`)}${here ? `، ${t(who, 'app.train.here')}` : ''}`} onClick={() => onStation(p.id)}>
         <span className="plate-sign" style={{ top: 88 * k }}><b>{place}</b>{passed && <i><Icon name="check" size={18} /></i>}{open && topic && <small><Txt>{topic}</Txt></small>}</span>
         {back && <span className="return-tag" style={{ top: 88 * k - 34 }}><Icon name="redo" size={20} />{t(who, 'app.train.return')}</span>}
       </button>
       {train && <div className="my-train" style={{ left: px((p.platform[0] + p.platform[1]) / 2) - (train.w + 12) * 0.31 * k, top: (p.rail + 2 - 154 * 0.62) * k }}><Pic items={train.items} box={[-6, -150, train.w + 12, 154]} w={(train.w + 12) * 0.62 * k} /></div>}
       {ys && lessons.map((l, i) => {
         const row = Math.floor(i / IN_ROW), col = i % IN_ROW, at = rtl ? IN_ROW - 1 - col : col, status = lessonStatus(s, l.id), stars = s.stars[l.id] ?? 0, first = ys.x0 < 20 ? ys.x0 + 6 : ys.x0 + 12;
-        return <div key={l.id} className="slot-w" style={{ left: px(first + at * gap), top: (ys.top + row * ROW) * k, width: (gap - 12 / k) * k, height: 88 * k }}><Wagon n={i + 1} status={status} stars={stars} digits={who.digits} paint={paint} label={`${l.title[who.lang]}، ${t(who, `app.state.${status}`, status === 'done' ? { stars: counted(who, 'star', stars) } : {})}`} onClick={() => onLesson(l.id)} /></div>;
+        return <div key={l.id} className="slot-w" style={{ left: px(first + at * gap), top: (ys.top + row * ROW) * k, width: (gap - 12 / k) * k, height: 88 * k }}><Wagon n={i + 1} status={status} stars={stars} digits={who.digits} paint={paint} label={`${titled(who, l.title)}، ${t(who, `app.state.${status}`, status === 'done' ? { stars: counted(who, 'star', stars) } : {})}`} onClick={() => onLesson(l.id)} /></div>;
       })}
       {ys && foot && <div className="yard-foot" style={{ top: (ys.top + ys.rows * ROW + 14) * k, left: px(ys.x0), width: (ys.x1 - ys.x0) * k }}><Button kind="quiet" onClick={foot.go}><Icon name={foot.icon} />{foot.label}</Button></div>}
     </section>
@@ -100,7 +99,7 @@ export default function Train({ params: { childId } }: { params: Routes['train']
     hush(); go('lesson', { childId, lessonId: id });
   }, [childId, who.lang]);
 
-  const goes = day && day.at > 0 && day.at < day.steps.length, over = day && day.at >= day.steps.length, title = next.kind === 'lesson' ? lessonInfo(next.lessonId).title[who.lang] : '', soon = title && title.length <= 22 ? title : placeName(here, who).place;
+  const goes = day && day.at > 0 && day.at < day.steps.length, over = day && day.at >= day.steps.length, title = next.kind === 'lesson' ? titled(who, lessonInfo(next.lessonId).title) : '', soon = title && title.length <= 13 ? title : placeOf(who, here).place;
   const step = currentStep(childId);
   return (
     <main className="screen train" data-screen="train">

@@ -21,9 +21,8 @@
 .secrets button.open { background: var(--white); border-color: var(--ink); color: var(--ink); }
 .secrets i { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #D3E0E6; }
 .secrets .open i { background: var(--sun); }
-.secrets button > span { display: grid; }
-.secrets b { font: 700 22px/1.15 var(--title); }
-.secrets small { line-height: 1.15; }
+.secrets b { flex: 1; font: 700 21px/1.12 var(--title); }
+.secrets small { flex: none; line-height: 1.15; padding: 3px 10px; border-radius: 8px; background: var(--white); border: 2px solid #7C95A3; }
 
 .purse { display: flex; align-items: center; gap: 8px; padding: 4px 14px; min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; background: var(--sun); font: 700 22px/1.1 var(--title); white-space: nowrap; }
 [data-screen='decor'] .bar-title { font-size: 22px; }

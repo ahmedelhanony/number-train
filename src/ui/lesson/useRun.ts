@@ -109,14 +109,20 @@ export function useRun(options: RunOptions): Run {
     if (lines.length && (await sayAll(lines, alive)) && fresh) watch.current.heard(performance.now());
   }), [gender, run, sayAll]);
 
+  /** the race is over: its answers are written now, because a race that was cut must leave nothing */
+  const over = useCallback((s: RunState, ms: number) => {
+    const app = useApp.getState();
+    if (o.current.record !== false) for (const a of kept.current) { app.attempt(a); app.update(childId, (c) => onAnswer(c, a, a.at)); }
+    kept.current = []; player.stop(); void player.effect('whistle'); o.current.onDone(resultOf(s, ms / 1000));
+  }, [childId]);
   const next = useCallback(() => {
     for (;;) {
       const s = now.current.phase === 'load' && now.current.slot ? now.current : send({ e: 'next' });
-      if (s.phase === 'done') { flow.current++; player.stop(); o.current.onDone(resultOf(s, s.rules === 'race' ? o.current.seconds : undefined)); return; }
+      if (s.phase === 'done') { flow.current++; if (s.rules === 'race') { over(s, performance.now() - (started.current ?? performance.now() - 1000)); return; } player.stop(); o.current.onDone(resultOf(s)); return; }
       try { send({ e: 'ask', q: make(s.slot!, s) }); open(true); return; }
       catch (e) { console.error(`No question for ${s.slot!.lessonId} ${s.slot!.type ?? ''}`, e); now.current = { ...s, phase: 'right', planned: Math.max(0, s.planned - 1) }; }
     }
-  }, [make, open, send]);
+  }, [make, open, over, send]);
 
   const begin = useCallback((first: Line[] = []) => {
     if (begun.current) return; begun.current = true; firsts.current = [...(o.current.intro ? [o.current.intro] : []), ...first];
@@ -167,7 +173,7 @@ export function useRun(options: RunOptions): Run {
   }, [gender, run, sayAll, send]);
   const replay = useCallback(() => { const q = now.current.q; if (q && now.current.phase === 'open') run(async (alive) => { await sayAll([q.ask], alive); }); }, [run, sayAll]);
 
-  // the way to the station, a few times a second; the round ends when the train arrives
+  // the way to the station, a few times a second; the race ends when the train arrives
   useEffect(() => {
     if (options.rules !== 'race') return;
     const total = (options.seconds ?? 60) * 1000, timer = setInterval(() => {
@@ -175,9 +181,7 @@ export function useRun(options: RunOptions): Run {
       const gone = performance.now() - started.current; setPace((p) => Math.max(0.12, p - 0.006));
       setRace({ way: Math.min(1, gone / total), right: now.current.log.filter((x) => x.firstTry).length, shadow: options.best ? (options.best * gone) / 60_000 : null });
       if (gone < total) return;
-      flow.current++; const s = send({ e: 'end' }), app = useApp.getState();
-      if (o.current.record !== false) for (const a of kept.current) { app.attempt(a); app.update(childId, (c) => onAnswer(c, a, a.at)); }
-      kept.current = []; void player.effect('whistle'); o.current.onDone(resultOf(s, o.current.seconds ?? 60));
+      flow.current++; over(send({ e: 'end' }), total);
     }, 200);
     return () => clearInterval(timer);
   }, [options.rules]); // eslint-disable-line react-hooks/exhaustive-deps

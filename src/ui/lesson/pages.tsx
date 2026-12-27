@@ -41,8 +41,8 @@ export function afterFilm(childId: string, lessonId: LessonId): void {
 export function Stop({ who, line, pose = 'talk', garden, children, action, onGo, second, onSecond, icon = 'play' }: { who: Tongue; line: Line | null; pose?: Pose; garden: boolean; children?: ReactNode; action: string; onGo(): void; second?: string | undefined; onSecond?: () => void; icon?: IconName }) {
   useEffect(() => { if (line) void speak(line, who.lang); }, [line?.ar, who.lang]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section className="q-stop" data-world={garden ? 'garden' : 'train'} dir={who.lang === 'ar' ? 'rtl' : 'ltr'} lang={who.lang} data-stop="">
-      <div className="q-stop-top"><FennokView pose={pose} size={132} />{line && <button type="button" className="q-stop-line" onClick={() => void speak(line, who.lang)} aria-label={t(who, 'lesson.listen')}><span>{line[who.lang]}</span><Icon name="sound" size={26} /></button>}</div>
+    <section className="q-stop" data-world={garden ? 'garden' : 'train'} dir={who.lang === 'ar' ? 'rtl' : 'ltr'} lang={who.lang} data-stop="" data-full={children ? '' : undefined}>
+      <div className="q-stop-top"><FennokView pose={pose} size={children ? 96 : 150} />{line && <button type="button" className="q-stop-line" onClick={() => void speak(line, who.lang)} aria-label={t(who, 'lesson.listen')}><span>{line[who.lang]}</span><Icon name="sound" size={26} /></button>}</div>
       <div className="q-stop-body">{children}</div>
       <div className="q-stop-keys"><Button wide onClick={onGo} data-go=""><Icon name={icon} />{action}</Button>{second && <Button wide kind="quiet" onClick={onSecond} data-second="">{second}</Button>}</div>
     </section>

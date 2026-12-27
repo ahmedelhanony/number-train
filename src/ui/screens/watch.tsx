@@ -7,8 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Routes } from '../../app/routes';
 import { hush } from '../../app/sound';
 import { tongue, useApp, useChild } from '../../app/store';
-import { parentTongue } from '../../app/words';
-import { stageTitle, getStage } from '../../content';
+import { parentTongue, placeOf } from '../../app/words';
 import films from '../../content/youtube.json';
 import { t, type Tongue } from '../../i18n';
 import { useOnline } from '../../app/phone';
@@ -49,7 +48,7 @@ export default function Watch({ params: { childId, lessonId } }: { params: Route
   );
 }
 function FilmRow({ f, who, state, onOpen }: { f: Film; who: Tongue; state: 'ok' | 'hidden' | 'new' | null; onOpen(): void }) {
-  const places = state && f.stages.length ? f.stages.map((x) => stageTitle(getStage(x), who.lang).place).join(who.lang === 'ar' ? '، ' : ', ') : '';
+  const places = state && f.stages.length ? f.stages.map((x) => placeOf(who, x).place).join(who.lang === 'ar' ? '، ' : ', ') : '';
   return (
     <li><button type="button" className="film-row" aria-label={t(who, 'app.watch.play', { title: f.title })} onClick={onOpen}><i><Icon name="play" size={30} /></i><span><b><bdi lang={f.lang}><Txt>{f.title}</Txt></bdi></b><small><bdi>{f.channel}</bdi></small>{places && <small>{places}</small>}{f.note && <small>{t(who, `app.watch.${f.note}`)}</small>}</span></button>
       {state && <span className={`state ${state}`}>{t(who, state === 'ok' ? 'app.watch.isOk' : state === 'hidden' ? 'app.watch.isHidden' : 'app.watch.isNew')}</span>}</li>

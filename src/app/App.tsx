@@ -15,6 +15,7 @@ import { useApp } from './store';
 import { startOffline } from './offline';
 import { parentTongue } from './words';
 import { addHead } from './head';
+import { loadScreens } from './preload';
 
 /** the parent's pages ask for the code first, wherever they are opened from */
 const LOCKED: RouteName[] = ['parent', 'settings', 'child'];
@@ -55,6 +56,7 @@ export function App() {
   }, []);
   // a transition keeps the old screen until the new one is ready: no empty moment in between
   useEffect(() => { if (ready && fonts) startTransition(() => setShown(target)); }, [ready, fonts, target]);
+  useEffect(() => { if (shown) return loadScreens(); }, [shown === null]);
   const look = shown ? lookOf(shown, children, settings.parentLang) : null, words = parentTongue(look?.lang ?? 'ar');
   useLayoutEffect(() => { if (look) setPage(look.lang, look.world); }, [shown, look?.lang, look?.world]);
   useEffect(() => { if (shown && !online) toast(t(words, 'app.off'), 'net', 4000); }, [online]);

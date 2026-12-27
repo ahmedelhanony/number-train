@@ -5,11 +5,12 @@ import { clock } from '../../app/clock';
 import { currentStep, finishStep, goHome } from '../../app/session';
 import { useApp, useChild } from '../../app/store';
 import type { ChildState, Lesson, Question } from '../../types';
+import { engine } from '../../art';
+import { PrimItems } from '../../shapes/PrimSvg';
 import { say } from '../../content/voice';
 import { finishTest, hash, lessonMeta, makeRng, raceResult, stepRef, strengthening, testPlan } from '../../engine';
 import { generateQuestion } from '../../engine/generators';
 import { typesFor } from '../../engine/generators/kit-levels';
-import { track } from '../../engine/generators/kit-pics';
 import { gameType } from '../../games/support';
 import { t } from '../../i18n';
 import { GameShell, Repair, Round, dropPlace, readPlace, savePlace, useQuestions, useRun, type RunResult } from '../lesson';
@@ -66,7 +67,7 @@ function Race({ s, l, at }: P) {
   return (
     <main data-screen="practice" style={{ height: '100%' }} data-race={phase}>
       <Stop key={phase} who={at.who} garden={false} pose={over ? 'cheer' : 'wave'} line={line} action={t(at.who, over ? 'lesson.go-on' : 'lesson.race-go')} icon={over ? 'check' : 'play'} onGo={over ? leave : () => set('run')} second={t(at.who, over ? 'lesson.race-again' : 'lesson.not-now')} onSecond={over ? () => { setOver(null); again(n + 1); set('run'); } : leave}>
-        {over ? <div><p className="q-score">{t(at.who, 'lesson.race-score', { n: Math.round(over.n) })}</p>{best !== null && <p className="q-score">{t(at.who, 'lesson.race-best', { n: Math.round(best) })}</p>}</div> : null}
+        {!over ? <svg viewBox="-6 -106 102 112" width={150} height={165} aria-hidden="true" style={{ margin: 'auto' }}><PrimItems items={engine()} /></svg> : <div><p className="q-score">{t(at.who, 'lesson.race-score', { n: Math.round(over.n) })}</p>{best !== null && <p className="q-score">{t(at.who, 'lesson.race-best', { n: Math.round(best) })}</p>}</div>}
       </Stop>
     </main>
   );
@@ -101,7 +102,7 @@ function Cure({ s, l, at }: P) {
   return <main data-screen="practice" style={{ height: '100%' }}><Stop who={at.who} garden={at.facts.garden} pose="think" line={line} action={t(at.who, 'lesson.go')} onGo={() => set(true)}>{q.show.tokens ? <Sum tokens={q.show.tokens} digits={at.digits} lang={at.lang} max={56} /> : null}</Stop></main>;
 }
 function Champion(p: P) {
-  const { s, l, at } = p, [go, set] = useState(false), id = s.profile.id;
+  const { s, at } = p, [go, set] = useState(false), id = s.profile.id;
   if (!go) return <main data-screen="practice" style={{ height: '100%' }} data-champion=""><Stop who={at.who} garden={false} pose="surprised" line={say('lesson.champion', s.profile.gender)} action={t(at.who, 'lesson.go')} onGo={() => set(true)} second={t(at.who, 'lesson.not-now')} onSecond={() => at.next({ champion: false })} /></main>;
   return <ChampionRun {...p} id={id} />;
 }
@@ -112,7 +113,7 @@ function ChampionRun(p: P & { id: string }) {
 /** The child chooses the picture that looks like his way. No answer is better than another; counting gets a look at the faster way. */
 function How({ s, l, at }: P) {
   const g = s.profile.gender, q = readPlace<Question>(`${s.profile.id}/${l.id}/last`), [picked, pick] = useState<string | null>(at.place.how), own = q && [...q.solve].reverse().find((x) => x.shape)?.shape, m = q?.prompt.match(/^(\d+)([+-])(\d+)$/), a = Number(m?.[1]), b = Number(m?.[3]);
-  const count = m && b <= 9 && a <= 30 ? track(a, m[2] === '+' ? a + b : a - b, m[2] === '+' ? 1 : -1) : null;
+  const count = m && b <= 10 && a <= 30 ? { shape: 'fingers', state: { n: b } } : null;
   const ways = [...(own ? [{ id: 'own', shape: own, text: 'lesson.how.lesson' }] : []), ...(count ? [{ id: 'count', shape: count, text: 'lesson.how.one-by-one' }] : []), { id: 'heart', shape: null, text: 'lesson.how.heart' }];
   const line = say(picked ? (picked === 'own' ? 'lesson.how.own' : picked === 'count' ? 'lesson.how.count' : 'lesson.how.other') : 'lesson.how', g);
   return (

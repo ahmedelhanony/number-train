@@ -1,7 +1,7 @@
 /** Makes the questions of free practice from what was chosen: one table, a range, written sums, or one garden number. Owner: APP. */
 import type { ChildState, FreePractice, Lesson, LessonId, Question, QuestionType, StageId, SupportLevel } from '../types';
 import { stageOf, worldOf } from '../types';
-import { FACTS, factOf, hash, int, lessonIds, makeRng, pick, shuffle, stageIsOpen, stageOfFact, type Fact } from '../engine';
+import { cardOf, FACTS, hash, int, lessonIds, makeRng, shuffle, stageIsOpen, stageOfFact, type Fact } from '../engine';
 import { fromProblem } from '../engine/generators/builder';
 import { fromGarden, gardenProblem } from '../engine/generators/garden-kit';
 import { solved, written } from '../engine/generators/kit-sums';
@@ -41,9 +41,10 @@ export function practiceMaker(s: ChildState, p: FreePractice): { slots: { lesson
   return {
     slots: sums.map((x) => ({ lessonId: x.lessonId, type: null, level: null })),
     make(level, avoid) {
-      const x = sums[i++ % sums.length]!, types: QuestionType[] = x.written ? ['written'] : level >= 5 ? (i % 4 === 0 ? ['missing-number'] : factOf(`${x.op}`) || i % 5 !== 0 ? ['type-answer'] : ['hear-and-type']) : i % 4 === 0 ? ['missing-number'] : ['choose-number'];
-      const lesson = lessonLike(x.lessonId, types, [{ op: x.op, a: [x.a, x.a], b: [x.b, x.b], result: [0, 9999] }]);
-      return fromProblem((ctx) => (x.written ? written(ctx, x) : solved(ctx, x.op, x.a, x.b)))({ lesson, type: pick(rng, types), level, rng, gender, avoid: avoid.slice(-1) });
+      // only the 333 facts are recorded, so only they can be heard
+      const x = sums[i++ % sums.length]!, heard = i % 5 === 0 && cardOf(x.op, x.a, x.b) !== null, type: QuestionType = x.written ? 'written' : i % 4 === 0 ? 'missing-number' : level < 5 ? 'choose-number' : heard ? 'hear-and-type' : 'type-answer';
+      const lesson = lessonLike(x.lessonId, [type], [{ op: x.op, a: [x.a, x.a], b: [x.b, x.b], result: [0, 9999] }]);
+      return fromProblem((ctx) => (x.written ? written(ctx, x) : solved(ctx, x.op, x.a, x.b)))({ lesson, type, level, rng, gender, avoid: avoid.slice(-1) });
     },
   };
 }

@@ -9,7 +9,8 @@ import { currentStep, finishStep, sessionToday, startSession } from '../../app/s
 import { hush, sayLine, speak } from '../../app/sound';
 import { tongue, useApp, useChild } from '../../app/store';
 import { critter, decor, flower } from '../../art';
-import { getStage, lessonsOf, stageTitle } from '../../content';
+import { placeOf, titled } from '../../app/words';
+import { lessonsOf } from '../../content';
 import { say } from '../../content/voice';
 import { countTarget, currentStage, lessonStatus, nextUp, stageIsOpen, stepRef } from '../../engine';
 import { t } from '../../i18n';
@@ -66,15 +67,15 @@ function Places({ s, here, onClose }: { s: ChildState; here: StageId; onClose():
   const visit = (id: StageId) => { if (!stageIsOpen(s, id)) return no(); void sayLine(who, `app.place.${id}`); setPlace(id); };
   if (!place) return (
     <Dialog who={who} className="g-map" title={t(who, 'app.garden.path')} onClose={onClose}>
-      <div className="g-nine">{GARDEN.map((id) => { const open = stageIsOpen(s, id); return <button key={id} type="button" className={`tile ${open ? '' : 'shut'} ${id === here ? 'here' : ''}`} aria-label={`${stageTitle(getStage(id), who.lang).place}${open ? '' : `، ${t(who, 'app.garden.locked')}`}`} onClick={() => visit(id)}><Pic items={PLACES[id]!()} box={[-34, -36, 68, 68]} w={70} />{!open && <i><Icon name="lock" size={24} /></i>}{s.passedStages.includes(id) && <i className="ok"><Icon name="check" size={22} /></i>}</button>; })}</div>
+      <div className="g-nine">{GARDEN.map((id) => { const open = stageIsOpen(s, id); return <button key={id} type="button" className={`tile ${open ? '' : 'shut'} ${id === here ? 'here' : ''}`} aria-label={`${placeOf(who, id).place}${open ? '' : `، ${t(who, 'app.garden.locked')}`}`} onClick={() => visit(id)}><Pic items={PLACES[id]!()} box={[-34, -36, 68, 68]} w={70} />{!open && <i><Icon name="lock" size={24} /></i>}{s.passedStages.includes(id) && <i className="ok"><Icon name="check" size={22} /></i>}</button>; })}</div>
     </Dialog>
   );
-  const passed = s.passedStages.includes(place), cert = s.certificates.some((c) => c.stage === place), title = stageTitle(getStage(place), who.lang);
+  const passed = s.passedStages.includes(place), cert = s.certificates.some((c) => c.stage === place), title = placeOf(who, place);
   return (
     <Dialog who={who} className="g-map" title={<Txt>{title.place}</Txt>} onClose={() => { hush(); setPlace(null); }}
       actions={cert ? <Button kind="quiet" wide onClick={() => go('certificate', { childId, stage: place })}><Icon name="medal" />{t(who, 'app.train.cert')}</Button> : !passed ? <Button kind="quiet" wide onClick={() => go('test', { childId, kind: 'skip', ref: place })}><Icon name="check" />{t(who, 'app.garden.skip')}</Button> : undefined}>
       <div className="g-nine">{lessonsOf(place).map((l, i) => { const st = lessonStatus(s, l.id); return (
-        <button key={l.id} type="button" className={`tile pot ${st}`} aria-label={`${t(who, 'app.garden.lesson', { n: i + 1, title: l.title[who.lang] })}، ${t(who, `app.state.${st === 'done' ? 'tested' : st}`)}`} onClick={() => { if (st === 'locked') return no(); hush(); go('lesson', { childId, lessonId: l.id }); }}>
+        <button key={l.id} type="button" className={`tile pot ${st}`} aria-label={`${t(who, 'app.garden.lesson', { n: i + 1, title: titled(who, l.title) })}، ${t(who, `app.state.${st === 'done' ? 'tested' : st}`)}`} onClick={() => { if (st === 'locked') return no(); hush(); go('lesson', { childId, lessonId: l.id }); }}>
           <span className="pot-top">{st === 'locked' ? <Icon name="lock" size={24} /> : <Pic items={st === 'open' ? bud() : flower((i % 6) as 0)} box={[-14, -14, 28, 28]} w={40} />}</span><b className="num">{digitsOf(i + 1, who.digits)}</b>
         </button>); })}</div>
     </Dialog>
@@ -96,7 +97,7 @@ function MorningCount({ s, to, onDone }: { s: ChildState; to: number; onDone(): 
   return (
     <Dialog who={who} className="g-count" title={t(who, 'app.garden.count')} onClose={onDone} actions={<Button wide onClick={onDone}>{t(who, 'app.garden.stop')}<Icon name="check" /></Button>}>
       <div className="count-top"><FennokView pose="point" size={130} /><b className="num" aria-live="polite">{n ? digitsOf(n, who.digits) : ''}</b></div>
-      <div className="count-pic">{to <= 20 ? <ShapeView spec={spec('bed', { n, beds: to > 10 ? 2 : 1 })} lang={who.lang} digits={who.digits} maxW={300} maxH={230} /> : <ShapeView spec={spec('hundred', { ...(n ? { at: n } : {}), rows: [Math.max(1, Math.ceil(from / 10)), Math.ceil(to / 10)] })} lang={who.lang} digits={who.digits} maxW={310} maxH={230} />}</div>
+      <div className="count-pic">{to <= 20 ? <ShapeView spec={spec('bed', { n, beds: to > 10 ? 2 : 1 })} lang={who.lang} digits={who.digits} maxW={300} maxH={230} /> : <ShapeView spec={spec('path', { from: Math.max(1, (n || from) - 3), to: (n || from) + 1, ...(n ? { at: n } : {}) })} lang={who.lang} digits={who.digits} maxW={310} maxH={230} />}</div>
     </Dialog>
   );
 }

@@ -29,7 +29,7 @@ export default function Decor({ params: { childId } }: { params: Routes['decor']
   };
   const train = myTrain(s.decor.filter((d) => !d.endsWith('~')), false, isFinished(s)), here = currentStage(s) ?? 'aswan', wide = Math.min(size.w * 0.8, 340);
   return (
-    <Screen name="decor" who={who} title={t(who, `app.decor.${shop}`)} onBack={() => goHome(childId)} end={<span className="purse"><Icon name="ticket" /><Txt>{counted(who, 'ticket', s.tickets)}</Txt></span>}>
+    <Screen name="decor" who={who} title={t(who, 'app.train.decor')} onBack={() => goHome(childId)} end={<span className="purse"><Icon name="ticket" /><Txt>{counted(who, 'ticket', s.tickets)}</Txt></span>}>
       <div className="show" ref={box} aria-hidden="true">
         {size.w > 0 && <PrimCanvas items={backdrop(here, size.w, size.h)} w={size.w} h={size.h} />}
         {!garden && size.w > 0 && <div className="show-rail"><PrimCanvas items={rail(size.w)} w={size.w} h={30} /></div>}

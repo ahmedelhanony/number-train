@@ -1,12 +1,12 @@
 /** Screen 11: the start of a lesson, its stops, its words, the parent's card, and the two questions that recall the lesson before. Owner: LESSON. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Routes } from '../../app/routes';
 import { goHome } from '../../app/session';
 import { clock } from '../../app/clock';
 import { useApp, useChild } from '../../app/store';
 import type { ChildState, Lesson } from '../../types';
 import { stageOf } from '../../types';
-import { getStage, stageTitle } from '../../content';
+import { getStage, loadLesson, stageTitle } from '../../content';
 import { say } from '../../content/voice';
 import terms from '../../content/terms.json';
 import { lessonMeta, lessonStatus, toLatn } from '../../engine';
@@ -57,8 +57,14 @@ function Cover({ s, l, at, done, onGo }: { s: ChildState; l: Lesson; at: Lessoni
 }
 const Digits = ({ text, at }: { text: string; at: Lessoning }) => <Words text={toLatn(text)} digits={at.digits} />;
 
-function Remember({ s, l, at }: { s: ChildState; l: Lesson; at: Lessoning }) {
-  const run = useRun({ child: s.profile, lang: at.lang, mode: 'learn', rules: 'learn', adapt: false, comeBack: 'never', slots: slotsOf('remember', l, { written: lessonMeta(l.id).written, way: 'full', level: 4 }), place: runKey(s.profile.id, l.id, 'remember'), intro: say('lesson.remember', s.profile.gender), onDone: (r) => at.next({}, r.total > 1 && r.right === 0) });
+/** asks only what is there: without older lessons the film comes at once */
+function Remember(p: { s: ChildState; l: Lesson; at: Lessoning }) {
+  const [older, set] = useState<string[] | null>(null);
+  useEffect(() => { void Promise.all(p.l.buildsOn.map((x) => loadLesson(x).then(() => x, () => null))).then((list) => { const ok = list.filter((x) => x !== null); if (ok.length) set(ok); else p.at.next(); }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return older ? <Recall {...p} older={older} /> : <main className="q-page" data-screen="lesson" />;
+}
+function Recall({ s, l, at, older }: { s: ChildState; l: Lesson; at: Lessoning; older: string[] }) {
+  const run = useRun({ child: s.profile, lang: at.lang, mode: 'learn', rules: 'learn', adapt: false, comeBack: 'never', slots: slotsOf('remember', l, { written: lessonMeta(l.id).written, way: 'full', level: 4, older }), place: runKey(s.profile.id, l.id, 'remember'), intro: say('lesson.remember', s.profile.gender), onDone: (r) => at.next({}, r.total > 1 && r.right === 0) });
   return <GameShell run={run} onLeave={() => goHome(s.profile.id)} />;
 }
 /** both questions went wrong: the idea and the end of the older film, about two minutes */

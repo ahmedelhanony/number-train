@@ -53,13 +53,14 @@ export const screenOf = (s: Step): 'lesson' | 'film' | 'together' | 'practice' |
 const times = (n: number, slot: Slot): Slot[] => Array.from({ length: n }, () => ({ ...slot }));
 /** long written sums take minutes: four of them, one step up after each clean one, instead of eight */
 export const isLong = (l: Pick<Lesson, 'stage'>, written: boolean): boolean => written && ['a-12', 'm-8', 'd-5', 'd-6'].includes(l.stage);
-export function slotsOf(step: 'remember' | 'together' | 'alone' | 'race' | 'apply' | 'champion', l: Lesson, o: { written: boolean; way: Way; level: SupportLevel }): Slot[] {
-  const own: Slot = { lessonId: l.id, type: null, level: null }, garden = l.world === 'garden';
-  if (step === 'remember') return times(2, own).map((s, i) => ({ ...s, lessonId: l.buildsOn[i % l.buildsOn.length]!, level: 4 }));
+export function slotsOf(step: 'remember' | 'together' | 'alone' | 'race' | 'apply' | 'champion', l: Lesson, o: { written: boolean; way: Way; level: SupportLevel; /** the lessons to remember that can be asked now */ older?: LessonId[] }): Slot[] {
+  const older = o.older ?? l.buildsOn, own: Slot = { lessonId: l.id, type: null, level: null }, garden = l.world === 'garden';
+  if (step === 'remember') return older.length ? times(2, own).map((s, i) => ({ ...s, lessonId: older[i % older.length]!, level: 4 })) : [];
   if (step === 'together') return times(garden ? 3 : 4, { ...own, level: 1 });
   if (step === 'alone') return o.way === 'cure' ? times(4, own).map((s, i) => ({ ...s, level: (garden ? Math.min(4, i + 1) : i + 2) as SupportLevel })) : times(garden ? 5 : isLong(l, o.written) ? 4 : 8, own);
   if (step === 'race') return times(160, { ...own, level: 7 });
-  if (step === 'apply') return times(2, { ...own, type: l.questionTypes.includes('word-problem') ? 'word-problem' : null, level: Math.min(6, Math.max(3, o.level)) as SupportLevel });
+  // the first story comes with its picture
+  if (step === 'apply') return times(2, { ...own, type: l.questionTypes.includes('word-problem') ? 'word-problem' : null }).map((s, i) => ({ ...s, level: (i ? Math.min(6, Math.max(4, o.level)) : 3) as SupportLevel }));
   return times(1, { ...own, ...(o.written ? { type: 'written' as const } : {}), level: 7 });
 }
 /** a minute for facts, up to a minute and a half for long sums */

@@ -25,10 +25,12 @@ function unknown(text: string): string {
   const plain = text.match(/^(\d+|\?)([+\-*/])(\d+|\?)=(\d+)$/);
   if (plain) { const [, x, o, y, c] = plain as unknown as [string, string, string, string, string], back = x === '?' ? ({ '+': `${c}-${y}`, '-': `${c}+${y}`, '*': `${c}/${y}`, '/': `${c}*${y}` } as Record<string, string>)[o]! : ({ '+': `${c}-${x}`, '-': `${x}-${c}`, '*': `${c}/${x}`, '/': `${x}/${c}` } as Record<string, string>)[o]!, v = num(back); if (!same(value(text.split('=')[0]!.replace('?', String(v))), value(c))) throw new Error(`${v} does not fit ${text}`); return String(v); }
   const [l, r] = text.split('=') as [string, string], f = (v: bigint) => { const a = value(l.replace('?', String(v))), b = value(r.replace('?', String(v))); return frac(a.n * b.d - b.n * a.d, a.d * b.d); };
-  // both sides are linear or 1/x in "?": try every number up to the biggest that can matter
-  const big = (text.match(/\d+/g) ?? []).map(BigInt).reduce((x, y) => (x > y ? x : y), 1n), limit = /\*|\//.test(text) && big < 3000n ? big * big : big * 2n + 20n, found: string[] = [];
-  if (limit > 200000n) { const at0 = f(0n), at1 = f(1n), k = frac(at1.n * at0.d - at0.n * at1.d, at1.d * at0.d); if (k.n === 0n) throw new Error('any number fits'); const x = frac(-at0.n * k.d, at0.d * k.n); if (x.d !== 1n || f(x.n).n !== 0n) throw new Error(`no whole number fits ${text}`); return String(x.n); }
-  for (let v = 0n; v <= limit && found.length < 2; v++) { try { if (f(v).n === 0n) found.push(String(v)); } catch { /* divided by zero */ } }
+  // straight line in "?": two values give the only answer; otherwise ("?" divides) every number up to the biggest is tried
+  let line: [Q, Q, Q] | null = null; try { line = [f(0n), f(1n), f(2n)]; } catch { /* divided by zero */ }
+  const minus = (x: Q, y: Q) => frac(x.n * y.d - y.n * x.d, x.d * y.d);
+  if (line && same(minus(line[1], line[0]), minus(line[2], line[1]))) { const k = minus(line[1], line[0]); if (k.n === 0n) throw new Error('any number fits'); const x = frac(-line[0].n * k.d, line[0].d * k.n); if (x.d !== 1n || x.n < 0n) throw new Error(`no whole number fits ${text}`); return String(x.n); }
+  const big = (text.match(/\d+/g) ?? []).map(BigInt).reduce((x, y) => (x > y ? x : y), 1n), found: string[] = [];
+  for (let v = 0n; v <= big && found.length < 2; v++) { try { if (f(v).n === 0n) found.push(String(v)); } catch { /* divided by zero */ } }
   if (found.length !== 1) throw new Error(`${text}: ${found.length ? 'more than one number fits' : 'no number fits'}`); return found[0]!;
 }
 /** a line of tokens says something true: 8+2=10, 5<7, 3,5,7 or a plain number */

@@ -31,7 +31,7 @@ export default function LessonResult({ params: { childId, lessonId } }: { params
     <main data-screen="lesson-result" style={{ height: '100%' }} data-passed={passed}>
       <Stop who={who} garden={garden} pose={passed ? 'cheer' : 'think'} line={line} action={t(who, passed ? 'lesson.go-on' : 'lesson.home')} icon={passed ? 'check' : 'home'} onGo={end} second={extra?.text} onSecond={extra?.run ?? (() => {})}>
         {passed ? garden ? <Grown s={s} lessonId={lessonId} digits={who.digits} /> : (
-          <div style={{ width: '100%', display: 'grid', gap: 18 }}><Joins n={Number(lessonId.split('-')[2] ?? lessonId.split('-')[1])} digits={who.digits} />
+          <div style={{ display: 'grid', gap: 18 }}><Joins n={Number(lessonId.split('-')[2] ?? lessonId.split('-')[1])} digits={who.digits} />
             <ul className="q-stars" style={{ margin: 0, padding: 0 }}>{(['right', 'alone', place.race ? 'self' : 'champion'] as const).map((k, i) => <li key={k} data-on={won[i] || undefined}><Icon name="star" size={54} /><span>{t(who, `lesson.star.${k}`)}</span></li>)}</ul></div>
         ) : null}
       </Stop>
