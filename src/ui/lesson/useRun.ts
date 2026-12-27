@@ -7,13 +7,14 @@ import { useApp } from '../../app/store';
 import { player } from '../../audio/player';
 import { lesson, loadLesson } from '../../content';
 import { say } from '../../content/voice';
-import { checkAnswer, hash, makeRng, onAnswer } from '../../engine';
+import { hash, makeRng, onAnswer } from '../../engine';
 import { generateQuestion } from '../../engine/generators';
 import { typesFor } from '../../engine/generators/kit-levels';
 import { gameType } from '../../games/support';
 import { BY_EAR } from '../widgets/parts';
 import { speak, type RaceView, type StageTools } from '../widgets/tools';
 import { rightLine, wrongLines } from './feedback';
+import { judge } from './judge';
 import { readPlace, savePlace } from './progress';
 import { resultOf, startRun, stepRun, wake, type Rules, type RunEvent, type RunResult, type RunState, type Slot } from './run';
 import { Watch } from './watch';
@@ -27,6 +28,8 @@ export interface RunOptions {
   level?: SupportLevel;
   /** the level follows the child; default: only in `learn` */
   adapt?: boolean;
+  /** clean answers in a row that raise the level: 2, or 1 for long written sums */
+  climb?: 1 | 2;
   comeBack?: RunState['comeBack'];
   /** the game that plays these questions; it chooses the type when a slot has none */
   game?: GameId | null;
@@ -117,7 +120,7 @@ export function useRun(options: RunOptions): Run {
 
   const begin = useCallback((first: Line[] = []) => {
     if (begun.current) return; begun.current = true; firsts.current = [...(o.current.intro ? [o.current.intro] : []), ...first];
-    const ids = [...new Set([...(now.current.slot ? [now.current.slot] : []), ...now.current.todo].map((x) => x.lessonId))];
+    const ids = [...new Set([...(now.current.slot ? [now.current.slot] : []), ...now.current.todo].filter((x) => !x.ready).map((x) => x.lessonId))];
     void (async () => {
       if (!o.current.make) await Promise.all(ids.map((id) => loadLesson(id).catch((e: unknown) => console.error(e))));
       if (!begun.current) return;
@@ -127,7 +130,7 @@ export function useRun(options: RunOptions): Run {
 
   const answer = useCallback((value: string) => {
     const s = now.current, q = s.q; if (!q || s.phase !== 'open') return;
-    const at = performance.now(), { correct, errorType } = checkAnswer(q, value), why = failed.current; failed.current = null;
+    const at = performance.now(), { correct, errorType } = judge(q, value), why = failed.current; failed.current = null;
     const time = watch.current.read(at), named = correct ? null : why?.errorType && why.errorType !== 'other' ? why.errorType : errorType;
     const a: Attempt = { id: `${childId}-${clock.now().toString(36)}-${count++}`, childId, lessonId: q.lessonId, cardId: q.cardId, mode: o.current.mode, lang, support: q.level, hintUsed: s.helped, firstTry: s.slips === 0, correct, answer: value, errorType: named, step: correct ? null : why?.step ?? null, ...time, at: clock.now() };
     if (s.rules === 'race') kept.current.push(a); else if (o.current.record !== false) { const app = useApp.getState(); app.attempt(a); app.update(childId, (c) => onAnswer(c, a, a.at)); }

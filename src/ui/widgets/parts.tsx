@@ -35,7 +35,7 @@ export function Fit({ max, min = 20, children }: { max: number; min?: number; ch
     void document.fonts?.ready.then(run); const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run); if (box.current) ro?.observe(box.current);
     return () => { live = false; ro?.disconnect(); };
   }, []);
-  return <span className="fit" ref={box}><span ref={inner}>{children}</span></span>;
+  return <span className="q-fit" ref={box}><span ref={inner}>{children}</span></span>;
 }
 
 const SIGN: Record<string, string> = { '*': '×', '/': '÷', '-': '−' };
@@ -54,7 +54,7 @@ function rows(tokens: string[], values: string[]): number[][] {
 function Typed({ v, digits, lang }: { v: string; digits: Digits; lang: Lang }) {
   const [a, b] = v.split('r');
   if (b === undefined) return <>{digitsOf(v, digits)}</>;
-  return <span className="with-rest" dir={digits === 'arab' ? 'rtl' : 'ltr'}><bdi>{digitsOf(a!, digits)}</bdi><small>{lang === 'ar' ? 'والباقي' : 'r'}</small><bdi>{b ? digitsOf(b, digits) : '\u00A0'}</bdi></span>;
+  return <span className="q-with-rest" dir={digits === 'arab' ? 'rtl' : 'ltr'}><bdi>{digitsOf(a!, digits)}</bdi><small>{lang === 'ar' ? 'والباقي' : 'r'}</small><bdi>{b ? digitsOf(b, digits) : '\u00A0'}</bdi></span>;
 }
 export interface SumProps {
   tokens: string[]; digits: Digits; lang: Lang;
@@ -72,14 +72,14 @@ export function Sum({ tokens, digits, lang, values = [], glow = [], max = 64, ma
   const one = (i: number) => {
     const t = tokens[i]!;
     if (t === '?') { const k = order.get(i)!, v = values[k] ?? ''; return <span key={i} className={`slot ${v ? 'full' : ''}`} data-mark={mark} {...(drop ? { 'data-drop': `slot:${k}` } : {})}>{v ? <Typed v={SIGN[v] ?? v} digits={digits} lang={lang} /> : '\u00A0'}</span>; }
-    if (t === ',') return <span key={i} className="comma">{digits === 'arab' ? '،' : ','}</span>;
-    if (t === 'r') return <small key={i} className="rest-word">{lang === 'ar' ? 'والباقي' : 'r'}</small>;
+    if (t === ',') return <span key={i} className="q-comma">{digits === 'arab' ? '،' : ','}</span>;
+    if (t === 'r') return <small key={i} className="q-rest-word">{lang === 'ar' ? 'والباقي' : 'r'}</small>;
     const text = /\d/.test(t) ? digitsOf(t, digits) : SIGN[t] ?? t;
-    if (onSign && /^[+\-*/×÷−]$/.test(t)) return <button key={i} type="button" className="sign" data-hit={`op-${i}`} data-mark={marks[i]} {...press(() => onSign(i))}>{text}<Badge mark={marks[i]} /></button>;
+    if (onSign && /^[+\-*/×÷−]$/.test(t)) return <button key={i} type="button" className="q-sign" data-hit={`op-${i}`} data-mark={marks[i]} {...press(() => onSign(i))}>{text}<Badge mark={marks[i]} /></button>;
     return <span key={i} className={glow.includes(i) ? 'glow' : undefined}>{text}</span>;
   };
   const lines = rows(tokens, values);
-  return <Fit max={max}><span className="sum" data-lines={lines.length}>{lines.map((l, n) => <span key={n} className="equation" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: '1em' }}>{l.map(one)}</span>)}</span></Fit>;
+  return <Fit max={max}><span className="q-sum" data-lines={lines.length}>{lines.map((l, n) => <span key={n} className="equation" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: '1em' }}>{l.map(one)}</span>)}</span></Fit>;
 }
 
 /** Story text. Numbers use the number font and the child's digits; a sum inside keeps its own direction. */
@@ -88,7 +88,7 @@ export function Words({ text, digits }: { text: string; digits: Digits }) {
   return <>{parts.map((s, i) => {
     if (i % 2 === 0) return s;
     const tokens = s.replace(/,/g, '').match(/\d+|[^\s\d]/g)!;
-    return tokens.length === 1 ? <bdi key={i} className="num">{digitsOf(tokens[0]!, digits)}</bdi> : <span key={i} className="equation inline" dir={digits === 'arab' ? 'rtl' : 'ltr'}>{tokens.map((x, j) => <span key={j}>{/\d/.test(x) ? digitsOf(x, digits) : SIGN[x] ?? x}</span>)}</span>;
+    return tokens.length === 1 ? <bdi key={i} className="num">{digitsOf(tokens[0]!, digits)}</bdi> : <span key={i} className="equation q-inline" dir={digits === 'arab' ? 'rtl' : 'ltr'}>{tokens.map((x, j) => <span key={j}>{/\d/.test(x) ? digitsOf(x, digits) : SIGN[x] ?? x}</span>)}</span>;
   })}</>;
 }
 
@@ -99,11 +99,11 @@ export function LabelView({ label, lang, digits, size = 36, motion = false }: { 
   switch (label.t) {
     case 'num': return <Fit max={size}><span className="num">{digitsOf(label.v, digits)}</span></Fit>;
     // the sign must look the same on the button and inside the sum
-    case 'sign': return <span className="num sign-label" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: size * 1.2 }}>{SIGN[label.v] ?? label.v}</span>;
-    case 'text': return <span className="text-label" style={{ fontSize: Math.min(size, label.v[lang].length > 34 ? 20 : label.v[lang].length > 16 ? 22 : 26) }}><Words text={label.v[lang]} digits={digits} /></span>;
-    case 'eq': return <Fit max={size}><span className="equation" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: '1em' }}>{label.tokens.map((t, i) => <span key={i} className={t === '?' ? 'mini-slot' : undefined}>{t === '?' ? '\u00A0' : /\d/.test(t) ? digitsOf(t, digits) : SIGN[t] ?? t}</span>)}</span></Fit>;
+    case 'sign': return <span className="num q-sign-label" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: size * 1.2 }}>{SIGN[label.v] ?? label.v}</span>;
+    case 'text': return label.v[lang].length <= 14 && !/\d/.test(label.v[lang]) ? <Fit max={Math.min(size, 28)}><b className="q-text-label">{label.v[lang]}</b></Fit> : <span className="q-text-label" style={{ fontSize: Math.min(size, label.v[lang].length > 34 ? 20 : label.v[lang].length > 16 ? 22 : 26) }}><Words text={label.v[lang]} digits={digits} /></span>;
+    case 'eq': return <Fit max={size}><span className="equation" dir={digits === 'arab' ? 'rtl' : 'ltr'} style={{ fontSize: '1em' }}>{label.tokens.map((t, i) => <span key={i} className={t === '?' ? 'q-mini-slot' : undefined}>{t === '?' ? '\u00A0' : /\d/.test(t) ? digitsOf(t, digits) : SIGN[t] ?? t}</span>)}</span></Fit>;
     case 'shape': return <ShapeBox spec={label.v} lang={lang} digits={digits} motion={motion} />;
-    case 'sound': return <span className="text-label"><Icon name="sound" size={34} /></span>;
+    case 'sound': return <span className="q-text-label"><Icon name="sound" size={34} /></span>;
   }
 }
 
@@ -114,19 +114,19 @@ export function ShapeBox({ spec, lang, digits, motion = true, onHit, names, labe
     const el = box.current!; const m = () => set((s) => (s[0] === el.clientWidth && s[1] === el.clientHeight ? s : [el.clientWidth, el.clientHeight])); m();
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(m); ro?.observe(el); return () => ro?.disconnect();
   }, []);
-  return <span className="shape-box" ref={box}><ShapeView spec={spec} lang={lang} digits={digits} motion={motion} maxW={size[0] || 320} maxH={size[1] || 200} {...(onHit ? { onHit } : {})} {...(names ? { names } : {})} {...(label ? { label } : {})} /></span>;
+  return <span className="q-shape-box" ref={box}><ShapeView spec={spec} lang={lang} digits={digits} motion={motion} maxW={size[0] || 320} maxH={size[1] || 200} {...(onHit ? { onHit } : {})} {...(names ? { names } : {})} {...(label ? { label } : {})} /></span>;
 }
 
-export const Badge = ({ mark }: { mark: Mark }) => (mark === 'right' ? <i className="badge ok"><Icon name="check" size={20} /></i> : mark === 'wrong' || mark === 'tried' ? <i className="badge again"><Icon name="redo" size={18} /></i> : null);
+export const Badge = ({ mark }: { mark: Mark }) => (mark === 'right' ? <i className="q-badge q-ok"><Icon name="check" size={20} /></i> : mark === 'wrong' || mark === 'tried' ? <i className="q-badge q-again"><Icon name="redo" size={18} /></i> : null);
 
 interface TileProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'disabled'> { mark?: Mark; off?: boolean; onPress?: () => void; onDown?: () => void }
 /** The answer ticket: punched when it is right. In the garden it is a plant sign standing in the soil. */
 export function Tile({ mark, off, onPress, onDown, className = '', children, ...rest }: TileProps) {
-  return <button type="button" className={`tile ${className}`} data-mark={mark} aria-disabled={off || undefined} {...(onPress ? press(onPress, { onDown, disabled: off }) : {})} {...rest}>{children}<Badge mark={mark} /></button>;
+  return <button type="button" className={`q-tile ${className}`} data-mark={mark} aria-disabled={off || undefined} {...(onPress ? press(onPress, { onDown, disabled: off }) : {})} {...rest}>{children}<Badge mark={mark} /></button>;
 }
 /** "I'm done": the only way a built answer leaves the widget */
 export function Done({ p, ready, onPress }: { p: GameStageProps; ready: boolean; onPress(): void }) {
-  return <button type="button" className="btn wide done" data-done="" disabled={!ready || p.busy} {...press(onPress, { onDown: p.onTouch, disabled: !ready || p.busy })}><Icon name="check" size={30} />{say(who(p), isGarden(p.question) ? 'lesson.finished' : 'lesson.done')}</button>;
+  return <button type="button" className="btn wide q-done" data-done="" disabled={!ready || p.busy} {...press(onPress, { onDown: p.onTouch, disabled: !ready || p.busy })}><Icon name="check" size={30} />{say(who(p), isGarden(p.question) ? 'lesson.finished' : 'lesson.done')}</button>;
 }
 
 const CRITTERS = ['bird', 'duck', 'rabbit', 'butterfly', 'bee'];
@@ -154,8 +154,8 @@ export function usePicture(p: GameStageProps): { spec: ShapeSpec | null; covered
 /** The picture in the middle. It glows when Fennok points at it. */
 export function Pic({ p, spec, covered = false, onHit, style }: { p: GameStageProps; spec: ShapeSpec; covered?: boolean; onHit?: (id: string) => void; style?: CSSProperties }) {
   return (
-    <div className="pic" data-glow={p.hint > 0 && !p.result ? '' : undefined} style={style}>
-      {covered ? <div className="curtain" aria-hidden="true"><Icon name="help" size={64} /></div> : <ShapeBox spec={spec} lang={p.lang} digits={p.digits} motion={p.motion} onHit={onHit} />}
+    <div className="q-pic" data-glow={p.hint > 0 && !p.result ? '' : undefined} style={style}>
+      {covered ? <div className="q-curtain" aria-hidden="true"><Icon name="help" size={64} /></div> : <ShapeBox spec={spec} lang={p.lang} digits={p.digits} motion={p.motion} onHit={onHit} />}
     </div>
   );
 }
@@ -165,10 +165,10 @@ export function Ask({ p, values, alone, replay, drop, extra }: { p: GameStagePro
   const ear = BY_EAR.has(p.question.type) || (!tokens && !text && !p.question.show.shape && alone);
   if (!tokens && !text && !ear && !extra) return null;
   return (
-    <div className={`qs-ask ${alone ? 'alone' : ''}`}>
-      {text && <p className={`story ${text[p.lang].length > 105 ? 'long' : ''}`}><Words text={text[p.lang]} digits={p.digits} /></p>}
-      {ear && <button type="button" className="ear" aria-label={say(who(p), 'lesson.listen')} {...press(replay)}><Icon name="sound" size={alone ? 64 : 40} /></button>}
-      {first?.tokens && <div className="first-step"><Sum tokens={first.tokens} digits={p.digits} lang={p.lang} max={40} glow={(first.glow ?? []).filter((g) => /^\d+$/.test(g)).map(Number)} /></div>}
+    <div className={`qs-ask ${alone ? 'q-alone' : ''}`}>
+      {text && <p className={`q-story ${text[p.lang].length > 105 ? 'q-long' : ''}`}><Words text={text[p.lang]} digits={p.digits} /></p>}
+      {ear && <button type="button" className="q-ear" aria-label={say(who(p), 'lesson.listen')} {...press(replay)}><Icon name="sound" size={alone ? 64 : 40} /></button>}
+      {first?.tokens && <div className="q-first-step"><Sum tokens={first.tokens} digits={p.digits} lang={p.lang} max={40} glow={(first.glow ?? []).filter((g) => /^\d+$/.test(g)).map(Number)} /></div>}
       {tokens && <Sum tokens={tokens} digits={p.digits} lang={p.lang} values={values} mark={p.result ?? (p.hint > 0 ? 'glow' : undefined)} {...(drop ? { drop } : {})} max={text ? 48 : 64} />}
       {extra}
     </div>

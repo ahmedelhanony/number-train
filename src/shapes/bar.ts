@@ -51,8 +51,9 @@ export function bar(s: ShapeStates['bar'], ctx: ShapeCtx): ShapeOut {
     items.push(brace(x0, end, y2 + BAR / 2 + 4, false)); whole((x0 + end) / 2, y2 + BAR / 2 + 44);
     return finish(W, y2 + BAR / 2 + 68, items, ['part']);
   }
-  const small = v(0) <= v(1) ? 0 : 1, long = 1 - small, dw = Math.max(48, (s.diff ? numW(s.diff, Z, ctx) : 34) + 16), most = Math.max(v(0), v(1), 1), low = Math.min(v(0), v(1));
-  const same = v(0) === v(1), sw = same ? room : Math.min(room - dw, Math.max(need(small), (low / most) * room)), wide = [0, 0]; wide[small] = sw; wide[long] = room;
+  // two unknown numbers still show a longer and a shorter bar, the first one longer
+  const unknown = v(0) === v(1) && s.parts.some((p) => p.v === null), small = v(0) < v(1) || (v(0) === v(1) && !unknown) ? 0 : 1, long = 1 - small, dw = Math.max(48, (s.diff ? numW(s.diff, Z, ctx) : 34) + 16), most = Math.max(v(0), v(1), 1), low = Math.min(v(0), v(1)) * (unknown ? 0.62 : 1);
+  const same = v(0) === v(1) && !unknown, sw = same ? room : Math.min(room - dw, Math.max(need(small), (low / most) * room)), wide = [0, 0]; wide[small] = sw; wide[long] = room;
   const gapY = 14 + (top > 4 ? 22 : 0), yy = [top + BAR / 2, top + BAR * 1.5 + gapY];
   for (const i of [0, 1]) { part(i, x0, yy[i]!, wide[i]!, FILL[i]!); tag(i, yy[i]!); }
   if (!same) items.push(g([rect(-(room - sw) / 2 + 2, -BAR / 2 + 3, room - sw - 4, BAR - 6, 6, 'none', COLOR.sunset, 3, { dash: [7, 6] }), ...value(0, 0, s.diff, s.ask === 'diff'), hitBox(-(room - sw) / 2, -BAR / 2, room - sw, BAR)], { id: 'diff:0', x: x0 + sw + (room - sw) / 2, y: yy[small]!, hit: 'diff' }));

@@ -11,8 +11,8 @@ export interface Arc { items: Prim[]; top: number }
 export function hop(x1: number, x2: number, y: number, up: number, label: string | undefined, ctx: ShapeCtx, level = 0): Arc {
   const c = x2 >= x1 ? COLOR.nile : COLOR.sunset, d = (x2 - x1) * 0.12, items: Prim[] = [path(`M${x1.toFixed(1)} ${y}C${(x1 + d).toFixed(1)} ${(y - up * 1.32).toFixed(1)} ${(x2 - d).toFixed(1)} ${(y - up * 1.32).toFixed(1)} ${x2.toFixed(1)} ${y - 8}`, 'none', c, 4), arrow(x2, y - 1, 0, c, 0.95)];
   if (!label) return { items, top: y - up };
-  const r = row(split(label), (x1 + x2) / 2, y - up - 15 - level * 24, 22, ctx, { gap: 0.06 });
-  items.push(rect((x1 + x2) / 2 - r.w / 2 - 6, y - up - 28 - level * 24, r.w + 12, 26, 9, COLOR.white, c, 2), ...r.items);
+  const half = labelW(label, ctx) / 2 + 2, cx = clamp((x1 + x2) / 2, half, W - half), r = row(split(label), cx, y - up - 15 - level * 24, 22, ctx, { gap: 0.06 });
+  items.push(rect(cx - r.w / 2 - 6, y - up - 28 - level * 24, r.w + 12, 26, 9, COLOR.white, c, 2), ...r.items);
   return { items, top: y - up - 29 - level * 24 };
 }
 /** levels for labels so that none touches its neighbour */
@@ -41,7 +41,7 @@ export function numberLine(s: ShapeStates['line'], ctx: ShapeCtx): ShapeOut {
   // the ends keep their labels; a marked number moves above the line when there is no room for it below
   const free = (list: number[], v: number) => list.every((o) => Math.abs(x(o) - x(v)) >= (numW(o, Z, ctx) + numW(v, Z, ctx)) / 2 + (marks.has(o) || marks.has(v) ? 11 : 2));
   const put: number[] = s.labels === 'none' ? [] : [...must].filter((v) => !marks.has(v)), high: number[] = [];
-  for (const v of marks) (free(put, v) ? put : high).push(v);
+  for (const v of marks) if (free(put, v)) put.push(v); else if (free(high, v)) high.push(v);
   if (s.labels === 'all') for (const v of all) if (Math.round(v / s.step) % stride === 0 && !put.includes(v) && !high.includes(v) && free(put, v)) put.push(v);
   for (const v of [...put, ...high]) {
     const w = numW(v, Z, ctx), px2 = clamp(x(v), w / 2 + 8, W - w / 2 - 8), up2 = high.includes(v);

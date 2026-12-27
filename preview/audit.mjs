@@ -21,7 +21,7 @@ export async function audit(page, { min, digits, scroll = false } = {}) {
     const touch = [...root.querySelectorAll('button, a[href], input:not([type=file]), select, textarea, [role=button], [role=radio], [role=switch], [data-hit]')].filter((e) => visible(e) && !skip(e));
     const boxes = touch.map((e) => ({ e, r: e.getBoundingClientRect(), off: e.disabled }));
     for (const { e, r, off } of boxes) {
-      const garden = e.closest('[data-world]')?.dataset.world === 'garden', need = min ?? (garden && !modal ? 80 : 56);
+      const garden = e.closest('[data-world]')?.dataset.world === 'garden', need = min ?? (garden ? 80 : 56);
       if (!off && (r.width < need - 0.6 || r.height < need - 0.6)) say('small', e, `${Math.round(r.width)}x${Math.round(r.height)} < ${need}`);
       const box = inScroll(e)?.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
       const there = x > 0 && y > 0 && x < W && y < H && (!box || (y > box.top + 4 && y < box.bottom - 4 && x > box.left && x < box.right));
@@ -45,6 +45,7 @@ export async function audit(page, { min, digits, scroll = false } = {}) {
       if (size * k < 19.4) say('small text', e, `${(size * k).toFixed(1)}px`);
       if (!inScroll(e) && (r.left < -1 || r.right > W + 1 || r.top < -2 || r.bottom > H + 2)) say('text outside', e, `${Math.round(r.left)} – ${Math.round(r.right)}`);
       for (const axis of ['x', 'y']) { const c = cutter(e, axis); if (!c || (c.scrolls && axis === 'y')) continue; const pad = axis === 'x' ? 1.5 : size * 0.22; if (axis === 'x' ? r.left < c.box.left - pad || r.right > c.box.right + pad : r.top + pad < c.box.top || r.bottom - pad > c.box.bottom) say('cut text', e, axis); }
+      const btn = e.closest('button, [role=radio]'); if (btn && !svg) { const b = btn.getBoundingClientRect(); if (r.left < b.left + 1.5 || r.right > b.right - 1.5) say('text past its button', e, `${Math.round(r.width)} in ${Math.round(b.width)}`); }
       if (s.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1) say('cut text', e, 'ellipsis');
       if (!svg) { for (let p = e, back = null; p; p = p.parentElement) { const b = getComputedStyle(p), c = rgb(b.backgroundColor); if (b.backgroundImage !== 'none' || p.tagName === 'CANVAS') break; if (c.a > 0.9) { back = c.c; const a = lum(rgb(s.color).c), z = lum(back), ratio = (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05); if (ratio < 4.5 && !e.closest(':disabled')) say('contrast', e, ratio.toFixed(1)); break; } } }
       if (/[\u06F0-\u06F9]/.test(text)) say('persian digits', e);

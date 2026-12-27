@@ -9,7 +9,7 @@ const flipped = (n: number): number => Number(rev(n).join(''));
 const w = (value: number | string, error: string): Wrong => ({ value: String(value), error });
 /** off by one, off by ten, digits the other way round: always possible */
 export function nearNumbers(n: number): Wrong[] {
-  return [w(n + 1, 'off-by-one'), w(n - 1, 'off-by-one'), ...(n >= 12 && flipped(n) !== n && n % 10 ? [w(flipped(n), 'reversed-digits')] : []), ...(n >= 10 ? [w(n + 10, 'off-by-ten'), w(n - 10, 'off-by-ten')] : []), w(n + 2, 'off-by-two'), w(n - 2, 'off-by-two'), w(n + 3, 'off-by-two')];
+  return [w(n + 1, 'off-by-one'), w(n - 1, 'off-by-one'), ...(n >= 12 && flipped(n) !== n && n % 10 ? [w(flipped(n), 'reversed-digits')] : []), ...(n >= 10 ? [w(n + 10, 'off-by-ten'), w(n - 10, 'off-by-ten')] : []), w(n + 2, 'a-few-off'), w(n - 2, 'a-few-off'), w(n + 3, 'a-few-off')];
 }
 export function wrongsOf(op: Op, a: number, b: number): Wrong[] {
   const out: Wrong[] = [], big = Math.max(a, b), small = Math.min(a, b);

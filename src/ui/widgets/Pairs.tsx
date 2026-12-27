@@ -18,15 +18,15 @@ export function Pairs(p: GameStageProps) {
   const cell = (side: 'l' | 'r', i: number) => {
     const id = `${side}${i}`, item = (side === 'l' ? w.left : w.right)[i]; if (!item) return <span key={id} />;
     const linked = side === 'l' ? links[i] !== null : links.includes(i), glow = p.hint > 0 && bad >= 0 && (side === 'l' ? i === bad : i === want[bad]);
-    return <Tile key={id} className="drag" data-end={id} data-drop={id} data-linked={linked || undefined} mark={p.result ?? (on === id ? 'on' : glow ? 'glow' : undefined)} off={p.busy} {...drag(id)}><LabelView label={item} lang={p.lang} digits={p.digits} size={32} /></Tile>;
+    return <Tile key={id} className="q-drag" data-end={id} data-drop={id} data-linked={linked || undefined} mark={p.result ?? (on === id ? 'on' : glow ? 'glow' : undefined)} off={p.busy} {...drag(id)}><LabelView label={item} lang={p.lang} digits={p.digits} size={32} /></Tile>;
   };
   const y = (i: number) => i * 100 + 50;
   return (
     <div className="qs" ref={root}>
       <Ask p={p} alone={false} replay={tools.replay} />
-      <div className="qs-mid"><div className="pairs" dir={rtl ? 'rtl' : 'ltr'} style={{ gridTemplateRows: `repeat(${n}, minmax(0, 1fr))` }}>
+      <div className="qs-mid"><div className="q-pairs" dir={rtl ? 'rtl' : 'ltr'} style={{ gridTemplateRows: `repeat(${n}, minmax(0, 1fr))` }}>
         {Array.from({ length: n }, (_, i) => cell('l', i))}{Array.from({ length: n }, (_, i) => cell('r', i))}
-        <svg className="threads" viewBox={`0 0 100 ${n * 100}`} preserveAspectRatio="none" aria-hidden="true">{links.map((r, l) => r !== null && <path key={l} d={rtl ? `M100 ${y(l)}C50 ${y(l)} 50 ${y(r)} 0 ${y(r)}` : `M0 ${y(l)}C50 ${y(l)} 50 ${y(r)} 100 ${y(r)}`} vectorEffect="non-scaling-stroke" />)}</svg>
+        <svg className="q-threads" viewBox={`0 0 100 ${n * 100}`} preserveAspectRatio="none" aria-hidden="true">{links.map((r, l) => r !== null && <path key={l} d={rtl ? `M100 ${y(l)}C50 ${y(l)} 50 ${y(r)} 0 ${y(r)}` : `M0 ${y(l)}C50 ${y(l)} 50 ${y(r)} 100 ${y(r)}`} vectorEffect="non-scaling-stroke" />)}</svg>
       </div></div>
       <div className="qs-ans"><Done p={p} ready={links.every((x) => x !== null)} onPress={() => once(() => p.onAnswer(links.map((r, l) => `${l}-${r}`).join(',')))} /></div>
     </div>

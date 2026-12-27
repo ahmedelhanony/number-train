@@ -24,11 +24,11 @@ export function PlaceSign({ place, size = 18 }: { place: number; size?: number }
 }
 const NAMES = ['ones', 'tens', 'hundreds'];
 /** one pile of a place with its digit; used by the bank and by written sums with a picture */
-export function Pile({ place, n, digits, lang, glow, digit = true, small }: { place: number; n: number; digits: Digits; lang: Lang; glow?: boolean; digit?: boolean; small?: boolean }) {
+export function Pile({ place, n, digits, lang, glow, digit = true, size }: { place: number; n: number; digits: Digits; lang: Lang; glow?: boolean; digit?: boolean; size?: number }) {
   return (
-    <div className="pile" data-glow={glow ? '' : undefined} data-place={place} style={{ borderColor: placeColor(place) }}>
-      <span className="pile-name" style={{ background: placeColor(place) }}>{t({ lang, digits, gender: 'm' }, `lesson.place.${NAMES[place % 3]}`)}</span>
-      <span className="pile-things">{n > 20 ? <PlaceSign place={place} size={30} /> : Array.from({ length: n }, (_, i) => <PlaceSign key={i} place={place} size={small || n > 10 ? 14 : 18} />)}</span>
+    <div className="q-pile" data-glow={glow ? '' : undefined} data-place={place} style={{ borderColor: placeColor(place) }}>
+      <span className="q-pile-name" style={{ background: placeColor(place) }}>{t({ lang, digits, gender: 'm' }, `lesson.place.${NAMES[place % 3]}`)}</span>
+      <span className="q-pile-things">{n > 20 ? <><PlaceSign place={place} size={30} /><b className="num">{digitsOf(n, digits)}</b></> : Array.from({ length: n }, (_, i) => <PlaceSign key={i} place={place} size={size ?? (n > 10 ? 14 : 18)} />)}</span>
       {digit && <b className="num" style={{ color: placeColor(place) }}>{digitsOf(n, digits)}</b>}
     </div>
   );
@@ -44,14 +44,14 @@ export function Bank(p: GameStageProps) {
   const groupName = (g: number) => (g === 0 ? t(me, 'lesson.place.ones') : t(me, `lesson.group.${g}`));
   return (
     <>
-      <Ask p={p} alone={false} replay={tools.replay} extra={groups > 1 ? undefined : <b className="num built" data-built={valueOf(counts)}>{digitsOf(valueOf(counts), p.digits)}</b>} />
-      {groups > 1 && <div className="groups" dir="ltr" role="tablist">{Array.from({ length: groups }, (_, k) => groups - 1 - k).map((g) => (
+      <Ask p={p} alone={false} replay={tools.replay} extra={groups > 1 ? undefined : <b className="num q-built" data-built={valueOf(counts)}>{digitsOf(valueOf(counts), p.digits)}</b>} />
+      {groups > 1 && <div className="q-groups" dir="ltr" role="tablist">{Array.from({ length: groups }, (_, k) => groups - 1 - k).map((g) => (
         <button key={g} type="button" role="tab" aria-selected={g === group} {...press(() => { p.onTouch(); setGroup(g); })}><b className="num">{digitsOf([2, 1, 0].map((k) => counts[g * 3 + k]).filter((n) => n !== undefined).map((n) => String(n % 10)).join(''), p.digits)}</b><small>{groupName(g)}</small></button>))}</div>}
-      <div className="qs-mid bank" dir="ltr">
+      <div className="qs-mid q-bank" dir="ltr">
         {[...shown].reverse().map((i) => (
-          <div key={i} className="bank-place">
+          <div key={i} className="q-bank-place">
             {counts[i]! >= 10 && i < places - 1
-              ? <button type="button" className="btn trade" data-trade={i} {...press(() => { p.onTouch(); set((c) => trade(c, i)); }, { disabled: p.busy })}>{t(me, 'lesson.trade')}</button>
+              ? <button type="button" className="btn q-trade" data-trade={i} {...press(() => { p.onTouch(); set((c) => trade(c, i)); }, { disabled: p.busy })}>{t(me, 'lesson.trade')}</button>
               : <button type="button" className="btn" data-plus={i} aria-label={t(me, 'lesson.add-one')} disabled={p.busy || counts[i]! >= 10} {...press(() => change(i, 1), { disabled: p.busy || counts[i]! >= 10 })}><Icon name="plus" /></button>}
             <Pile place={i} n={counts[i]!} digits={p.digits} lang={p.lang} glow={p.hint > 0 && i === bad} />
             <button type="button" className="btn quiet" data-minus={i} aria-label={t(me, 'lesson.take-one')} disabled={p.busy || !counts[i]} {...press(() => change(i, -1), { disabled: p.busy || !counts[i] })}>−</button>

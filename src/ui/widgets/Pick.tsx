@@ -17,7 +17,7 @@ export function Pick(p: GameStageProps) {
     <>
       <Ask p={p} alone={!spec} replay={tools.replay} values={plain ? on.map((i) => labelText(items[i]!, p.lang)) : undefined} />
       {spec && <div className="qs-mid"><Pic p={p} spec={spec} /></div>}
-      <div className="qs-ans pick" style={{ gridTemplateColumns: `repeat(${items.length === 4 ? 2 : 3}, minmax(0,1fr))` }}>
+      <div className="qs-ans q-pick" style={{ gridTemplateColumns: `repeat(${items.length === 4 ? 2 : 3}, minmax(0,1fr))` }}>
         {items.map((l, i) => <Tile key={i} data-item={i} aria-pressed={on.includes(i)} mark={on.includes(i) ? p.result ?? 'on' : p.hint > 0 && i === missing ? 'glow' : undefined} off={p.busy} onDown={p.onTouch} onPress={() => toggle(i)}><LabelView label={l} lang={p.lang} digits={p.digits} /></Tile>)}
       </div>
       <div className="qs-ans"><Done p={p} ready={on.length === count} onPress={() => once(() => p.onAnswer([...on].sort((a, b) => a - b).join(',')))} /></div>

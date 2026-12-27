@@ -5,12 +5,12 @@ import { numClip, numLine } from '../../speech/clips';
 import { longDivision } from '../division';
 import { int, pick, shuffle } from '../rng';
 import { byPlace } from './kit-add';
-import { array, box, difference, equalParts, parts, place } from './kit-pics';
+import { array, bank, box, difference, equalParts, parts, place } from './kit-pics';
 import { nearNumbers } from './kit-mistakes';
 import { askNumber, askSum, canSayNumber, heardOf, isRecordedNumber, join, step, tokensOf } from './kit-say';
 import { tell, type Story } from './kit-stories';
 import { firstOp, swaps } from './kit-sums';
-import { columnState, factsIn, gridAnswer, longdivState, writtenGrid } from './kit-written';
+import { columnState, factsIn, gridAnswer, longdivState, piles, writtenGrid } from './kit-written';
 import { eq, finish, GRID, isNumber, num, ROW, solution, STACK, typing, valueOf, words, type Maker, type Tools } from './builder-tools';
 import { SUMS, typedOr } from './builder-sums';
 import type { Fact, Problem, Wrong } from './types';
@@ -39,16 +39,16 @@ const round: Maker = (p, t) => {
 const lead = (n: number) => { const u = 10 ** (String(n).length - 1); return n < 10 ? n : Math.round(n / u) * u; };
 const estimate: Maker = (p, t) => {
   const nums = p.sum.filter(isNumber).map(Number); if (nums.length < 2 || Math.max(...nums) < 20 || p.answer.includes('r')) return null;
-  const exact = Number(p.answer), rounded = p.sum.map((x) => (isNumber(x) ? String(lead(+x)) : x)), est = p.op === '/' ? lead(exact) : valueOf(rounded); if (est < 10 || est === exact) return null;
+  const exact = Number(p.answer), rounded = p.sum.map((x) => (isNumber(x) ? String(lead(+x)) : x)), est = p.op === '/' ? lead(exact) : valueOf(rounded); if (est === exact || !/^[1-9]\d?0+$/.test(String(est))) return null;
   const u = 10 ** (String(est).length - 1), away = [est + 3 * u, est - 3 * u, est + 5 * u].filter((v) => v > 0 && Math.abs(v - exact) > 2 * Math.abs(est - exact));
   const wrongs = [{ value: String(est * 10), error: 'wrong-place' }, { value: String(est / 10), error: 'wrong-place' }, ...away.map((v) => ({ value: String(v), error: 'far-guess' }))].filter((w) => Math.abs(+w.value - exact) > 1.5 * Math.abs(est - exact));
   if (wrongs.length < 2) return null;
   const how = p.op === '/' ? [String(est), '*', String(p.b), '=', String(est * p.b)] : [...rounded, '=', String(est)];
-  return { prompt: p.prompt, answer: String(est), ask: t.say('q.estimate'), widget: GRID, show: { tokens: p.sum }, choices: t.choices(String(est), wrongs, 3), solve: [step(t.ctx, p.op === '/' ? 'how.estimate.div' : 'how.estimate.1', null), { ...step(t.ctx, 'how.estimate.2'), tokens: how }, finish(t.ctx, [String(est)])] };
+  return { prompt: p.prompt, answer: String(est), ask: t.say('q.estimate'), widget: GRID, show: { tokens: p.sum }, choices: t.choices(String(est), wrongs, 3, undefined, false), solve: [step(t.ctx, p.op === '/' ? 'how.estimate.div' : 'how.estimate.1', null), { ...step(t.ctx, 'how.estimate.2'), tokens: how }, finish(t.ctx, [String(est)])] };
 };
 const between: Maker = (p, t) => {
-  const v = Number(p.answer.split('r')[0]), exact = p.answer.includes('r') ? v + 0.5 : v, u = v < 100 ? 10 : 10 ** (String(v).length - 1), lo = Math.floor(v / u) * u; if (exact === lo || v < 4 || single(p)) return null;
-  const range = (x: number) => `${x}-${x + u}`, wrongs = [lo + u, lo - u, lo + 2 * u, lo - 2 * u].filter((x) => x >= 0).map((x) => ({ value: range(x), error: 'off-by-ten' }));
+  const v = Number(p.answer.split('r')[0]), u = v < 100 ? 10 : 10 ** (String(v).length - 1), lo = Math.floor(v / u) * u; if (v === lo || v < 4 || single(p)) return null;
+  const range = (x: number) => `${x}-${x + u}`, wrongs = [lo + u, lo - u, lo + 2 * u, lo - 2 * u, lo + 3 * u].filter((x) => x >= 0).map((x) => ({ value: range(x), error: 'off-by-ten' }));
   return { prompt: p.prompt, answer: range(lo), ask: t.say('q.between'), widget: STACK, show: { tokens: [...p.sum, '=', '?'], ...(t.pic && p.before ? { shape: p.before } : {}) }, choices: t.choices(range(lo), wrongs, t.n, (x) => { const [a, b] = x.split('-'); return eq([a!, '<', '?', '<', b!]); }, false), solve: [...solution(t.ctx, p), finish(t.ctx, [String(lo), '<', String(v), '<', String(lo + u)])] };
 };
 const factFamily: Maker = (p, t) => {
@@ -63,9 +63,9 @@ const factFamily: Maker = (p, t) => {
 const balance: Maker = (p, t) => {
   if (p.answer.includes('r') || !p.op) return null; const c = Number(p.answer); if (c < 3 || c > 100) return null;
   const ban = new Set([p.a, p.b, 0, c]), list = Array.from({ length: c - 1 }, (_, i) => i + 1).filter((x) => !ban.has(x) && (c <= 20 || x % 5 === 0 || x > c - 10)); if (!list.length) return null;
-  const x = pick(t.ctx.rng, list), miss = c - x, tokens = [...p.sum, '=', String(x), '+', '?'], left = p.op === '+' ? [String(p.a), String(p.b)] : [p.sum.join('')];
-  const pan = (v: string, tilt: -1 | 0) => spec('scale', { left, right: [String(x), v], tilt });
-  return typedOr(t, { prompt: tokens.join(''), answer: String(miss), ask: t.say('q.balance'), show: { tokens, ...(t.level <= 5 ? { shape: pan('?', -1) } : {}) }, solve: [{ ...step(t.ctx, 'how.balance.1'), tokens: [...p.sum, '=', String(c)] }, step(t.ctx, 'how.balance.2', `${c}-${x}=${miss}`), finish(t.ctx, tokens.map((k) => (k === '?' ? String(miss) : k)), pan(String(miss), 0))] }, [{ value: String(c), error: 'answer-after-equals' }, { value: String(c + x), error: 'added-all' }, ...nearNumbers(miss)]);
+  const x = pick(t.ctx.rng, list), miss = c - x, tokens = [...p.sum, '=', String(x), '+', '?'], left = p.sum;
+  const pan = (v: string, tilt: -1 | 0) => spec('scale', { left, right: [String(x), '+', v], tilt });
+  return typedOr(t, { prompt: tokens.join(''), answer: String(miss), ask: t.say('q.balance'), show: { tokens, shape: pan('?', -1) }, solve: [{ ...step(t.ctx, 'how.balance.1'), tokens: [...p.sum, '=', String(c)] }, step(t.ctx, 'how.balance.2', `${c}-${x}=${miss}`), finish(t.ctx, tokens.map((k) => (k === '?' ? String(miss) : k)), pan(String(miss), 0))] }, [{ value: String(c), error: 'answer-after-equals' }, { value: String(c + x), error: 'added-all' }, ...nearNumbers(miss)]);
 };
 const colorArray: Maker = (p, t) => {
   if (p.op !== '*' || !p.a || !p.b || p.a > 10 || p.b > 10) return null; const size = t.level <= 2 ? [Math.min(10, p.a + 1), Math.min(10, p.b + 1)] : [10, 10];
@@ -104,47 +104,51 @@ const useRemainder: Maker = (p, t) => {
   if (!p.answer.includes('r')) return null; const kinds = shuffle(t.ctx.rng, ['add-one', 'drop', 'is-remainder'] as const); const s = kinds.map((k) => tell(t.ctx, p, (x) => x.use === k)).find((x) => x); if (!s) return null;
   const label: Record<string, Label> = { 'add-one': words('نزوّد واحدة كمان', 'Add one more'), drop: words('نسيب الباقي', 'Leave the extra'), 'is-remainder': words('الباقي هو الإجابة', 'The remainder is the answer') }, use = s.story.use!, [quo, r] = p.answer.split('r');
   const end = use === 'add-one' ? String(+quo! + 1) : use === 'drop' ? quo! : r!;
-  return { prompt: p.prompt, answer: use, ask: join(s.line, t.say('q.use-remainder')), widget: STACK, show: { text: s.text, tokens: [...p.sum, '=', quo!, 'r', r!], ...(t.pic && p.after ? { shape: p.after } : {}) }, choices: ['add-one', 'drop', 'is-remainder'].map((v) => ({ value: v, errorType: v === use ? null : 'forgot-the-question', label: label[v]! })), solve: [step(t.ctx, 'how.use.ask'), { ...step(t.ctx, `how.use.${use}`), tokens: [end] }] };
+  return { prompt: p.prompt, answer: use, ask: join(s.line, t.say('q.use-remainder')), widget: STACK, show: { text: s.text, tokens: [...p.sum, '=', quo!, 'r', r!], ...(t.pic && p.before ? { shape: p.before } : {}) }, choices: ['add-one', 'drop', 'is-remainder'].map((v) => ({ value: v, errorType: v === use ? null : 'forgot-the-question', label: label[v]! })), solve: [step(t.ctx, 'how.use.ask'), { ...step(t.ctx, `how.use.${use}`), tokens: [end] }] };
 };
 const buildBar: Maker = (p, t) => {
-  if (!p.op || !'+-'.includes(p.op) || (p.op === '+' && p.a === p.b)) return null; const s = tell(t.ctx, p, (x) => !!x.parts); if (!s) return null;
-  const plus = p.op === '+', slots = plus ? (['unknown', 'part', 'part'] as const) : (['whole', 'part', 'unknown'] as const), right = plus ? ['?', String(p.a), String(p.b)] : [String(p.a), String(p.b), '?'], mix = shuffle(t.ctx.rng, [0, 1, 2]);
+  if (!p.op || !'+-'.includes(p.op) || !p.b || !p.a || p.a === p.b) return null; const s = tell(t.ctx, p, (x) => !!x.parts); if (!s) return null;
+  const plus = p.op === '+', slots = plus ? (['whole', 'part', 'part'] as const) : (['whole', 'part', 'unknown'] as const), right = plus ? ['?', String(p.a), String(p.b)] : [String(p.a), String(p.b), '?'], mix = shuffle(t.ctx.rng, [0, 1, 2]);
+  // two equal places: the piece that comes first in the row counts first, whichever part the child filled first
+  const at = right.map((_, i) => mix.indexOf(i)), answer = plus ? [at[0]!, Math.min(at[1]!, at[2]!), Math.max(at[1]!, at[2]!)] : at;
   const empty = s.story.compare ? spec('bar', { kind: 'compare', whole: null, parts: s.story.parts!.map((label) => ({ v: null, label })), diff: null, ask: 'diff' }) : spec('bar', { kind: 'parts', whole: null, parts: s.story.parts!.map((label) => ({ v: null, label })), ask: plus ? 'whole' : 1 });
-  return { prompt: `bar:${p.prompt}`, answer: right.map((_, i) => mix.indexOf(i)).join(','), ask: join(s.line, t.say('q.build-bar')), show: { text: s.text, shape: empty }, widget: { w: 'bar', pieces: mix.map((i) => (right[i] === '?' ? words('؟', '?') : num(right[i]!))), slots: [...slots] }, solve: [step(t.ctx, plus ? 'how.bar.join' : s.story.compare ? 'how.bar.compare' : 'how.bar.part', null, storyBar(p, s.story, false)), ...solution(t.ctx, p).slice(-1).map((x) => ({ ...x, shape: storyBar(p, s.story, true)! }))] };
+  return { prompt: `bar:${p.prompt}`, answer: answer.join(','), ask: join(s.line, t.say('q.build-bar')), show: { text: s.text, shape: empty }, widget: { w: 'bar', pieces: mix.map((i) => (right[i] === '?' ? words('؟', '?') : num(right[i]!))), slots: [...slots] }, solve: [step(t.ctx, plus ? 'how.bar.join' : s.story.compare ? 'how.bar.compare' : 'how.bar.part', null, storyBar(p, s.story, false)), ...solution(t.ctx, p).slice(-1).map((x) => ({ ...x, shape: storyBar(p, s.story, true)! }))] };
 };
 
 /* ---------------------------------------------------------- written sums */
-const gridOf = (p: Problem, t: Tools): WrittenGrid => writtenGrid(t.ctx, p.op ?? '+', p.a, p.b, p.more);
+/** the longer number stands on top of a product */
+const gridOf = (p: Problem, t: Tools): WrittenGrid => (p.op === '*' ? writtenGrid(t.ctx, '*', Math.max(p.a, p.b), Math.min(p.a, p.b)) : writtenGrid(t.ctx, p.op ?? '+', p.a, p.b, p.more));
+const canWrite = (p: Problem): boolean => (p.more.length ? !p.sum.includes('*') : !!p.op) && p.a > 0 && p.b > 0 && Number(p.answer.split('r')[0]) > 0;
 const progress = (g: WrittenGrid, k: number) => (g.kind === 'longdiv' ? spec('longdiv', longdivState(g, k)) : spec('column', columnState(g, k)));
 const writtenSum: Maker = (p, t) => {
-  if (p.more.length ? p.sum.includes('*') : !p.op) return null; const op = p.op ?? '+'; if (op !== '/' && Math.max(p.a, p.b) < 10) return null;
+  if (!canWrite(p)) return null; const op = p.op ?? '+'; if (op !== '/' && Math.max(p.a, p.b) < 10) return null;
   const g = gridOf(p, t), kind = { '+': 'add', '-': 'sub', '*': 'mul', '/': 'div' }[op], check = t.level === 7 && !p.more.length;
   const solve: SolveStep[] = g.steps.map((s, i) => ({ say: s.say!, shape: progress(g, i + 1), glow: [s.cell] })), back = op === '+' ? `${p.answer}-${p.b}=${p.a}` : op === '-' ? `${p.answer}+${p.b}=${p.a}` : op === '*' ? `${p.answer}/${p.b}=${p.a}` : `${p.answer.split('r')[0]}*${p.b}${p.answer.includes('r') ? `+${p.answer.split('r')[1]}` : ''}=${p.a}`;
   if (check) solve.push(step(t.ctx, `how.check.${kind}`, back)); solve.push(finish(t.ctx, [...p.sum, '=', ...tokensOf(p.answer)], progress(g, g.steps.length)));
   if (gridAnswer(g) !== p.answer) throw new Error(`${p.prompt}: cells say ${gridAnswer(g)}, not ${p.answer}`);
-  return { prompt: p.prompt, answer: p.answer, ask: t.say(check ? 'q.written.check' : `q.written.${kind}`), show: { tokens: p.sum, ...(t.level <= 2 && p.before ? { shape: p.before } : {}) }, widget: { w: 'grid', grid: g }, solve };
+  return { prompt: p.prompt, answer: p.answer, ask: t.say(check ? 'q.written.check' : `q.written.${kind}`), show: { tokens: p.sum, ...(t.level <= 2 && !(op === '*' && Math.min(p.a, p.b) > 9) ? { shape: op === '/' ? (p.a < 10000 ? place(p.a) : spec('cards', { n: p.a, apart: 1 })) : bank(piles(op, p.a, p.b, p.more)) } : {}) }, widget: { w: 'grid', grid: g }, solve };
 };
 /** one digit of the finished work is wrong; the picture carries the wrong digit, nothing points at it */
 const fixCell: Maker = (p, t) => {
-  if (p.more.length ? p.sum.includes('*') : !p.op) return null; const g = gridOf(p, t), other = (d: string) => { const v = +d; return String(v > 9 ? v - 1 : v === 0 ? 1 : t.ctx.rng() < 0.5 && v > 1 ? v - 1 : (v + 1) % 10 || 1); };
+  if (!canWrite(p)) return null; const g = gridOf(p, t), other = (d: string) => { const v = +d; return String(v > 9 ? v - 1 : v === 0 ? 1 : t.ctx.rng() < 0.5 && v > 1 ? v - 1 : (v + 1) % 10 || 1); };
   let cell: string, shape;
   if (g.kind === 'longdiv') {
-    const { rounds } = longDivision(g.a, g.b), spots = rounds.flatMap((r, i) => [...(i || rounds.length === 1 || r.digit > 1 ? [{ i, k: 'digit' as const }] : []), ...(r.digit ? [{ i, k: 'left' as const }] : [])]).filter((s) => String(rounds[s.i]![s.k]).length === 1), s = pick(t.ctx.rng, spots), was = rounds[s.i]![s.k], now = +other(String(was));
-    const wrong: Round[] = rounds.map((r, i) => (i === s.i ? { ...r, [s.k]: now } : r)), start = String(g.a).length - rounds.length + s.i;
-    cell = s.k === 'digit' ? `q${s.i}` : `l${s.i}-${start}`; shape = spec('longdiv', { ...longdivState(g, g.steps.length, wrong), touch: true });
+    const { rounds } = longDivision(g.a, g.b), spots = rounds.flatMap((r, i) => (r.digit ? [{ i, k: 'digit' as const }, { i, k: 'left' as const }] : [])).filter((s) => String(rounds[s.i]![s.k]).length === 1), s = pick(t.ctx.rng, spots), was = rounds[s.i]![s.k], now = +other(String(was));
+    const wrong: Round[] = rounds.map((r, i) => (i === s.i ? { ...r, [s.k]: now } : r)), col = String(g.a).length - rounds.length + s.i;
+    cell = s.k === 'digit' ? `q${s.i}` : `l${s.i}-${col}`; shape = spec('longdiv', { ...longdivState(g, g.steps.length, wrong), touch: true });
   } else {
     const list = g.steps.filter((s) => s.digit.length === 1 && 'rcm'.includes(s.cell[0]!)), carry = list.filter((s) => s.cell[0] === 'c'), s = pick(t.ctx.rng, carry.length && t.ctx.rng() < 0.4 ? carry : list); cell = s.cell;
     shape = spec('column', { ...columnState({ ...g, steps: g.steps.map((x) => (x === s ? { ...x, digit: other(x.digit) } : x)) }), touch: true });
   }
-  return { prompt: p.prompt, answer: cell, ask: t.say('q.fix-mistake.cell'), show: { tokens: p.sum, shape }, widget: { w: 'tap-part', hits: g.steps.map((s) => s.cell) }, solve: [step(t.ctx, 'how.fix.cell'), { say: g.steps.find((s) => s.cell === cell)!.say!, shape: progress(g, g.steps.length), glow: [cell] }, finish(t.ctx, [...p.sum, '=', ...tokensOf(p.answer)], progress(g, g.steps.length))] };
+  return { prompt: p.prompt, answer: cell, ask: t.say('q.fix-mistake.cell'), show: { tokens: p.sum, shape }, widget: { w: 'tap-part', hits: g.steps.map((s) => s.cell) }, solve: [step(t.ctx, 'how.fix.cell'), { ...step(t.ctx, 'how.fix.2'), shape: progress(g, g.steps.length), glow: [cell] }, finish(t.ctx, [...p.sum, '=', ...tokensOf(p.answer)], progress(g, g.steps.length))] };
 };
 const fixMistake: Maker = (p, t) => (p.written ? fixCell(p, t) : SUMS['fix-lines'](p, t));
 const missingDigit: Maker = (p, t) => {
-  const op = p.op ?? '+'; if (op === '/' || (op === '*' && p.b > 9) || p.answer.length < 2 || (p.op === null && !p.more.length)) return null;
+  const op = p.op ?? '+'; if (!canWrite(p) || op === '/' || (op === '*' && Math.min(p.a, p.b) > 9) || p.answer.length < 2 || (p.op === null && !p.more.length)) return null;
   const inSum = op !== '*' && p.b > 9 && !p.more.length && t.ctx.rng() < 0.4, target = inSum ? String(p.b) : p.answer, at = int(t.ctx.rng, [0, target.length - 1]), digit = target[at]!, holed = `${target.slice(0, at)}_${target.slice(at + 1)}`;
-  const g = gridOf(p, t), full = columnState(g), put = target.length - 1 - at, { carry, broken, ...bare } = full, state = { ...(t.level === 5 ? full : bare), result: full.result.map((d, i) => (i === put ? null : d)) };
-  const prompt = `digit:${inSum ? `${p.a}${op}${holed}=${p.answer}` : `${p.sum.join('')}=${holed}`}`, tokens = inSum ? [String(p.a), op, holed, '=', p.answer] : undefined;
-  return { prompt, answer: digit, ask: t.say('q.missing-digit'), show: tokens ? { tokens } : { shape: spec('column', state) }, widget: { w: 'type', maxLen: 1 }, solve: [step(t.ctx, inSum ? 'how.missing-digit.sum' : 'how.missing-digit', null, spec('column', columnState(g, 0))), finish(t.ctx, [...p.sum, '=', p.answer], spec('column', full))] };
+  const g = gridOf(p, t), full = columnState(g), put = target.length - 1 - at, { carry, broken, ...bare } = full, state = { ...(t.level === 5 ? full : bare), result: inSum ? full.result : full.result.map((d, i) => (i === put ? null : d)) };
+  const prompt = `digit:${inSum ? `${p.a}${op}${holed}=${p.answer}` : `${p.sum.join('')}=${holed}`}`, rows = inSum ? [p.a, holed as unknown as number] : full.rows;
+  return { prompt, answer: digit, ask: t.say('q.missing-digit'), show: { shape: spec('column', { ...state, rows }) }, widget: { w: 'type', maxLen: 1 }, solve: [step(t.ctx, inSum ? 'how.missing-digit.sum' : 'how.missing-digit', null, spec('column', columnState(g, 0))), finish(t.ctx, [...p.sum, '=', p.answer], spec('column', full))] };
 };
 
 /* ------------------------------------------------- numbers and their places */
@@ -161,7 +165,7 @@ const readBig: Maker = (p, t) => {
   const n = p.number; if (!canSayNumber(t.ctx, n)) return null; const same = (x: number) => [...String(x)].filter((d) => String(n).includes(d)).length - Math.abs(String(x).length - String(n).length);
   const named = swaps(n).filter(([v]) => canSayNumber(t.ctx, v)).map(([v, error]) => ({ value: String(v), error })), pool = [...heardOf(t.ctx).filter(isNumber).map(Number), ...(n <= 100 ? [n + 1, n - 1, n + 10, n - 10] : [])].filter((x) => x > 0 && x !== n && (isRecordedNumber(x) || heardOf(t.ctx).includes(String(x)))).sort((x, y) => same(y) - same(x)).slice(0, 5).map((v) => ({ value: String(v), error: 'swapped-places' }));
   const all = [...named, ...pool].filter((x, i, l) => l.findIndex((y) => y.value === x.value) === i); if (all.length < 2) return null;
-  return { prompt: `read:${n}`, answer: String(n), ask: t.say('q.read-big'), show: { tokens: [String(n)] }, widget: STACK, choices: t.choices(String(n), all, 3, (v) => ({ t: 'sound', line: numLine(+v) })), solve: [step(t.ctx, n > 999 ? 'how.hear.groups' : 'how.hear.places', null, spec('cards', { n, apart: 1 })), { say: numLine(n), tokens: [String(n)] }] };
+  return { prompt: `read:${n}`, answer: String(n), ask: t.say('q.read-big'), show: { tokens: [String(n)] }, widget: STACK, choices: t.choices(String(n), all, 3, (v) => ({ t: 'sound', line: numLine(+v) }), false), solve: [step(t.ctx, n > 999 ? 'how.hear.groups' : 'how.hear.places', null, spec('cards', { n, apart: 1 })), { say: numLine(n), tokens: [String(n)] }] };
 };
 /** two numbers: which one is bigger? */
 const biggerOne: Maker = (p, t) => {

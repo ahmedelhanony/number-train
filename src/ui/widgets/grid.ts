@@ -9,9 +9,9 @@ export interface Sheet {
   rows: number[];
   cells: Map<string, Spot>;
   /** digits and signs that are there from the start; `place` 0 = ones gives the colour */
-  fixed: (Spot & { text: string; place?: number })[];
+  fixed: (Spot & { text: string; place?: number; /** shown when this cell's turn has come */ after?: string })[];
   /** a line under a row, from column to column */
-  lines: { row: number; from: number; to: number }[];
+  lines: { row: number; from: number; to: number; after?: string }[];
   /** long division: first column of the dividend, where the bracket stands */
   bracket: number | null;
 }
@@ -54,10 +54,10 @@ export function sheetOf(g: WrittenGrid): Sheet {
     cells.set(`q${i}`, { row: 0, col: x(start + i) });
     if (i) cells.set(`d${i}`, { row: under, col: x(start + i) });
     if (!r.digit && i) return;
-    const end = start + i, wide = digits(r.product).length; rows.push(1, 1);
+    const end = start + i, wide = digits(r.product).length, after = `p${i}-${end - wide + 1}`; rows.push(1, 1);
     for (let j = 0; j < wide; j++) cells.set(`p${i}-${end - j}`, { row: rows.length - 2, col: x(end - j) });
-    fixed.push({ row: rows.length - 2, col: x(end - Math.max(wide, digits(r.partial).length)), text: '−' });
-    lines.push({ row: rows.length - 2, from: x(end - Math.max(wide, digits(r.partial).length) + 1), to: x(end + 1) });
+    fixed.push({ row: rows.length - 2, col: x(end - Math.max(wide, digits(r.partial).length)), text: '−', after });
+    lines.push({ row: rows.length - 2, from: x(end - Math.max(wide, digits(r.partial).length) + 1), to: x(end + 1), after });
     digits(r.left).forEach((_, j, all) => { const c = end - all.length + 1 + j; cells.set(`l${i}-${c}`, { row: rows.length - 1, col: x(c) }); });
     under = rows.length - 1;
   });

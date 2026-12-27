@@ -23,7 +23,7 @@ const WIDGETS: Record<Widget['w'], FC<GameStageProps>> = { choices: Choose, type
 
 export const QuestionStage: FC<GameStageProps> = (p) => {
   const q = p.question, W = WIDGETS[q.widget.w];
-  return <div className="qs stage" data-widget={q.widget.w} data-type={q.type} data-level={q.level} data-world={q.lessonId.startsWith('g-') ? 'garden' : 'train'} data-still={p.motion ? undefined : ''}><W key={q.id} {...p} /></div>;
+  return <div className="qs q-stage" data-widget={q.widget.w} data-type={q.type} data-level={q.level} data-world={q.lessonId.startsWith('g-') ? 'garden' : 'train'} data-still={p.motion ? undefined : ''}><W key={q.id} {...p} /></div>;
 };
 export { AnswerArea };
 export type { AnswerAreaProps } from './AnswerArea';
@@ -32,4 +32,4 @@ export { GridSheet } from './Grid';
 export { Pile, PlaceSign } from './Bank';
 export { press, useDrag, useOnce } from './touch';
 export { useTools, speak, StageToolsContext, type StageTools, type RaceView } from './tools';
-export { strokesOf, pointsOf, follow } from './strokes';
+export { strokesOf, follow } from './strokes';

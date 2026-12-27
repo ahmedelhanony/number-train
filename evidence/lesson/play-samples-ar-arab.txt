@@ -1,0 +1,51 @@
+ok   ar-arab count-touch L3 count:7 right -> 7 275/1866 ms  
+ok   ar-arab count-touch L3 count:7 wrong -> 6 145/1853 ms off-by-one 
+ok   ar-arab hear-pick L4 hear:7 right -> 7 173/188 ms  
+ok   ar-arab hear-pick L4 hear:7 wrong -> 8 139/159 ms looks-alike 
+ok   ar-arab match-quantity L3 match:7 right -> 7 152/165 ms  
+ok   ar-arab match-quantity L3 match:7 wrong -> 5 171/183 ms missed-part 
+ok   ar-arab complete-bed L3 fill:7:10 right -> 3 156/914 ms  
+ok   ar-arab complete-bed L3 fill:7:10 wrong -> 2 161/649 ms other 
+ok   ar-arab hidden-number L3 hidden:6 right -> 6 169/193 ms  
+ok   ar-arab hidden-number L3 hidden:6 wrong -> 5 147/155 ms off-by-one 
+ok   ar-arab before-after L3 after:6 right -> 7 168/176 ms  
+ok   ar-arab before-after L3 after:6 wrong -> 5 146/159 ms wrong-direction 
+ok   ar-arab more-less L3 more:7:5 right -> left 145/151 ms  
+ok   ar-arab more-less L3 more:7:5 wrong -> right 155/163 ms more-less-swap 
+ok   ar-arab order-three L3 order:7,3,5 right -> 1,2,0 155/904 ms  
+ok   ar-arab order-three L3 order:7,3,5 wrong -> 2,1,0 148/911 ms other 
+ok   ar-arab put-in-basket L3 put:14 right -> 14 167/3706 ms  
+ok   ar-arab put-in-basket L3 put:14 wrong -> 13 147/3501 ms other 
+ok   ar-arab quick-look L3 look:6 right -> 6 157/165 ms  
+ok   ar-arab quick-look L3 look:6 wrong -> 7 147/159 ms off-by-one 
+ok   ar-arab story-picture L3 story:5-2 right -> 5-2 179/186 ms  
+ok   ar-arab story-picture L3 story:5-2 wrong -> 5+2 157/165 ms wrong-operation 
+ok   ar-arab trace-digit L3 trace:7 right -> 7 169/1111 ms  
+ok   ar-arab sort L3 sort:colour right -> 0,1,1,0 180/1199 ms  
+ok   ar-arab sort L3 sort:colour wrong -> 1,1,1,0 160/1183 ms other 
+ok   ar-arab pattern L3 pattern:0,1,0,1 right -> 0 228/246 ms  
+ok   ar-arab pattern L3 pattern:0,1,0,1 wrong -> 1 178/196 ms repeated-last 
+ok   ar-arab hidden-part L3 part:7:4 right -> 3 193/208 ms  
+ok   ar-arab hidden-part L3 part:7:4 wrong -> 4 179/194 ms said-other-part 
+ok   ar-arab pick-sign L3 sign:5?2=3 right -> - 165/179 ms  
+ok   ar-arab pick-sign L3 sign:5?2=3 wrong -> + 245/256 ms wrong-operation 
+ok   ar-arab choose-number L2 8+5 right -> 13 232/252 ms  
+ok   ar-arab choose-number L2 8+5 wrong -> 15 266/277 ms forgot-to-take-off 
+ok   ar-arab match-picture L3 8+5 right -> 8+5 252/276 ms  
+ok   ar-arab match-picture L3 8+5 wrong -> 8+3 245/261 ms off-by-two 
+ok   ar-arab type-answer L6 8+5 right -> 13 179/295 ms  
+ok   ar-arab type-answer L6 8+5 wrong -> 14 181/304 ms other 
+ok   ar-arab missing-number L6 8+?=13 right -> 5 175/230 ms  
+ok   ar-arab missing-number L6 8+?=13 wrong -> 6 176/224 ms other 
+ok   ar-arab missing-sign L4 12?4=8 right -> - 174/181 ms  
+ok   ar-arab missing-sign L4 12?4=8 wrong -> + 178/191 ms wrong-operation 
+ok   ar-arab true-false L4 8+5=14 right -> false 163/173 ms  
+ok   ar-arab true-false L4 8+5=14 wrong -> true 135/144 ms off-by-one 
+ok   ar-arab match-pairs L4 pairs:8+5,7+2,9+6 right -> 0-2,1-0,2-1 161/460 ms  
+ok   ar-arab match-pairs L4 pairs:8+5,7+2,9+6 wrong -> 0-0,1-2,2-1 153/449 ms other 
+ok   ar-arab drag-number L4 8+5 right -> 13 137/308 ms  
+ok   ar-arab drag-number L4 8+5 wrong -> 12 162/326 ms off-by-one 
+ok   ar-arab order L4 order:345,354,435,453 right -> 1,3,0,2 152/1114 ms  
+ok   ar-arab order L4 order:345,354,435,453 wrong -> 3,1,0,2 142/1140 ms other 
+ok   ar-arab compare L4 7*6?40 right -> > 144/154 ms  
+ok   ar-arab compare L4 7*6?40 wrong -> < 145/153 ms sign-swap 

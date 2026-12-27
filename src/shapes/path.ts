@@ -8,11 +8,11 @@ const W = 344, GAP = 6;
 export const arrow = (x: number, y: number, r: number, fill: string, s = 1): Prim => g([path('M0 0L-6 -10.5L6 -10.5Z', fill, fill, 1.5)], { x, y, r, s });
 
 export function numberPath(s: ShapeStates['path'], ctx: ShapeCtx): ShapeOut {
-  const n = s.to - s.from + 1, one = n <= 7, per = one ? n : n > 30 ? 10 : 5, zero = !one && s.from <= 0 ? 1 : 0;
+  const n = s.to - s.from + 1, one = n <= 7, fives = Math.floor((Math.max(s.to, 1) - 1) / 5) - Math.floor((Math.max(s.from, 1) - 1) / 5) + 1, per = one ? n : fives > 5 ? 10 : 5, zero = !one && s.from <= 0 ? 1 : 0;
   const first = Math.floor((Math.max(s.from, 1) - 1) / per);
   const cell = (v: number) => (one ? { r: 0, c: v - s.from } : { r: Math.floor((Math.max(v, 1) - 1) / per) - first, c: v <= 0 ? 0 : ((v - 1) % per) + zero });
-  const cols = per + zero, rows = cell(s.to).r + 1, lift = s.at !== undefined || s.steps?.length ? 36 : 5;
-  const tw = Math.min(92, (W - 8 - (cols - 1) * GAP) / cols), th = clamp((296 - rows * lift) / rows - GAP, 34, Math.min(tw, one ? 80 : 58));
+  const cols = per + zero, rows = cell(s.to).r + 1, lift = s.at !== undefined || s.steps?.length ? (rows > 4 ? 25 : 34) : 5;
+  const tw = Math.min(92, (W - 8 - (cols - 1) * GAP) / cols), th = clamp((296 - rows * lift) / rows - GAP, 26, Math.min(tw, one ? 80 : 58));
   const x0 = (W - cols * tw - (cols - 1) * GAP) / 2;
   const at = (v: number) => { const { r, c } = cell(v); return { x: x0 + c * (tw + GAP) + tw / 2, y: lift + r * (th + lift + GAP) + th / 2 }; };
   const items: Prim[] = range(rows).map((r) => {
@@ -23,8 +23,8 @@ export function numberPath(s: ShapeStates['path'], ctx: ShapeCtx): ShapeOut {
     const p = at(v), hidden = s.hidden?.includes(v);
     if (s.glow?.includes(v)) items.push(g([halo(-tw / 2 - 4, -th / 2 - 4, tw + 8, th + 8, 16)], { id: `glow:${v}`, ...p }));
     items.push(g([
-      rect(-tw / 2, -th / 2, tw, th, 12, hidden ? COLOR.leaf : v > 0 && v % 5 === 0 ? PALE.sun : COLOR.white, INK, 2.5),
-      hidden ? text(ask(ctx), 0, 0, Math.min(38, th * 0.7), COLOR.white) : num(v, 0, 0, numFit(v, tw - 6, Math.min(44, th * 0.66), ctx), ctx),
+      rect(-tw / 2, -th / 2, tw, th, 12, hidden ? COLOR.leaf : s.glow?.includes(v) ? COLOR.sun : v > 0 && v % 5 === 0 ? PALE.sun : COLOR.white, INK, s.glow?.includes(v) ? 4 : 2.5),
+      hidden ? text(ask(ctx), 0, 0, clamp(th * 0.7, 20, 38), COLOR.white) : num(v, 0, 0, numFit(v, tw - 6, Math.max(20, Math.min(44, th * 0.66)), ctx), ctx),
       ...(s.touch ? [hitBox(-tw / 2 - GAP / 2, -th / 2 - GAP / 2, tw + GAP, th + GAP)] : []),
     ], { id: `tile:${v}`, ...p, ...(s.touch ? { hit: String(v) } : {}) }));
   }
@@ -36,6 +36,6 @@ export function numberPath(s: ShapeStates['path'], ctx: ShapeCtx): ShapeOut {
       : [path(`M${a.x} ${ya}Q${(a.x + edge) / 2} ${ya - 28} ${edge} ${ya - 14}`, 'none', c, 4), path(`M${back} ${yb - 14}Q${(b.x + back) / 2} ${yb - 28} ${b.x} ${yb - 6}`, 'none', c, 4)];
     items.push(g([...lines, arrow(b.x, yb + 2, 0, c)], { id: `step:${i}` }));
   });
-  if (s.at !== undefined) { const p = at(clamp(s.at, s.from, s.to)); items.push(g(critter('rabbit', idle(ctx)), { id: 'walker:0', x: p.x, y: p.y - th / 2 - 15, s: 1.1 })); }
+  if (s.at !== undefined) { const p = at(clamp(s.at, s.from, s.to)); items.push(g(critter('rabbit', idle(ctx)), { id: 'walker:0', x: p.x, y: p.y - th / 2 - lift * 0.43, s: lift / 31 })); }
   return finish(W, rows * (th + lift + GAP), items, ['tile', 'step']);
 }

@@ -12,7 +12,7 @@ import type { GenCtx, Generator, Problem } from './types';
 const { 'fix-lines': _lines, ...sums } = SUMS, { bigger, ...numbers } = NUMBERS;
 export const MAKERS: Partial<Record<QuestionType, Maker>> = { ...sums, ...numbers };
 /** types that ask about the main thing of the lesson instead of the sum when `p.main` is set */
-const PLAIN: ReadonlySet<QuestionType> = new Set<QuestionType>(['choose-number', 'drag-number', 'type-answer', 'hear-and-type']);
+const PLAIN: ReadonlySet<QuestionType> = new Set<QuestionType>(['choose-number', 'drag-number', 'type-answer']);
 
 /** Changes one type: gets the problem, the tools and the normal question (call `base()`), returns the new one or null to draw other numbers. */
 export type Override = (p: Problem, t: Tools, base: () => Body | null) => Body | null;
@@ -43,7 +43,7 @@ function tools(ctx: GenCtx, make: Make, p: Problem): Tools {
 }
 /** what a problem really asks for this type */
 export function ask(ctx: GenCtx, make: Make, p: Problem, override?: Override): Body | null {
-  const { type } = ctx, own = p.main && PLAIN.has(type) ? (p.main === 'bigger' ? bigger : MAKERS[p.main]) : undefined, maker = own ?? MAKERS[type];
+  const { type } = ctx, own = p.main && PLAIN.has(type) ? (p.main === 'bigger' ? bigger : MAKERS[p.main]) : type === 'hear-and-type' && p.main === 'hear-big' ? MAKERS['hear-big'] : undefined, maker = own ?? MAKERS[type];
   if (!maker) throw new Error(`Lesson ${ctx.lesson.id}: "${type}" is a garden type, use fromGarden()`);
   const t = tools(ctx, make, p), base = () => maker(p, t);
   return override ? override(p, t, base) : base();

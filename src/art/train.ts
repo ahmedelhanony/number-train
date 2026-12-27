@@ -7,7 +7,7 @@ const SW = 2.5;
 const PAINT = { body: COLOR.nile, light: '#2F82B0', roof: '#FFF3DF', room: '#EAF6FA', seat: '#FFE08A', cushion: COLOR.sun, cloth: '#FFFFFF', steel: '#5E7688', glass: '#CFEAF5', stripe: COLOR.sun, front: COLOR.sunset } as const;
 
 const wheel = (x: number, r: number, turn = 0): Prim[] => [
-  disc(x, -r - 0.8, r, PAINT.steel, SW), group(x, -r - 0.8, [line(`M0 ${n(-r * 0.62)}L0 ${n(r * 0.62)}M${n(-r * 0.62)} 0L${n(r * 0.62)} 0`, 1.8)], turn), disc(x, -r - 0.8, r * 0.32, PAINT.stripe, 1.5),
+  disc(x, -r - 1.3, r, PAINT.steel, SW), group(x, -r - 1.3, [line(`M0 ${n(-r * 0.62)}L0 ${n(r * 0.62)}M${n(-r * 0.62)} 0L${n(r * 0.62)} 0`, 1.8)], turn), disc(x, -r - 1.3, r * 0.32, PAINT.stripe, 1.5),
 ];
 
 function seat(x: number, y: number): Prim[] {

@@ -10,7 +10,7 @@ export function hundred(s: ShapeStates['hundred'], ctx: ShapeCtx): ShapeOut {
   const items: Prim[] = range(rows * 10).map((i) => {
     const v = (a - 1) * 10 + i + 1, hidden = s.hidden?.includes(v), glow = s.glow?.includes(v), tint = s.tint?.includes(v);
     if (glow || v === s.at) top.push(g([rect(-CW / 2, -ch / 2, CW, ch, 7, glow && !hidden ? COLOR.sun : 'none', v === s.at ? COLOR.nile : INK, 4), ...(glow && !hidden ? [num(v, 0, 0, 21, ctx)] : [])], { id: `${v === s.at ? 'at' : 'glow'}:${v === s.at ? 0 : v}`, ...at(v) }));
-    return g([rect(-CW / 2, -ch / 2, CW, ch, 0, hidden ? COLOR.leaf : tint ? '#FFD9A8' : v % 10 === 0 ? PALE.sun : COLOR.white, COLOR.line, 1.5), hidden ? text(ask(ctx), 0, 0, 22, COLOR.white) : num(v, 0, 0, 20.5, ctx), ...(s.touch ? [hitBox(-CW / 2, -ch / 2, CW, ch)] : [])],
+    return g([rect(-CW / 2, -ch / 2, CW, ch, 0, hidden ? COLOR.leaf : tint ? '#FFD9A8' : v % 10 === 0 ? PALE.sun : COLOR.white, COLOR.line, 1.5), ...(hidden ? [text(ask(ctx), 0, 0, 22, COLOR.white)] : glow ? [] : [num(v, 0, 0, 20.5, ctx)]), ...(s.touch ? [hitBox(-CW / 2, -ch / 2, CW, ch)] : [])],
       { id: `cell:${v}`, ...at(v), ...(s.touch ? { hit: String(v) } : {}) });
   });
   const h = rows * ch;

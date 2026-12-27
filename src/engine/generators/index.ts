@@ -6,8 +6,9 @@ import { addSubtract } from './add-subtract';
 import { multiply } from './multiply';
 import { divide } from './divide';
 import { secret } from './secret';
+import { stock } from './kit-stock';
 
-export const GENERATORS: Generators = { ...garden, ...addSubtract, ...multiply, ...divide, ...secret };
+export const GENERATORS: Generators = { ...stock, ...garden, ...addSubtract, ...multiply, ...divide, ...secret };
 export { TYPE_INFO, choiceCount, levelsOf, nearestLevel, typesFor, type TypeInfo } from './kit-levels';
 
 /** `level` may be higher or lower than the type has; the question carries the level it really got */

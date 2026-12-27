@@ -17,8 +17,8 @@ export async function makeBackup(childId: string, now: number): Promise<File> {
   const child = useApp.getState().children[childId]; if (!child) throw new Error(`No child ${childId}`);
   const own = child.profile.nameAudio.kind === 'recorded' ? await files.get(`name/${childId}`) : undefined;
   const b: Backup = { app: 'number-train', version: 1, at: now, child, name: own ? { type: own.type, data: await toText(own) } : null };
-  const name = child.profile.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || child.profile.avatar;
-  return new File([JSON.stringify(b)], `number-train-${name}-${dayKey(now)}.json`, { type: 'application/json' });
+  // the picture names the file: it is different for every child here, and his name stays inside
+  return new File([JSON.stringify(b)], `number-train-${child.profile.avatar}-${dayKey(now)}.json`, { type: 'application/json' });
 }
 
 const isText = (v: unknown): v is string => typeof v === 'string';

@@ -49,7 +49,7 @@ const hasText = (l: Prim[]): boolean => l.some((p) => p.k === 'text' || (p.k ===
 /** the old one stays until the new one covers it, so nothing blinks; digits change one after the other, never on top of each other */
 function swap(a: Prim[], b: Prim[]): Draw {
   const words = hasText(a) || hasText(b);
-  return (p) => (words ? [{ k: 'g', o: 1 - part(p, 0.25, 0.55), items: a }, { k: 'g', o: part(p, 0.45, 0.75), items: b }] : [{ k: 'g', o: 1 - part(p, 0.5, 1), items: a }, { k: 'g', o: part(p, 0, 0.5), items: b }]);
+  return (p) => (words ? [{ k: 'g', o: 1 - part(p, 0.28, 0.5), items: a }, { k: 'g', o: part(p, 0.46, 0.68), items: b }] : [{ k: 'g', o: 1 - part(p, 0.6, 0.75), items: a }, { k: 'g', o: part(p, 0.35, 0.6), items: b }]);
 }
 /** turns the inside of one thing into the inside of the other */
 function inside(a: Prim[], b: Prim[]): Draw {
@@ -74,6 +74,16 @@ function travel(m: G, n: G & Born, delay: number, span: number, moves: boolean):
   const kids = inside(m.items, n.items), far = Math.hypot(n.x! - m.x!, n.y! - m.y!), hop = moves ? Math.min(26, far * 0.16) : 0;
   return (q) => { const p = part(q, delay, delay + span); return [{ ...n, x: lerp(m.x!, n.x!, p), y: lerp(m.y!, n.y!, p) - Math.sin(p * Math.PI) * hop, s: lerp(m.s!, n.s!, p), r: lerp(m.r!, n.r!, p), o: lerp(m.o!, n.o!, p), items: kids(p) }]; };
 }
+/** rows and columns that turn by a quarter go round together, so no two of them meet on the way */
+function quarter(pairs: { m: G; n: G }[]): ((m: G, p: number) => { x: number; y: number }) | null {
+  if (pairs.length < 3) return null;
+  const mid = (k: 'm' | 'n', c: 'x' | 'y') => pairs.reduce((s, q) => s + q[k][c]!, 0) / pairs.length, ax = mid('m', 'x'), ay = mid('m', 'y'), bx = mid('n', 'x'), by = mid('n', 'y');
+  const far = pairs.reduce((s, q) => (Math.hypot(q.m.x! - ax, q.m.y! - ay) > Math.hypot(s.m.x! - ax, s.m.y! - ay) ? q : s)), k = Math.hypot(far.n.x! - bx, far.n.y! - by) / Math.max(1e-6, Math.hypot(far.m.x! - ax, far.m.y! - ay));
+  for (const d of [1, -1]) if (pairs.every((q) => Math.hypot(q.n.x! - bx + d * k * (q.m.y! - ay), q.n.y! - by - d * k * (q.m.x! - ax)) < 2 + k)) return (m, p) => {
+    const t = (d * p * Math.PI) / 2, s = lerp(1, k, p), x = (m.x! - ax) * s, y = (m.y! - ay) * s; return { x: lerp(ax, bx, p) + x * Math.cos(t) - y * Math.sin(t), y: lerp(ay, by, p) + x * Math.sin(t) + y * Math.cos(t) };
+  };
+  return null;
+}
 function build(a: ShapeOut, b: ShapeOut): Draw {
   const A = spread(a.items), B = spread(b.items), byId = new Map(A.filter((m) => m.id).map((m) => [m.id!, m])), mate = new Map<Atom, Atom>();
   for (const n of B) { const m = n.id && byId.get(n.id); if (m) mate.set(n, m); }
@@ -92,6 +102,8 @@ function build(a: ShapeOut, b: ShapeOut): Draw {
   const mixed = ways.length > 1 && ways.length <= 12 && ways.some((v) => v.x !== ways[0]!.x || v.y !== ways[0]!.y), wait = mixed ? Math.min(0.34, 0.06 * (ways.length - 1)) : 0;
   const delay = new Map(ways.map((v, i) => [v.n, mixed ? (wait * i) / (ways.length - 1) : 0]));
 
+  const dots = B.filter((n) => mate.has(n) && n.id && kindOf(n.id) === 'dot'), round = quarter(dots.map((n) => ({ m: mate.get(n)!.g, n: n.g })));
+
   const leave = (m: Atom): Draw => {
     const k = m.id ? kindOf(m.id) : '', goal = to.get(m), words = hasText(m.g.items);
     if (goal) return (p) => { const q = part(p, 0, 0.8); return [{ ...m.g, x: lerp(m.g.x!, goal.x!, q), y: lerp(m.g.y!, goal.y! - 12 * goal.s!, q), s: m.g.s! * lerp(1, 0.4, q), o: m.g.o! * (1 - part(p, 0.7, 0.9)) }]; };
@@ -109,7 +121,8 @@ function build(a: ShapeOut, b: ShapeOut): Draw {
   const order: Draw[] = [...(after.get(-1) ?? [])];
   B.forEach((n, i) => {
     const m = mate.get(n), mv = !!n.id && live(kindOf(n.id));
-    order.push(!m ? enter(n) : equal(m.g, n.g) ? () => [n.g] : travel(m.g, n.g, delay.get(n) ?? 0, 1 - (delay.has(n) ? wait : 0), mv && kindOf(n.id!) !== 'card'));
+    const turning = m && round && dots.includes(n) ? travel(m.g, n.g, 0, 1, false) : null;
+    order.push(!m ? enter(n) : turning ? (p) => turning(p).map((g) => ({ ...(g as G), ...round!(m.g, p) })) : equal(m.g, n.g) ? () => [n.g] : travel(m.g, n.g, delay.get(n) ?? 0, 1 - (delay.has(n) ? wait : 0), mv && kindOf(n.id!) !== 'card'));
     for (const d of after.get(i) ?? []) order.push(d);
   });
   return (p) => order.flatMap((d) => d(p));

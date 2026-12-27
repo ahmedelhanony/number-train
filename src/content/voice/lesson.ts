@@ -122,4 +122,8 @@ export const lesson: VoiceLines = {
   'lesson.review': { ar: 'نراجع حاجات قديمة عشان تفضل معانا.', en: "Let's practice old things so they stay with us." },
   'lesson.review.done': { ar: 'المراجعة خلصت. الحاجات القديمة لسه في مكانها.', en: 'Review is done. The old things are still there.' },
   'lesson.pause': { ar: { m: 'القطر واقف مستنيك.', f: 'القطر واقف مستنيكي.' }, en: 'The train is waiting for you.' },
+  'lesson.result.stars': { ar: 'العربية الجديدة اتشبكت في قطرك.', en: 'The new wagon is on your train.' },
+  'lesson.moved-back': { ar: 'نرجع محطة واحدة نقوّي الأساس، وبعدها نكمّل أسرع.', en: "Let's go one station back, then move faster." },
+  'lesson.try-skip': { ar: { m: 'المحطة دي سهلة عليك. تحب تعدّيها بجولة واحدة؟', f: 'المحطة دي سهلة عليكي. تحبي تعدّيها بجولة واحدة؟' }, en: 'This station is easy for you. Try to pass it in one round?' },
+  'lesson.cure': { ar: { m: 'بص على دي وهي بتتحل خطوة خطوة.', f: 'بصي على دي وهي بتتحل خطوة خطوة.' }, en: 'Watch how this one is solved, step by step.' },
 };

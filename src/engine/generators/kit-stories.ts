@@ -1,6 +1,7 @@
 /** Word problems. The recorded story (`story.<lesson>.<n>` in the voice file) says no number; this text shows them on the screen. */
 import type { BiText, Line } from '../../types';
 import { hasLine } from '../../content/voice';
+import { NOUNS } from '../../speech/numbers';
 import { pick } from '../rng';
 import { line } from './kit-say';
 import type { GenCtx, Op, Problem } from './types';
@@ -18,21 +19,19 @@ export interface Story {
   /** what the story does with a remainder */
   use?: 'add-one' | 'drop' | 'is-remainder';
 }
-/** one, three to ten, English one and many */
-const NOUN: Record<string, [ar: string, arMany: string, en: string, enMany: string]> = {
-  rider: ['راكب', 'ركاب', 'rider', 'riders'], wagon: ['عربية', 'عربيات', 'wagon', 'wagons'], train: ['قطر', 'قطارات', 'train', 'trains'], station: ['محطة', 'محطات', 'station', 'stations'], town: ['بلد', 'بلاد', 'town', 'towns'],
-  seat: ['كرسي', 'كراسي', 'seat', 'seats'], ticket: ['تذكرة', 'تذاكر', 'ticket', 'tickets'], pound: ['جنيه', 'جنيه', 'pound', 'pounds'], egg: ['بيضة', 'بيضات', 'egg', 'eggs'], box: ['علبة', 'علب', 'box', 'boxes'], crate: ['قفص', 'أقفاص', 'crate', 'crates'], bag: ['كيس', 'أكياس', 'bag', 'bags'],
-  sandwich: ['ساندوتش', 'ساندوتشات', 'sandwich', 'sandwiches'], loaf: ['رغيف', 'أرغفة', 'loaf', 'loaves'], ball: ['كورة', 'كور', 'ball', 'balls'], book: ['كتاب', 'كتب', 'book', 'books'], page: ['صفحة', 'صفحات', 'page', 'pages'], pen: ['قلم', 'أقلام', 'pen', 'pens'], shelf: ['رف', 'رفوف', 'shelf', 'shelves'],
-  apple: ['تفاحة', 'تفاحات', 'apple', 'apples'], orange: ['برتقانة', 'برتقانات', 'orange', 'oranges'], date: ['بلحة', 'بلحات', 'date', 'dates'], carrot: ['جزرة', 'جزرات', 'carrot', 'carrots'], flower: ['وردة', 'وردات', 'flower', 'flowers'], tree: ['شجرة', 'شجرات', 'tree', 'trees'],
-  bird: ['عصفور', 'عصافير', 'bird', 'birds'], duck: ['بطة', 'بطات', 'duck', 'ducks'], rabbit: ['أرنب', 'أرانب', 'rabbit', 'rabbits'], fish: ['سمكة', 'سمكات', 'fish', 'fish'], shell: ['صدفة', 'صدفات', 'shell', 'shells'], boat: ['مركب', 'مراكب', 'boat', 'boats'],
-  bus: ['أتوبيس', 'أتوبيسات', 'bus', 'buses'], child: ['طفل', 'أطفال', 'child', 'children'], pupil: ['تلميذ', 'تلاميذ', 'pupil', 'pupils'], team: ['فريق', 'فرق', 'team', 'teams'], row: ['صف', 'صفوف', 'row', 'rows'], table: ['ترابيزة', 'ترابيزات', 'table', 'tables'],
-  minute: ['دقيقة', 'دقايق', 'minute', 'minutes'], day: ['يوم', 'أيام', 'day', 'days'], sticker: ['استيكر', 'استيكرات', 'sticker', 'stickers'], balloon: ['بالونة', 'بالونات', 'balloon', 'balloons'], cake: ['كيكة', 'كيكات', 'cake', 'cakes'], cup: ['كوباية', 'كوبايات', 'cup', 'cups'], cookie: ['بسكوتة', 'بسكوتات', 'cookie', 'cookies'],
+/** nouns only seen on the screen; every noun of src/speech/numbers.ts works too */
+interface Word { one: string; two: string; many: string; fem: boolean; unit?: boolean; en: [string, string] }
+const EXTRA: Record<string, Word> = {
+  crate: { one: 'قفص', two: 'قفصين', many: 'أقفاص', fem: false, en: ['crate', 'crates'] }, sack: { one: 'كيس', two: 'كيسين', many: 'أكياس', fem: false, en: ['bag', 'bags'] }, shelf: { one: 'رف', two: 'رفين', many: 'رفوف', fem: false, en: ['shelf', 'shelves'] }, team: { one: 'فريق', two: 'فريقين', many: 'فرق', fem: false, en: ['team', 'teams'] },
+  table: { one: 'ترابيزة', two: 'ترابيزتين', many: 'ترابيزات', fem: true, en: ['table', 'tables'] }, cookie: { one: 'بسكوتة', two: 'بسكوتتين', many: 'بسكوتات', fem: true, en: ['cookie', 'cookies'] }, van: { one: 'ميكروباص', two: 'ميكروباصين', many: 'ميكروباصات', fem: false, en: ['van', 'vans'] }, player: { one: 'لاعب', two: 'لاعبين', many: 'لعيبة', fem: false, en: ['player', 'players'] },
 };
+const NOUN: Record<string, Word> = { ...NOUNS, ...EXTRA };
 export const NOUNS_ON_SCREEN = Object.keys(NOUN);
-/** "5 ركاب", "12 راكب", "103 ركاب"; "1 rider", "5 riders" */
+/** "5 ركاب", "12 راكب", "103 ركاب", "بلدين (2)"; "1 rider", "5 riders" */
 export function withNoun(n: number, noun: string, lang: 'ar' | 'en'): string {
   const f = NOUN[noun]; if (!f) throw new Error(`No noun "${noun}". There are: ${NOUNS_ON_SCREEN.join(', ')}`);
-  const r = n % 100; return lang === 'en' ? `${n} ${n === 1 ? f[2] : f[3]}` : `${n} ${r >= 3 && r <= 10 ? f[1] : f[0]}`;
+  const r = n % 100; if (lang === 'en') return `${n} ${f.en[n === 1 ? 0 : 1]}`;
+  if (!f.unit && n === 1) return `${f.one} ${f.fem ? 'واحدة' : 'واحد'} (1)`; if (!f.unit && n === 2) return `${f.two} (2)`; return `${n} ${r >= 3 && r <= 10 ? f.many : f.one}`;
 }
 export function fillStory(text: BiText, nums: number[]): BiText {
   const put = (s: string, lang: 'ar' | 'en') => s.replace(/\{([a-d])(?::([a-z]+))?\}/g, (_, k: string, noun?: string) => { const n = nums['abcd'.indexOf(k)]; if (n === undefined) throw new Error(`Story needs {${k}}: "${s}"`); return noun ? withNoun(n, noun, lang) : String(n); });
@@ -49,7 +48,7 @@ export const ANY: Story[] = [
   { n: 6, op: '*', text: b('اشترينا {a:box} بيض، وفي كل علبة {b:egg}. معانا كام بيضة؟', 'We bought {a:box} of eggs with {b:egg} in each. How many eggs are there?') },
   { n: 7, op: '/', text: b('{a:rider} هيتوزّعوا بالتساوي على {b:town}. كل بلد هياخد كام راكب؟', '{a:rider} are shared equally among {b:town}. How many does each town get?') },
   { n: 8, op: '/', text: b('معانا {a:orange}، وهنحط في كل كيس {b}. هنملا كام كيس؟', 'We have {a:orange} and put {b} in each bag. How many bags can we fill?') },
-  { n: 9, op: '/', use: 'add-one', text: b('{a:pupil} رايحين رحلة، وكل عربية تشيل {b}. محتاجين كام عربية عشان كلهم يركبوا؟', '{a:pupil} go on a trip. A van holds {b}. How many vans do they need?') },
+  { n: 9, op: '/', use: 'add-one', text: b('{a:student} رايحين رحلة، وكل ميكروباص يشيل {b}. محتاجين كام ميكروباص عشان كلهم يركبوا؟', '{a:student} go on a trip. A van holds {b}. How many vans do they need?') },
   { n: 10, op: '/', use: 'drop', text: b('معانا {a:egg}، والعلبة بتاخد {b}. هنملا كام علبة كاملة؟', 'We have {a:egg}. A box holds {b}. How many full boxes can we make?') },
   { n: 11, op: '/', use: 'is-remainder', text: b('{a:orange} اتوزّعوا بالتساوي على {b:child}. كام برتقانة هتفضل؟', '{a:orange} are shared equally by {b:child}. How many are left over?') },
 ];

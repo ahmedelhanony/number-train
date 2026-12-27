@@ -41,7 +41,7 @@ export interface ShapeStates {
   bank: { counts: number[]; trade?: { from: number; to: number; p: number } | null; glow?: number | null; names?: boolean; touch?: boolean };
   /** 15. column; index 0 = ones place in every array */
   column: {
-    op: '+' | '-' | '×'; rows: number[]; carry?: (number | null)[]; broken?: (string | null)[]; middle?: (string | null)[][];
+    op: '+' | '-' | '×'; /** text for a number with a gap: "2_7" */ rows: (number | string)[]; carry?: (number | null)[]; broken?: (string | null)[]; middle?: (string | null)[][];
     result: (string | null)[]; glow?: string | null; wrong?: string | null; touch?: boolean;
   };
   /** 16. array */
@@ -53,7 +53,7 @@ export interface ShapeStates {
   /** 19. table map; keys "7x8" with the smaller number first */
   tableMap: { size: 10 | 12; done: Record<string, 'learning' | 'slow' | 'solid'>; glow?: string | null; touch?: boolean };
   /** 20. sharing platforms: `each` riders already on every platform, `pool` still waiting, `left` the remainder */
-  share: { groups: number; each: number; pool: number; left: number; kind: 'wagon' | 'station' | 'basket'; turn?: number | null };
+  share: { groups: number; /** a list counts riders, wagons, trains */ each: number | number[]; pool: number | number[]; left: number | number[]; kind: 'wagon' | 'station' | 'basket'; turn?: number | null };
   /** 21. division in chunks */
   chunks: { start: number; divisor: number; taken: { times: number; amount: number }[]; total?: number | null };
   /** 22. long division; `shown` counts written cells in the order of longDivisionCells() */

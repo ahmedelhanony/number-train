@@ -45,7 +45,7 @@ function useSpeech() { const [s, set] = useState({ speaking: false, caption: '' 
 
 export function GameShell({ run, game = null, onLeave, onSkipRace, unknown, noDemo }: GameShellProps) {
   const { state, stage, garden, lang, digits, paused, stopped } = run, me = { lang, digits, gender: stage?.gender ?? ('m' as const) }, speech = useSpeech(), captions = useApp((s) => s.settings.captions);
-  const [def, setDef] = useState<GameDef | null>(typeof game === 'object' ? game : null), [ready, setReady] = useState(typeof game !== 'string'), [hand, setHand] = useState<string[] | null>(null), area = useRef<HTMLDivElement>(null), dialog = useRef<HTMLDivElement>(null);
+  const [def, setDef] = useState<GameDef | null>(typeof game === 'object' ? game : null), [ready, setReady] = useState(typeof game !== 'string'), [hand, setHand] = useState<string[] | null>(null), area = useRef<HTMLDivElement>(null), dialog = useRef<HTMLDialogElement>(null);
   const q = stage?.question, fits = def && q && (SUPPORT[def.id].includes(q.type) || def.id === 'station-boss'), Stage: FC<GameStageProps> = fits ? def.Stage : QuestionStage;
   useEffect(() => {
     if (typeof game !== 'string') { setDef(game); setReady(true); return; }
@@ -65,37 +65,37 @@ export function GameShell({ run, game = null, onLeave, onSkipRace, unknown, noDe
     if (!show || noDemo || state.phase !== 'open' || state.rules === 'test' || wasSeen(run.childId, show)) return;
     const steps = fits ? def.demo : HAND[q!.widget.w]; markSeen(run.childId, show); if (steps?.length) setHand(steps);
   }, [show, state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (paused) dialog.current?.querySelector('button')?.focus(); }, [paused]);
+  useEffect(() => { if (paused) dialog.current?.showModal?.(); }, [paused]);
 
   const tall = useMemo(() => q?.widget.w === 'grid' && sheetOf(q.widget.grid).rows.length > 10, [q]);
   const pose: Pose = paused ? 'wave' : stage?.result === 'right' ? 'happy' : state.phase === 'solve' ? 'point' : stage?.result === 'wrong' ? 'cheer' : speech.speaking ? 'talk' : state.hint > 0 ? 'point' : 'listen';
   const readable = !garden || captions || player.missing.size > 0, words = speech.speaking ? speech.caption : q?.ask[lang] ?? '';
-  const fennok = (size: number) => <button type="button" className="fennok" aria-label={t(me, 'lesson.fennok')} data-replay="" {...press(run.replay)}><FennokView pose={pose} size={size} /></button>;
   return (
     <StageToolsContext.Provider value={run.tools}>
-      <main className="shell" data-world={garden ? 'garden' : 'train'} data-tall={tall || undefined} data-phase={state.phase} data-hint={state.hint} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
-        <header className="shell-top">
+      <main className="q-shell" data-world={garden ? 'garden' : 'train'} data-tall={tall || undefined} data-phase={state.phase} data-hint={state.hint} data-question={q?.id} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
+        <header className="q-shell-top">
           <button type="button" className="icon-btn" aria-label={t(me, 'lesson.pause')} data-pause="" onClick={run.pause}><Icon name="pause" /></button>
           <Rail value={run.tools.race ? run.tools.race.way : state.way} stops={state.planned} garden={garden} label={t(me, 'lesson.progress', { n: stage?.round ?? 1, total: state.planned })} />
-          {tall && fennok(56)}
-          {state.rules === 'learn' && <button type="button" className="icon-btn help" aria-label={t(me, 'lesson.help')} data-help="" disabled={!run.canHelp} onClick={run.help}><Icon name="help" size={34} /></button>}
+          {tall && <button type="button" className="q-fennok" aria-label={t(me, 'lesson.fennok')} data-replay="" {...press(run.replay)}><FennokView pose={pose} size={56} /></button>}
+          {state.rules === 'learn' && <button type="button" className="icon-btn q-help" aria-label={t(me, 'lesson.help')} data-help="" disabled={!run.canHelp} onClick={run.help}><Icon name="help" size={34} /></button>}
         </header>
-        {!tall && <div className="shell-fennok">{fennok(garden ? 88 : 84)}
-          <button type="button" className="bubble" tabIndex={-1} aria-hidden="true" data-quiet={!readable || undefined} {...press(run.replay)}>{readable ? <span className={words.length > 70 ? 'small' : ''}>{words}</span> : null}<Icon name="sound" size={24} /></button></div>}
-        <div className="shell-stage" ref={area}>
+        {!tall && <button type="button" className="q-fennok q-shell-fennok" aria-label={t(me, 'lesson.fennok')} data-replay="" {...press(run.replay)}>
+          <FennokView pose={pose} size={garden ? 88 : 84} />
+          <span className="q-bubble" data-quiet={!readable || undefined}>{readable ? <span className={words.length > 70 ? 'q-small' : ''}>{words}</span> : null}<Icon name="sound" size={24} /></span></button>}
+        <div className="q-shell-stage" ref={area}>
           {ready && stage && (state.phase === 'solve'
             ? <Solve q={stage.question} lang={lang} digits={digits} gender={me.gender} motion={stage.motion} onDone={run.solved} />
-            : <div key={q!.id + state.log.length} className="enter"><Guard key={def?.id ?? 'none'} id={def?.id ?? ''} fallback={<QuestionStage {...stage} />}><Stage {...stage} /></Guard></div>)}
+            : <div key={q!.id} className="q-enter"><Guard key={def?.id ?? 'none'} id={def?.id ?? ''} fallback={<QuestionStage {...stage} />}><Stage {...stage} /></Guard></div>)}
           {hand && !paused && state.phase === 'open' && <Hand root={area} steps={hand} onEnd={() => setHand(null)} />}
         </div>
-        {unknown && <Button kind="quiet" wide className="unknown" data-unknown="" disabled={state.phase !== 'open'} onClick={run.unknown}>{t(me, 'lesson.unknown')}</Button>}
-        {paused && <div className="veil"><div className="pause-card" role="dialog" aria-modal="true" aria-label={t(me, 'lesson.pause')} ref={dialog}>
+        {unknown && <Button kind="quiet" wide className="q-unknown" data-unknown="" disabled={state.phase !== 'open'} onClick={run.unknown}>{t(me, 'lesson.unknown')}</Button>}
+        {paused && <dialog className="q-pause-card" aria-label={t(me, 'lesson.pause')} ref={dialog} onCancel={(e) => { e.preventDefault(); run.resume(); }}><div>
           <FennokView pose="wave" size={120} />
           <p>{stopped ? t(me, 'lesson.race-stopped') : t(me, 'lesson.saved')}</p>
           <Button wide onClick={run.resume} data-resume=""><Icon name="play" />{t(me, stopped ? 'lesson.race-back' : 'lesson.go-on')}</Button>
           {stopped && onSkipRace && <Button kind="quiet" wide onClick={onSkipRace}>{t(me, 'lesson.race-skip')}</Button>}
           <Button kind="quiet" wide onClick={onLeave} data-leave="">{t(me, 'lesson.leave')}</Button>
-        </div></div>}
+        </div></dialog>}
       </main>
     </StageToolsContext.Provider>
   );

@@ -2,7 +2,7 @@
  * Column sums and long division, cell by cell in the order a child fills them.
  * Cell ids. Place 0 = ones: `r<place>` result, `c<place>` carried ten above that place, `b<place>` new digit after breaking, `m<row>-<place>` product rows.
  * Long division, round 0 first: `q<round>` quotient digit, `p<round>-<col>` product, `l<round>-<col>` what is left, `d<round>` digit brought down for that round.
- * `col` counts the digits of the dividend from the left, 0 first.
+ * `col` counts the digits of the dividend from the left, 0 first. A 0 on top after the first round writes nothing below it. The pictures `column` and `longdiv` use the same ids and order.
  */
 import type { Line, Round, WrittenGrid, WrittenStep } from '../../types';
 import type { ShapeStates } from '../../shapes/states';
@@ -35,8 +35,9 @@ export function writtenGrid(w: Who, op: Op, a: number, b: number, more: number[]
     for (let p = 0; p < A.length; p++) {
       const d = B[p] ?? 0;
       if (A[p]! < d) {
-        let k = p + 1; while (A[k] === 0) k++;
-        for (let j = k; j > p; j--) { A[j]! -= 1; put(`b${j}`, A[j]!, 'break', j === k ? (k > p + 1 ? 'w.break.far' : 'w.break') : 'w.break.zero'); A[j - 1]! += 10; }
+        // a place that would be too small after giving gets its ten first, so every digit is rewritten once only
+        let k = p + 1; while (A[k]! - 1 < (B[k] ?? 0) && k < A.length - 1) k++;
+        for (let j = k; j > p; j--) { const zero = A[j] === 10; A[j]! -= 1; put(`b${j}`, A[j]!, 'break', j === k ? (k > p + 1 ? 'w.break.far' : 'w.break') : zero ? 'w.break.zero' : 'w.break.pass'); A[j - 1]! += 10; }
         put(`b${p}`, A[p]!, 'break', 'w.break.got');
       }
       if (p < size) put(`r${p}`, A[p]! - d, 'subtract', `w.sub.${placeName(p)}`, { op: '-', a: A[p]!, b: d });
@@ -104,8 +105,9 @@ export function gridAnswer(g: WrittenGrid): string {
 export function columnState(g: WrittenGrid, done = g.steps.length): ShapeStates['column'] {
   const rows = [g.a, g.b, ...(g.more ?? [])], width = Math.max(...rows.map((n) => String(n).length), ...g.steps.filter((s) => s.cell[0] === 'r').map((s) => +s.cell.slice(1) + 1));
   const blank = <T,>(): (T | null)[] => Array.from({ length: width }, () => null);
-  const carry = blank<number>(), broken = blank<string>(), result = blank<string>(), middle: (string | null)[][] = [];
-  for (const s of g.steps) if (s.cell[0] === 'm') (middle[+s.cell.slice(1).split('-')[0]!] ??= blank<string>());
+  // an empty box only where a digit will come, so a short answer has no boxes in front
+  const carry = blank<number>(), broken = blank<string>(), result = g.steps.filter((s) => s.cell[0] === 'r').map((): string | null => null), middle: (string | null)[][] = [];
+  for (const s of g.steps) if (s.cell[0] === 'm') (middle[+s.cell.slice(1).split('-')[0]!] ??= []).push(null);
   for (const s of g.steps.slice(0, done)) {
     const [k, p] = [s.cell[0], s.cell.slice(1)];
     if (k === 'r') result[+p] = s.digit; else if (k === 'c') carry[+p] = +s.digit; else if (k === 'b') broken[+p] = s.digit; else { const [i, q] = p.split('-'); middle[+i!]![+q!] = s.digit; }
@@ -114,6 +116,11 @@ export function columnState(g: WrittenGrid, done = g.steps.length): ShapeStates[
   return { op: g.kind === 'add' ? '+' : g.kind === 'sub' ? '-' : '×', rows, ...(has('c') ? { carry } : {}), ...(has('b') ? { broken } : {}), ...(middle.length ? { middle } : {}), result };
 }
 export const longdivState = (g: WrittenGrid, shown = g.steps.length, rounds: Round[] = longDivision(g.a, g.b).rounds): ShapeStates['longdiv'] => ({ dividend: g.a, divisor: g.b, rounds, shown });
+/** the piles of ones, tens and hundreds before anything is traded */
+export function piles(op: Op, a: number, b: number, more: number[] = []): number[] {
+  const all = [a, b, ...more].map(rev), width = Math.max(...all.map((x) => x.length));
+  return op === '+' ? Array.from({ length: width }, (_, p) => all.reduce((s, x) => s + (x[p] ?? 0), 0)) : op === '*' ? rev(Math.max(a, b)).map((d) => d * Math.min(a, b)) : rev(a);
+}
 /** the small facts inside a written sum, for the race of written lessons */
 export function factsIn(op: Op, a: number, b: number, more: number[] = []): Fact[] {
   const A = rev(a), B = rev(b), out: Fact[] = [];

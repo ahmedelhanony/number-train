@@ -5,6 +5,13 @@ type El = HTMLElement | SVGElement;
 const handled = new WeakMap<Element, number>();
 const byKeyboard = (e: MouseEvent<El>) => performance.now() - (handled.get(e.currentTarget) ?? -1e9) > 700;
 
+/** The browser sends a click after every touch, to whatever stands there by then. A press that changed the screen must not press the new thing too. */
+function swallowClick() {
+  if (typeof window === 'undefined') return;
+  const eat = (e: Event) => { if ((e as unknown as MouseEvent).detail !== 0) { e.stopPropagation(); e.preventDefault(); } off(); }, off = () => { window.removeEventListener('click', eat, true); clearTimeout(timer); }, timer = setTimeout(off, 350);
+  window.addEventListener('click', eat, true);
+}
+
 /** Lets one answer through. Fast taps and a second finger wait until the question is open again. */
 export function useOnce(busy: boolean, key: string): (run: () => void) => void {
   const sent = useRef(false), closed = useRef(busy); closed.current = busy;
@@ -25,7 +32,7 @@ export function press(run: () => void, { onDown, disabled }: { onDown?: (() => v
       const el = e.currentTarget; if (disabled || el.dataset.down !== String(e.pointerId)) return;
       delete el.dataset.down; handled.set(el, performance.now());
       const r = el.getBoundingClientRect(), s = 22;
-      if (e.clientX >= r.left - s && e.clientX <= r.right + s && e.clientY >= r.top - s && e.clientY <= r.bottom + s) run();
+      if (e.clientX >= r.left - s && e.clientX <= r.right + s && e.clientY >= r.top - s && e.clientY <= r.bottom + s) { swallowClick(); run(); }
     },
     onPointerCancel(e: PointerEvent<El>) { delete e.currentTarget.dataset.down; },
     onClick(e: MouseEvent<El>) { if (!disabled && byKeyboard(e)) { onDown?.(); run(); } },
@@ -58,7 +65,7 @@ export function useDrag(root: RefObject<HTMLElement | null>, options: DragOption
     delete l.el.dataset.dragging; l.over?.removeAttribute('data-over');
     const zone = l.moved ? zoneAt(e.clientX, e.clientY)?.getAttribute('data-drop') : null;
     l.el.style.transform = '';
-    if (!drop) return;
+    if (!drop) return; swallowClick();
     if (!l.moved) o.current.onTap(l.id); else if (zone) o.current.onDrop(l.id, zone);
   };
   return (id: string) => ({

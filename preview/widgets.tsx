@@ -28,7 +28,7 @@ function Sheet({ list }: { list: Question[] }) {
       </div></figure>))}</div>;
 }
 function One({ q }: { q: Question }) {
-  const run = useRun({ child: { id: 'child-1', gender, lang, digits }, mode: 'learn', rules: (g('rules', 'learn') as 'learn'), record: false, slots: [{ lessonId: q.lessonId, type: q.type, level: q.level, ready: q }], onAttempt: (a) => window.__attempts.push(a), onDone: () => { window.__done = true; } });
+  const run = useRun({ child: { id: 'child-1', gender, lang, digits }, mode: 'learn', rules: (g('rules', 'learn') as 'learn'), record: false, slots: [{ lessonId: q.lessonId, type: q.type, level: q.level, ready: q }], make: (_s, level) => ({ ...q, id: `${q.id}/${level}/${Math.random()}` }), onAttempt: (a) => window.__attempts.push(a), onDone: () => { window.__done = true; } });
   window.__question = run.state.q;
   return <GameShell run={run} noDemo={!P.has('demo')} onLeave={() => {}} />;
 }

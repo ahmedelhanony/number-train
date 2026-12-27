@@ -107,7 +107,7 @@ export const MUL: Strategies = {
   /** 19 x 6 = 120 - 6 */
   'round-fix': {
     fits: (a, b) => { const big = hi(a, b), s = lo(a, b); return big > 12 && big < 1000 && s < 100 && s > 1 && (big % 10 >= 8 || big === 99); },
-    build: (w, a, b) => { const big = hi(a, b), s = lo(a, b), t = Math.ceil(big / 10) * 10, d = t - big; return { easier: `${t * s}-${d * s}`, before: equalParts(null, lo(s, 10), big), after: parts(t * s, [a * b, d * s]), slips: [[d, 'wrong-group'], [big, 'wrong-group']], wrongs: [[t * s, 'forgot-to-fix'], [t * s - d, 'wrong-group'], [t * s + d * s, 'fixed-wrong-way']], steps: [step(w, 'how.mul-round.0', `${big}=${t}-${d}`, null), step(w, 'how.mul-round.1', `${t}*${s}=${t * s}`, null), step(w, 'how.mul-round.2', `${t * s}-${d * s}=${a * b}`, parts(t * s, [a * b, d * s]))] }; },
+    build: (w, a, b) => { const big = hi(a, b), s = lo(a, b), t = Math.ceil(big / 10) * 10, d = t - big; return { easier: `${t * s}-${d * s}`, before: s <= 10 ? equalParts(null, s, big) : null, after: parts(t * s, [a * b, d * s]), slips: [[d, 'wrong-group'], [big, 'wrong-group']], wrongs: [[t * s, 'forgot-to-fix'], [t * s - d, 'wrong-group'], [t * s + d * s, 'fixed-wrong-way']], steps: [step(w, 'how.mul-round.0', `${big}=${t}-${d}`, null), step(w, 'how.mul-round.1', `${t}*${s}=${t * s}`, null), step(w, 'how.mul-round.2', `${t * s}-${d * s}=${a * b}`, parts(t * s, [a * b, d * s]))] }; },
   },
   /** 16 x 5 = 8 x 10, 25 x 16 = 100 x 4 */
   'double-halve': {

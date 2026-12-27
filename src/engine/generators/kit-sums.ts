@@ -11,7 +11,7 @@ import { bank, leaps, parts, place, share, wagon } from './kit-pics';
 import { numbers } from './kit-numbers';
 import { canSayNumber, step, tokensOf } from './kit-say';
 import { sub } from './kit-sub';
-import { columnState, writtenGrid } from './kit-written';
+import { columnState, piles, writtenGrid } from './kit-written';
 import type { GenCtx, Op, Problem } from './types';
 
 /** one sum of this lesson, solved by `way`; the operation comes from the lesson's own rules */
@@ -25,9 +25,8 @@ const digitsOf = (n: number) => String(n).split('').map(Number).reverse();
 export function written(ctx: GenCtx, n: { op: Op; a: number; b: number; more?: number[] } = numbers(ctx, { ops: '+-*/' }) as { op: Op; a: number; b: number }): Problem {
   const { op, a, b, more = [] } = n, base = { op, a, b, written: true, more } as const;
   if (op === '/') return longStory(ctx, a, b);
-  const grid = writtenGrid(ctx, op, a, b, more), total = op === '-' ? a - b : op === '*' ? a * b : [b, ...more].reduce((x, y) => x + y, a), A = digitsOf(a), B = digitsOf(b);
-  const counts = op === '+' ? Array.from({ length: Math.max(A.length, B.length, ...more.map((m) => String(m).length)) }, (_, p) => [a, b, ...more].reduce((s, x) => s + (digitsOf(x)[p] ?? 0), 0)) : op === '-' ? A : A.map((d) => d * b);
-  const before = op === '*' && b > 9 ? null : bank(counts), ps = byPlace(a), qs = byPlace(b), draft: Partial<Draft> = {};
+  const grid = writtenGrid(ctx, op, a, b, more), total = op === '-' ? a - b : op === '*' ? a * b : [b, ...more].reduce((x, y) => x + y, a);
+  const before = op === '*' && b > 9 ? null : bank(piles(op, a, b, more)), ps = byPlace(a), qs = byPlace(b), draft: Partial<Draft> = {};
   if (op === '+' && !more.length && ps.length === 2 && qs.length === 2 && a < 100 && b < 100) { const t = ps[0]! + qs[0]!, o = ps[1]! + qs[1]!; draft.easier = `${t}+${o}`; }
   if (op === '*' && b < 10 && ps.length > 1) { draft.easier = ps.map((x) => x * b).join('+'); draft.hole = 2 * (ps.length - 1); draft.box = { across: ps, down: [b] }; }
   if (!draft.easier) draft.first = op === '-' ? null : op === '+' ? [`${[a, b, ...more].map((x) => x % 10).join('+')}=?`, [a, b, ...more].reduce((s, x) => s + (x % 10), 0)] : [`${a % 10}*${b % 10}=?`, (a % 10) * (b % 10)];
@@ -40,13 +39,14 @@ export function written(ctx: GenCtx, n: { op: Op; a: number; b: number; more?: n
 /** Long division told with trains, wagons and riders: what cannot be shared is opened for the next place. */
 function longStory(ctx: GenCtx, a: number, b: number): Problem {
   const { quotient: q, remainder: r, rounds } = longDivision(a, b), used = rounds.map((x, i) => ({ ...x, unit: 10 ** (rounds.length - 1 - i) })).filter((x) => x.digit > 0);
-  const kind = 'station' as const, small = b <= 6, pic = (each: number, left: number) => (small && each <= 9 ? share(b, each, 0, left, kind) : undefined);
+  // whole wagons and trains are dealt out: a pile is [riders, wagons, trains]
+  const pile = (n: number, unit: number) => [0, 0, 0].map((_, i) => (10 ** i === unit ? n : 0)) as unknown as number, pic = (each: number, left: number, unit: number) => (b <= 6 && unit <= 100 ? share(b, pile(each, unit), 0, pile(left, unit), 'station') : undefined);
   const steps: SolveStep[] = [], [x, y] = used;
   if (used.length === 1) steps.push(step(ctx, 'how.long.only', `${b}*${q}=${b * q}`, null));
   else {
-    steps.push(step(ctx, `how.long.first${x!.unit === 10 ? '10' : x!.unit === 100 ? '100' : ''}`, `${x!.product * x!.unit}/${b}=${x!.digit * x!.unit}`, pic(x!.digit, x!.left)));
+    steps.push(step(ctx, `how.long.first${x!.unit === 10 ? '10' : x!.unit === 100 ? '100' : ''}`, `${x!.product * x!.unit}/${b}=${x!.digit * x!.unit}`, pic(x!.digit, x!.left, x!.unit)));
     if (used.length === 2 && rounds.length === 2 && x!.left) steps.push(step(ctx, 'how.long.open', `${x!.left * 10}+${a % 10}=${y!.partial}`, spec('station', { hundreds: 0, tens: 0, ones: y!.partial })));
-    if (used.length === 2) steps.push(step(ctx, 'how.long.next', `${y!.product * y!.unit}/${b}=${y!.digit * y!.unit}`, pic(y!.digit, r)));
+    if (used.length === 2) steps.push(step(ctx, 'how.long.next', `${y!.product * y!.unit}/${b}=${y!.digit * y!.unit}`, pic(y!.digit, r, y!.unit)));
     else steps.push(step(ctx, 'how.long.rest', null, q < 10000 ? place(q) : null));
     steps.push(step(ctx, 'how.long.join', `${byPlace(q).join('+')}=${q}`, q < 10000 ? place(q) : null));
   }
@@ -80,9 +80,9 @@ export function swaps(n: number): [number, string][] {
   if (d.length > 2 || d.includes('0')) out.push([Number(`${d[0]}0${d.slice(1)}`), 'extra-zero']);
   return out;
 }
-/** Two numbers to compare: which one is bigger? */
+/** Two numbers to compare: which one is bigger? The sums of this problem are about the places of the bigger one. */
 export function bigger(ctx: GenCtx, x: number, y: number): Problem {
-  const p = number(ctx, Math.max(x, y)); return { ...p, a: x, b: y, op: null, sum: [String(x)], prompt: `bigger:${x}:${y}`, main: 'bigger', cardId: p.cardId };
+  return { ...number(ctx, Math.max(x, y)), a: x, b: y, main: 'bigger' };
 }
 /** 7 + 5 + 3 = 10 + 5, 2 x 7 x 5 = 10 x 7: the friendly pair first */
 export function three(ctx: GenCtx, op: '+' | '*', nums: [number, number, number]): Problem {

@@ -29,6 +29,10 @@ export function sym(right: readonly Pt[], k = 1): string {
   return blob([...right, ...left], k);
 }
 
+/** star with `k` points: outer and inner radius */
+export const starPath = (r: number, q: number, k = 5, x = 0, y = 0): string =>
+  `M${Array.from({ length: k * 2 }, (_, i) => { const a = (i * Math.PI) / k - Math.PI / 2, l = i % 2 ? q : r; return `${n(x + Math.cos(a) * l)} ${n(y + Math.sin(a) * l)}`; }).join('L')}Z`;
+
 /** filled shape with the ink outline */
 export const inked = (d: string, fill: string, sw: number): Prim => ({ k: 'path', d, fill, stroke: INK, sw });
 /** filled shape without an outline */
@@ -43,7 +47,7 @@ export const oval = (cx: number, cy: number, rx: number, ry: number, fill: strin
 export const box = (x: number, y: number, w: number, h: number, rx: number, fill: string, sw = 0): Prim => ({
   k: 'rect', x: n(x), y: n(y), w: n(w), h: n(h), rx, fill, ...(sw ? { stroke: INK, sw } : {}),
 });
-export const group = (x: number, y: number, items: Prim[], r = 0, s = 1): Prim => ({ k: 'g', x: n(x), y: n(y), ...(r ? { r: n(r) } : {}), ...(s !== 1 ? { s: n(s) } : {}), items });
+export const group = (x: number, y: number, items: Prim[], r = 0, s = 1): Prim => ({ k: 'g', x: n(x), y: n(y), ...(r ? { r: n(r) } : {}), ...(s !== 1 ? { s } : {}), items });
 
 /** how many numbers follow each path command, and which of them are x positions */
 const ARGS: Record<string, { len: number; xs: number[] }> = {

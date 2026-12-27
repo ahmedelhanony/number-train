@@ -34,12 +34,12 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
   return <div className="field"><label htmlFor={id}>{label}</label>{children(id)}{hint && <small>{hint}</small>}</div>;
 }
 /** opens the phone's file list; the parent's pages stay open while the phone shows it */
-export function FileButton({ children, accept, icon, onFile, kind = 'quiet', wide }: { children: ReactNode; accept: string; icon: IconName; onFile(f: File): void; kind?: 'action' | 'primary' | 'quiet'; wide?: boolean }) {
+export function FileButton({ children, accept, icon, onFile, kind = 'quiet', wide, plain }: { children: ReactNode; accept: string; icon: IconName; onFile(f: File): void; kind?: 'action' | 'primary' | 'quiet'; wide?: boolean; /** only words, for something that is rarely needed */ plain?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
   return (
     <>
       <input ref={ref} type="file" accept={accept} hidden onChange={(e) => { isBack(); const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f); }} />
-      <Button kind={kind} wide={wide} onClick={() => { expectAway(); ref.current?.click(); }}><Icon name={icon} />{children}</Button>
+      {plain ? <button type="button" className="text-btn" onClick={() => { expectAway(); ref.current?.click(); }}>{children}</button> : <Button kind={kind} wide={wide} onClick={() => { expectAway(); ref.current?.click(); }}><Icon name={icon} />{children}</Button>}
     </>
   );
 }

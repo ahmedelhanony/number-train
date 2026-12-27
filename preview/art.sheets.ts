@@ -1,5 +1,5 @@
 /** Contact sheets of all drawings, as drawing items: painted as SVG by art.tsx and on a canvas by art.canvas.ts. */
-import { backdrop, critter, engine, fennok, flower, mirror, rider, thing, wagonBody, type Pose } from '../src/art';
+import { avatar, AVATARS, backdrop, critter, decor, DECOR, engine, fennok, flower, ICON_APP, mirror, rider, thing, wagonBody, type Pose } from '../src/art';
 import type { Prim } from '../src/shapes/prims';
 import type { CritterKind, FlowerKind, ThingKind } from '../src/shapes/states';
 
@@ -29,8 +29,12 @@ function trainSheet(): Sheet {
   it.push(at(10, 260, 2.4, engine(0)), at(226, 260, 2.4, full(10)), at(624, 260, 2.4, full(7, 5)), at(1022, 260, 1.6, small.items));
   it.push(at(1022, 262, 1, []), at(20, 390, 1, engine(400)), at(110, 390, 1, full(8)), at(276, 390, 1, full(0)), at(470, 390, 1, mirror(engine(0), 90)));
   Array.from({ length: 10 }, (_, i) => it.push(at(600 + i * 30, 388, 1, rider(i)), at(600 + i * 30, 344, 1, rider(i, { sit: true }))));
-  Array.from({ length: 10 }, (_, i) => { const x = i * 118 + 60; it.push(at(x - 26, 500, 2.7, rider(i)), at(x + 34, 500, 2.7, rider(i, { bag: true })), at(x - 26, 600, 2.7, rider(i, { sit: true })), at(x + 34, 600, 2.7, rider(i, { sit: true, bag: true })), label(x, 616, String(i))); });
-  return sheet(1190, 630, '#E9F5F7', it);
+  return sheet(1190, 405, '#E9F5F7', it);
+}
+function riderSheet(): Sheet {
+  const it: Prim[] = [];
+  Array.from({ length: 10 }, (_, i) => { const x = i * 118 + 60; it.push(at(x - 26, 98, 2.7, rider(i)), at(x + 34, 98, 2.7, rider(i, { bag: true })), at(x - 26, 200, 2.7, rider(i, { sit: true })), at(x + 34, 200, 2.7, rider(i, { sit: true, bag: true })), label(x, 214, String(i))); });
+  return sheet(1190, 226, '#E9F5F7', it);
 }
 const PLACES = ['g-1', 'g-2', 'g-3', 'g-4', 'g-5', 'g-6', 'g-7', 'g-8', 'g-9', ...Array.from({ length: 12 }, (_, i) => `a-${i + 1}`), ...Array.from({ length: 8 }, (_, i) => `m-${i + 1}`), ...Array.from({ length: 7 }, (_, i) => `d-${i + 1}`), 'aswan'];
 /** the overscan of a scene is hidden by white strips between the pictures */
@@ -42,7 +46,7 @@ function placeSheet(ids: string[], cols = 6, k = 0.49, w = 390, h = 844, shift =
     });
     it.push({ k: 'rect', x: 0, y: 8 + r * ch + h * k, w: W, h: 8, fill: '#FFFFFF' });
   }
-  return sheet(W, H, '#FFFFFF', it);
+  return sheet(Math.round(W), Math.round(H), '#FFFFFF', it);
 }
 const THINGS: ThingKind[] = ['flower', 'apple', 'date', 'carrot', 'ball', 'book', 'egg', 'eggbox', 'sandwich', 'ticket', 'coin', 'pen', 'cup', 'spoon', 'kite', 'star', 'shell', 'boat', 'bus', 'bag', 'balloon', 'cake', 'candle', 'fish', 'cat', 'tree', 'lamp', 'chair', 'shirt', 'orange', 'banana', 'bread', 'milk', 'pyramid', 'drum', 'button', 'leaf', 'stone', 'box', 'key'];
 function thingSheet(): Sheet {
@@ -57,8 +61,14 @@ function critterSheet(): Sheet {
   kinds.forEach((k, i) => it.push(at(i * 30 + 690, 80, 1, critter(k)), at(i * 118 + 64, 170, 3.5, critter(k)), at(i * 118 + 64, 284, 3.5, critter(k, 190)), at(i * 118 + 660, 170, 3.5, mirror(critter(k, 380)))));
   return sheet(1190, 345, '#EEF8EE', it);
 }
+function avatarSheet(): Sheet {
+  return sheet(1190, 470, '#E9F5F7', AVATARS.flatMap((k, i) => { const x = (i % 6) * 196 + 100, y = Math.floor(i / 6) * 188 + 92; return [at(x, y, 2.6, avatar(k)), label(x, y + 92, k), at(i * 76 + 50, 430, 0.9, avatar(k))]; }));
+}
+function decorSheet(): Sheet {
+  const it = DECOR.flatMap((k, i) => { const x = (i % 6) * 150 + 80, y = Math.floor(i / 6) * 186 + 90; return [at(x, y, 2.4, decor(k)), label(x, y + 86, k), at(i * 74 + 44, 424, 0.9, decor(k))]; });
+  return sheet(1190, 470, '#FFFFFF', [...it, at(936, 20, 0.47, ICON_APP), at(940, 290, 0.25, ICON_APP), at(1086, 290, 0.117, ICON_APP), at(1086, 366, 0.0625, ICON_APP)]);
+}
 export const SHEETS: Record<string, () => Sheet> = {
-  things: thingSheet, critters: critterSheet, 'backdrops-fixed': () => placeSheet(['g-2', 'g-5', 'g-8', 'a-4', 'a-10', 'd-1', 'd-2', 'd-4', 'd-6', 'd-7', 'a-8', 'm-5']), 'backdrops-tablet': () => placeSheet(['g-1', 'a-1', 'a-12', 'aswan'], 4, 0.35, 820, 1180, 1), 'backdrops-small': () => placeSheet(['g-7', 'a-7', 'm-1', 'd-7', 'g-6'], 5, 0.6, 360, 640, 0.5),
-  fennok: fennokSheet, close: closeSheet, train: trainSheet,
-  'backdrops-1': () => placeSheet(PLACES.slice(0, 9)), 'backdrops-2': () => placeSheet(PLACES.slice(9, 21)), 'backdrops-3': () => placeSheet(PLACES.slice(21, 29)), 'backdrops-4': () => placeSheet(PLACES.slice(29)),
+  fennok: fennokSheet, 'fennok-close': closeSheet, riders: riderSheet, train: trainSheet, things: thingSheet, critters: critterSheet, avatars: avatarSheet, decor: decorSheet,
+  backdrops: () => placeSheet(PLACES), 'backdrops-tablet': () => placeSheet(['g-1', 'g-7', 'a-1', 'a-12', 'd-7', 'aswan'], 6, 0.235, 820, 1180, 1), 'backdrops-small': () => placeSheet(['g-4', 'a-7', 'm-1', 'd-5', 'g-6', 'd-3'], 6, 0.53, 360, 640, 0.5),
 };

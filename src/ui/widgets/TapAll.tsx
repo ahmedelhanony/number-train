@@ -1,5 +1,5 @@
 /** Counting: every thing is touched once while Fennok counts, then "how many?". Owner: LESSON. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { GameStageProps } from '../../games/types';
 import { numLine } from '../../speech/clips';
 import { say } from '../../content/voice';
@@ -25,11 +25,17 @@ export function TapAll(p: GameStageProps) {
     if (list.current.length < hits.length) return;
     timer.current = setTimeout(() => { if (q.choices.length) { setCounted(true); tools.say(say('lesson.how-many', p.gender)); } else once(() => p.onAnswer(String(hits.length))); }, 900);
   };
+  // a small finger may land beside a flower: the nearest one within a thumb's width counts
+  const near = (e: PointerEvent<HTMLElement>) => {
+    if ((e.target as Element).closest('[data-hit]')) return;
+    const all = [...e.currentTarget.querySelectorAll('[data-hit]')].map((x) => { const r = x.getBoundingClientRect(); return { id: x.getAttribute('data-hit')!, d: Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY) }; }).sort((a, b) => a.d - b.d);
+    if (all[0] && all[0].d < 52) hit(all[0].id);
+  };
   return (
     <>
       <Ask p={p} alone={false} replay={tools.replay} />
-      <div className="qs-mid">{spec && <Pic p={p} covered={covered} spec={{ ...spec, state: { ...(spec.state as object), touch: true, touched: touched.map(Number) } }} onHit={hit} />}
-        {p.hint > 0 && touched.length > 0 && <output className="tally num">{digitsOf(touched.length, p.digits)}</output>}
+      <div className="qs-mid" onPointerDown={near}>{spec && <Pic p={p} covered={covered} spec={{ ...spec, state: { ...(spec.state as object), touch: true, touched: touched.map(Number) } }} onHit={hit} />}
+        {p.hint > 0 && touched.length > 0 && <output className="q-tally num">{digitsOf(touched.length, p.digits)}</output>}
       </div>
       {q.choices.length > 0 && <div className="qs-ans" style={{ visibility: counted ? undefined : 'hidden' }}><AnswerArea {...p} /></div>}
     </>

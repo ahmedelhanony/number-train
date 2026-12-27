@@ -27,7 +27,7 @@ export default function Start(_: { params: Routes['start'] }) {
       <div className="doors">
         <button type="button" className="btn ticket door" onClick={() => go('register', {})}><span className="stub"><Icon name="wagon" size={44} /></span><span><Both k="app.start.play" /></span></button>
         <button type="button" className="btn quiet door" onClick={() => go('child', {})}><Icon name="adult" size={34} /><span><Both k="app.start.parent" /></span></button>
-        {order.length === 0 && <Restore who={AR} />}
+        {order.length === 0 && <Restore who={AR} plain />}
       </div>
     </main>
   );

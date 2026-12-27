@@ -16,13 +16,12 @@ export function house(s: ShapeStates['house'], ctx: ShapeCtx): ShapeOut {
   const room = (side: 'left' | 'right', v: number | null, x: number, fill: string): void => {
     const cx = x + ROOM / 2, dots = s.dots && v !== null && s.cover !== side, top = ROOF + 8;
     items.push(g([
-      value(v, cx, dots ? top + 30 : top + 62, dots ? 42 : 58, ROOM - 24), hitBox(x, top - 6, ROOM, H - top),
-      ...(s.cover === side ? curtain(x + 5, top + 1, ROOM - 10, H - top - 12, ctx) : []),
+      ...(s.cover === side ? curtain(x + 5, top + 1, ROOM - 10, H - top - 12, ctx) : [value(v, cx, dots ? top + 30 : top + 62, dots ? 42 : 58, ROOM - 24)]), hitBox(x, top - 6, ROOM, H - top),
     ], { id: `${side}:0`, hit: side, name: side }));
     if (dots) for (const i of range(v)) items.push(g([disc(0, 0, 9.5, fill, INK, 2)], { id: `dot:${side === 'left' ? 'l' : 'r'}${i}`, x: cx + ((i % 5) - 2) * 23, y: top + 74 + Math.floor(i / 5) * 24 }));
   };
   room('left', s.left, 22, COLOR.nile); room('right', s.right, W - 22 - ROOM, COLOR.sun);
-  items.push(g([value(s.whole, W / 2, 68, 42, 54), hitBox(W / 2 - 40, 26, 80, 78), ...(s.cover === 'whole' ? curtain(W / 2 - 38, 33, 76, 70, ctx) : [])], { id: 'whole:0', hit: 'whole', name: 'whole' }));
+  items.push(g([...(s.cover === 'whole' ? curtain(W / 2 - 38, 33, 76, 70, ctx) : [value(s.whole, W / 2, 68, 42, 54)]), hitBox(W / 2 - 40, 26, 80, 78)], { id: 'whole:0', hit: 'whole', name: 'whole' }));
   const drawn = (side: 'left' | 'right') => items.filter((p) => p.k === 'g' && p.id?.startsWith(`dot:${side[0]}`)).length;
   return finish(W, H, items, ['dot'], { left: drawn('left'), right: drawn('right') });
 }

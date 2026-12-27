@@ -1,8 +1,8 @@
 /** Question types about one sum: choose, type, the missing number or sign, true or not, pairs, order, ways, steps. */
-import type { Choice, SolveStep } from '../../types';
+import type { Choice, ShapeSpec, SolveStep } from '../../types';
 import { eqAnswerLine, eqClip, eqLine } from '../../speech/clips';
 import { int, pick, shuffle } from '../rng';
-import { atOneLook, array, equalParts, equation, parts } from './kit-pics';
+import { atOneLook, array, equalParts, equation, moving, parts } from './kit-pics';
 import { addWays } from './kit-add';
 import { divWays } from './kit-div';
 import { nearNumbers } from './kit-mistakes';
@@ -64,20 +64,27 @@ const missingNumber: Maker = (p, t) => {
 export function typedOr(t: Tools, b: Omit<Body, 'widget'>, wrongs: Wrong[], label?: Parameters<Tools['choices']>[3]): Body {
   return t.level <= 4 ? { ...b, widget: GRID, choices: t.choices(b.answer, wrongs, t.n, label) } : { ...b, widget: typing(b.answer) };
 }
+/** both numbers and the answer in one picture: what happened between them? */
+function whole(p: Problem, c: number): ShapeSpec | null {
+  if (p.op === '+') return p.a <= 12 && p.b <= 12 && p.b ? moving(p.a, '+', p.b) : parts(c, [p.a, p.b]); if (p.op === '-') return p.a <= 20 && p.b ? moving(p.a, '-', p.b) : parts(p.a, [p.b, c]);
+  if (p.op === '*') return p.a <= 12 && p.b <= 12 && c ? array(p.a, p.b) : p.a <= 10 && p.a ? equalParts(c, p.a, p.b) : null; return p.b <= 10 && c ? equalParts(p.a, p.b, c) : null;
+}
 const SIGN = { '+': '+', '-': '-', '*': '×', '/': '÷' } as const;
 const missingSign: Maker = (p, t) => {
   if (!p.op || rest(p)) return null;
   const world = t.ctx.lesson.world, signs: Op[] = world === 'add-subtract' || world === 'garden' ? ['+', '-'] : world === 'multiply' ? ['*', '+', '-'] : ['/', '*', '-', '+'], c = Number(p.answer);
   if (!signs.includes(p.op) || signs.filter((s) => valueOf([String(p.a), s, String(p.b)]) === c).length !== 1) return null;
-  const wrongs = signs.filter((s) => s !== p.op).map((value) => ({ value, error: 'wrong-operation' }));
+  const wrongs = signs.filter((s) => s !== p.op).map((value) => ({ value, error: 'wrong-operation' })), shape = t.pic ? whole(p, c) : null;
   return {
-    prompt: `${p.a}?${p.b}=${c}`, answer: p.op, ask: t.say('q.missing-sign'), widget: ROW, show: { tokens: [String(p.a), '?', String(p.b), '=', String(c)], ...(t.pic && p.after ? { shape: p.after } : {}) },
+    prompt: `${p.a}?${p.b}=${c}`, answer: p.op, ask: t.say('q.missing-sign'), widget: ROW, show: { tokens: [String(p.a), '?', String(p.b), '=', String(c)], ...(shape ? { shape } : {}) },
     choices: t.choices(p.op, wrongs, Math.min(t.n, signs.length), (v) => ({ t: 'sign', v: SIGN[v as Op] }), false), solve: [step(t.ctx, c > p.a ? 'how.sign.bigger' : c < p.a ? 'how.sign.smaller' : 'how.sign.same'), finish(t.ctx, [...p.sum, '=', p.answer])],
   };
 };
 const trueFalse: Maker = (p, t) => {
+  const yes = words('أيوه، مظبوطة', 'Yes, it is right'), no = words('لأ، مش مظبوطة', 'No, it is not');
+  if (p.main === 'bigger') { const sign = pick(t.ctx.rng, ['<', '>'] as const), good = p.a < p.b ? '<' : '>', ok = sign === good; return { prompt: `${p.a}${sign}${p.b}`, answer: String(ok), ask: t.say('q.true-false'), widget: STACK, show: { tokens: [String(p.a), sign, String(p.b)] }, choices: [{ value: 'true', errorType: ok ? null : 'wrong-side', label: yes }, { value: 'false', errorType: ok ? 'doubted-right' : null, label: no }], solve: [step(t.ctx, 'how.order-numbers'), finish(t.ctx, [String(p.a), good, String(p.b)])] }; }
   const right = t.ctx.rng() < 0.5, slip = t.choices(p.answer, p.wrongs, 2).find((c) => c.errorType)!, shown = right ? p.answer : slip.value, answer = String(right);
-  const choices: Choice[] = [{ value: 'true', errorType: right ? null : slip.errorType, label: words('أيوه، مظبوطة', 'Yes, it is right') }, { value: 'false', errorType: right ? 'doubted-right' : null, label: words('لأ، مش مظبوطة', 'No, it is not') }];
+  const choices: Choice[] = [{ value: 'true', errorType: right ? null : slip.errorType, label: yes }, { value: 'false', errorType: right ? 'doubted-right' : null, label: no }];
   return { prompt: `${p.prompt}=${shown}`, answer, ask: t.say('q.true-false'), widget: STACK, show: { tokens: [...p.sum, '=', ...tokensOf(shown)], ...(t.pic && p.before ? { shape: p.before } : {}) }, choices, solve: solution(t.ctx, p) };
 };
 const matchPairs: Maker = (p, t) => {
@@ -105,12 +112,12 @@ const order: Maker = (p, t) => {
 };
 const compare: Maker = (p, t) => {
   if (rest(p)) return null;
-  const two = p.main === 'bigger', left = two ? p.a : Number(p.answer), want = pick(t.ctx.rng, ['<', '=', '>'] as const), far = left > 99 ? 10 ** (String(left).length - 2) : left > 20 ? 10 : 1;
+  const two = p.main === 'bigger', left = two ? p.a : Number(p.answer), sum = two ? [String(p.a)] : p.sum, want = pick(t.ctx.rng, ['<', '=', '>'] as const), far = left > 99 ? 10 ** (String(left).length - 2) : left > 20 ? 10 : 1;
   const other = two ? p.b : want === '=' ? left : want === '<' ? left + far * int(t.ctx.rng, [1, 3]) : left - far * int(t.ctx.rng, [1, 3]); if (other < 0) return null;
-  const answer = left < other ? '<' : left > other ? '>' : '=', tokens = [...p.sum, '?', String(other)];
+  const answer = left < other ? '<' : left > other ? '>' : '=', tokens = [...sum, '?', String(other)];
   return {
     prompt: `${two ? p.a : p.prompt}?${other}`, answer, ask: t.say('q.compare'), widget: ROW, show: { tokens, ...(t.pic && p.before && !two ? { shape: p.before } : {}) },
-    choices: (['<', '=', '>'] as const).map((v) => ({ value: v, errorType: v === answer ? null : v === '=' ? 'not-equal' : 'wrong-side', label: { t: 'sign' as const, v } })), solve: [...(two ? [step(t.ctx, 'how.order-numbers')] : p.steps), finish(t.ctx, [...p.sum, answer, String(other)])],
+    choices: (['<', '=', '>'] as const).map((v) => ({ value: v, errorType: v === answer ? null : v === '=' ? 'not-equal' : 'wrong-side', label: { t: 'sign' as const, v } })), solve: [...(two ? [step(t.ctx, 'how.order-numbers')] : p.steps), finish(t.ctx, [...sum, answer, String(other)])],
   };
 };
 const flash: Maker = (p, t) => {
@@ -133,14 +140,14 @@ const nextStep: Maker = (p, t) => {
   return typedOr(t, { prompt: p.prompt, answer: p.first.answer, ask: t.say('q.next-step'), show: { tokens: p.first.tokens, ...(shape ? { shape } : {}) }, solve: [...p.steps.slice(0, Math.max(1, p.steps.length - 1)), finish(t.ctx, full)] }, [...p.slips, ...nearNumbers(+p.first.answer)]);
 };
 
-/** can these equations be done in one order only? Each one may use the numbers of the sum and what came before. */
+/** is the given order the only one? Each equation may use the numbers of the sum and what came before. */
 function onlyOrder(tiles: string[][], given: string[]): boolean {
-  let found = 0;
-  const go = (left: string[][], known: Set<string>): void => {
-    if (!left.length) { found++; return; }
-    for (const x of left) { const k = x.indexOf('='), [l, r] = [x.slice(0, k), x.slice(k + 1)], [needs, gives] = l.length === 1 ? [l, r] : [l, r]; if (needs.filter(isNumber).every((v) => known.has(v))) go(left.filter((y) => y !== x), new Set([...known, ...gives.filter(isNumber)])); if (found > 1) return; }
+  let found = 0, asGiven = false;
+  const go = (left: string[][], known: Set<string>, way: string[][] = []): void => {
+    if (!left.length) { found++; asGiven = way.every((x, i) => x === tiles[i]); return; }
+    for (const x of left) { const k = x.indexOf('='), [l, r] = [x.slice(0, k), x.slice(k + 1)], [needs, gives] = l.length === 1 ? [l, r] : [l, r]; if (needs.filter(isNumber).every((v) => known.has(v))) go(left.filter((y) => y !== x), new Set([...known, ...gives.filter(isNumber)]), [...way, x]); if (found > 1) return; }
   };
-  go(tiles, new Set(given)); return found === 1;
+  go(tiles, new Set(given)); return found === 1 && asGiven;
 }
 const WORDS: Record<'/' | '+' | '-' | '*', [ar: string, en: string][]> = {
   '/': [['نقسم', 'Divide'], ['نضرب', 'Multiply'], ['نطرح', 'Subtract'], ['ننزّل', 'Bring down']],
@@ -165,7 +172,7 @@ const orderSteps: Maker = (p, t) => {
 
 /** Fennok's lines: all true but one */
 const fixLines: Maker = (p, t) => {
-  const tiles = p.steps.map((s) => s.tokens).filter((x): x is string[] => !!x && x.includes('=')), slip = p.easier && p.slips.find((s) => s.value !== p.first?.answer), lines: { good: string[]; bad?: string[]; error?: string }[] = [];
+  const tiles = p.steps.map((s) => s.tokens).filter((x): x is string[] => !!x && x.includes('=')).slice(-4), slip = p.easier && p.slips.find((s) => s.value !== p.first?.answer), lines: { good: string[]; bad?: string[]; error?: string }[] = [];
   const off = (x: string[]): string[] => { const k = x.indexOf('='), at = x.length - k === 2 ? k + 1 : 0, v = +x[at]!, d = v > 20 && t.ctx.rng() < 0.5 ? 10 : 1; return x.map((y, i) => (i === at ? String(v > d && t.ctx.rng() < 0.5 ? v - d : v + d) : y)); };
   const middle = tiles.filter((x) => x.length - x.indexOf('=') === 2).slice(0, 2);
   if (slip && p.first && t.ctx.rng() < 0.6) {

@@ -14,7 +14,7 @@ export function fingers(s: ShapeStates['fingers'], ctx: ShapeCtx): ShapeOut {
   const up = new Set(ORDER.slice(0, s.n)); if (s.down) up.delete(s.down);
   const under: Prim[] = [], palms: Prim[] = [], over: Prim[] = [];
   for (const h of [0, 1]) {
-    const x0 = h * (HAND + 8) + 2, flip = (x: number, w: number) => x0 + (h ? HAND - x - w : x), sign = h ? -1 : 1;
+    const x0 = h * (HAND + 8) + 7, flip = (x: number, w: number) => x0 + (h ? HAND - x - w : x), sign = h ? -1 : 1;
     for (const i of range(5)) {
       const id = h ? 10 - i : i + 1, raised = up.has(id);
       if (i === 0) {
@@ -29,5 +29,5 @@ export function fingers(s: ShapeStates['fingers'], ctx: ShapeCtx): ShapeOut {
     }
     palms.push(rect(flip(54, 64), 168, 64, 26, 8, h ? COLOR.leaf : COLOR.nile, INK, 3), rect(flip(42, 86), 94, 86, 84, 28, SKIN, INK, 3), path(`M${x0 + (h ? HAND - 66 : 66)} 160Q${x0 + (h ? HAND - 86 : 86)} 152 ${x0 + (h ? HAND - 106 : 106)} 160`, 'none', '#C98F66', 2.5));
   }
-  return finish(HAND * 2 + 12, 198, [...under, ...palms, ...over], [], { finger: up.size });
+  return finish(HAND * 2 + 22, 198, [...under, ...palms, ...over], [], { finger: up.size });
 }

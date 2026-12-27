@@ -12,6 +12,8 @@ export interface Slot {
   level: SupportLevel | null;
   /** exactly this question */
   ready?: Question;
+  /** the review card it stands for */
+  card?: string;
   /** an extra question, not one of the planned ones */
   why?: 'again' | 'easier';
 }
@@ -23,6 +25,8 @@ export interface Outcome {
 }
 export interface RunState {
   rules: Rules; adapt: boolean;
+  /** clean answers in a row that raise the level: 2, or 1 where every question is long */
+  climb: 1 | 2;
   /** which questions come back: the ones that needed the full solution (after 3), or every one answered wrong (after 3 and after 6 more) */
   comeBack: 'solved' | 'wrong' | 'never';
   todo: Slot[]; slot: Slot | null; q: Question | null;
@@ -45,8 +49,8 @@ export type RunEvent =
   | { e: 'solved' }
   | { e: 'end' };
 
-export const startRun = (o: { rules: Rules; slots: Slot[]; level?: SupportLevel; adapt?: boolean; comeBack?: RunState['comeBack'] }): RunState => ({
-  rules: o.rules, adapt: o.adapt ?? o.rules === 'learn', comeBack: o.comeBack ?? (o.rules === 'learn' ? 'solved' : 'never'),
+export const startRun = (o: { rules: Rules; slots: Slot[]; level?: SupportLevel; adapt?: boolean; climb?: 1 | 2; comeBack?: RunState['comeBack'] }): RunState => ({
+  rules: o.rules, adapt: o.adapt ?? o.rules === 'learn', climb: o.climb ?? 2, comeBack: o.comeBack ?? (o.rules === 'learn' ? 'solved' : 'never'),
   todo: o.slots, slot: null, q: null, phase: 'load', hint: 0, slips: 0, helped: false, first: null, level: o.level ?? 2, recent: [], log: [], seen: [], planned: o.slots.length, finished: 0, way: 0,
 });
 const lower = (l: SupportLevel) => Math.max(1, l - 1) as SupportLevel;
@@ -59,7 +63,7 @@ function finish(s: RunState, correct: boolean, value: string, ev?: Extract<RunEv
   let { level, recent, todo } = s;
   if (s.adapt && slot.level === null && slot.why !== 'again') {
     recent = [...recent, { correct, firstTry: firstTry && !s.helped }];
-    const next = correct ? nextSupport(level, recent) : lower(level);
+    const next = !correct ? lower(level) : s.climb === 1 && firstTry && !s.helped ? (Math.min(7, level + 1) as SupportLevel) : nextSupport(level, recent);
     if (next !== level || !correct) recent = [];
     level = next;
   }

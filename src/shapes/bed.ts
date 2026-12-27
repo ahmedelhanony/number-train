@@ -1,6 +1,6 @@
 /** 1. Flower beds: ten places in two rows of five. Owner: SHAPES. */
 import { flower } from '../art';
-import { finish, g, haloRound, hitBox, INK, pack, path, range, rect, sway } from './kit';
+import { disc, finish, g, hitBox, INK, pack, path, range, rect, sway } from './kit';
 import { COLOR, type Prim, type ShapeCtx, type ShapeOut } from './prims';
 import type { FlowerKind, ShapeStates } from './states';
 
@@ -10,6 +10,9 @@ const bud = (kind: number): Prim[] => [
   path('M0 11.5C-9 11 -11 3.5 -5.5 -0.5L5.5 -0.5C11 3.5 9 11 0 11.5Z', COLOR.leaf, INK, 1.5),
   path('M0 -11C6.5 -6.5 8 2 0 6.5C-8 2 -6.5 -6.5 0 -11Z', BUD[kind % 6]!, INK, 1.5),
 ];
+/** seen from far away: petals and heart only */
+const PETAL = ['#FF8FB3', '#FFC93C', '#F2703D', '#A77BC0', '#6FB7E9', '#FFFFFF'];
+const far = (kind: number): Prim[] => [disc(0, 0, 10.5, PETAL[kind % 6]!, INK, 1.8), disc(0, 0, 4, kind === 1 ? COLOR.soil : COLOR.sun)];
 const soil = (): Prim[] => [
   rect(0, 0, W, H, 18, '#B07A48', INK, 3),
   ...range(2).flatMap((r) => [
@@ -30,14 +33,14 @@ export function bed(s: ShapeStates['bed'], ctx: ShapeCtx): ShapeOut {
   const open = (i: number) => (s.touched ? s.touched.includes(i) : !s.touch || !!s.ghost);
   const area = CELL / 1.72 / 2;
   const items: Prim[] = range(beds).map((b) => g(soil(), { id: `bed:${b}`, ...corner(b), s: k }));
-  for (const i of s.glow ?? []) if (i < beds * 10) items.push(g([haloRound(0, 0, 28)], { id: `glow:${i}`, ...at(i), s: k }));
+  for (const i of s.glow ?? []) if (i < beds * 10) items.push(g([disc(0, 0, 27, 'none', INK, 10), disc(0, 0, 27, 'none', COLOR.sun, 6)], { id: `glow:${i}`, ...at(i), s: k }));
   if (s.ghost) for (let i = s.n; i < beds * 10; i++) {
     items.push(g([path('M-16 0A16 16 0 1 0 16 0A16 16 0 1 0 -16 0', 'none', COLOR.white, 3, { dash: [7, 6], o: 0.8 }), ...(s.touch ? [hitBox(-CELL / 2, -CELL / 2, CELL, CELL)] : [])],
       { id: `empty:${i}`, ...at(i), s: k, ...(s.touch ? { hit: String(i), name: String(i + 1) } : {}) }));
   }
   for (const i of range(s.n)) {
     const kind = (colours[i] ?? 0) as FlowerKind;
-    items.push(g([...(open(i) ? flower(kind) : bud(kind)), ...(s.touch ? [hitBox(-area, -area, area * 2, area * 2)] : [])],
+    items.push(g([...(!open(i) ? bud(kind) : k < 0.56 ? far(kind) : flower(kind)), ...(s.touch ? [hitBox(-area, -area, area * 2, area * 2)] : [])],
       { id: `flower:${i}`, ...at(i), s: 1.72 * k, r: sway(ctx, i, 2), ...(s.touch ? { hit: String(i), name: String(i + 1) } : {}) }));
   }
   return finish(cols * W * k + (cols - 1) * GAP + 6, rows * H * k + (rows - 1) * GAP + 6, items, ['flower', 'bed', 'empty']);

@@ -5,8 +5,9 @@ import { spec } from '../../shapes/states';
 import { eqLine, numClip, numLine } from '../../speech/clips';
 import { int, pick, shuffle } from '../rng';
 import { eq, finish, GRID, num, ROW, words } from './builder-tools';
-import { bed, gardenWrongs, moving, quantity, type GardenMaker, type GardenProblem, type GardenTools, type Look, type Thing } from './garden-kit';
+import { bed, gardenWrongs, quantity, type GardenMaker, type GardenProblem, type GardenTools, type Look, type Thing } from './garden-kit';
 import { nearNumbers } from './kit-mistakes';
+import { moving } from './kit-pics';
 import { askNumber, canSay, join, line, step } from './kit-say';
 import type { Wrong } from './types';
 
@@ -31,7 +32,7 @@ const completeBed: GardenMaker = (p, t) => {
   return { prompt: `fill:${start}:${goal}`, answer: String(goal - start), ask: full ? say(t, 'q.complete-bed.full') : join(say(t, 'q.complete-bed.to'), numLine(goal)), show: { shape: bed(start, { beds, ghost: true }), ...(full ? {} : { tokens: [String(goal)] }) }, widget: { w: 'place', kind: 'flower', max: beds * 10 - start }, solve: [step(t.ctx, 'how.garden.fill', `${start}+${goal - start}=${goal}`, end), { say: numLine(goal - start), tokens: [String(goal - start)], shape: end }] };
 };
 const hiddenNumber: GardenMaker = (p, t) => {
-  const n = p.n, board = n > 20; if (n < p.range[0] + 1 || (!board && !within(p, n + 1))) return null; const from = Math.max(p.range[0], Math.min(n - int(t.ctx.rng, [1, 3]), p.range[1] - 4)), shape = (hide: boolean): ShapeSpec => (board ? spec('hundred', hide ? { hidden: [n] } : { glow: [n] }) : spec('path', { from, to: from + 4, ...(hide ? { hidden: [n] } : { glow: [n] }) }));
+  const n = p.n, board = n > 20; if (n < p.range[0] + 1 || (!board && !within(p, n + 1))) return null; const from = Math.max(p.range[0], Math.min(n - int(t.ctx.rng, [1, 3]), p.range[1] - 4)), shape = (hide: boolean): ShapeSpec => (board ? spec('hundred', { rows: [Math.max(1, Math.ceil(n / 10) - 1), Math.min(10, Math.ceil(n / 10) + 1)], ...(hide ? { hidden: [n] } : { glow: [n] }) }) : spec('path', { from, to: from + 4, ...(hide ? { hidden: [n] } : { glow: [n] }) }));
   return { prompt: `hidden:${n}`, answer: String(n), ask: say(t, 'q.hidden-number'), show: { shape: shape(true) }, widget: ROW, choices: t.choose(String(n), gardenWrongs(n, p.range)), solve: [step(t.ctx, 'how.garden.path', null, shape(true)), { say: numLine(n), tokens: [String(n)], shape: shape(false) }] };
 };
 const beforeAfter: GardenMaker = (p, t) => {

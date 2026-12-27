@@ -1,0 +1,52 @@
+ok   ar-latn number-line L3 line:47 right -> 47 249/561 ms  
+ok   ar-latn number-line L3 line:47 wrong -> 57 148/444 ms other 
+ok   ar-latn flash L5 look:8 right -> 8 215/264 ms  
+ok   ar-latn flash L5 look:8 wrong -> 9 153/199 ms other 
+ok   ar-latn hear-and-type L7 8+5 right -> 13 135/234 ms  
+ok   ar-latn hear-and-type L7 8+5 wrong -> 14 180/261 ms other 
+ok   ar-latn fastest-way L4 9+6 right -> make-ten 170/180 ms  
+ok   ar-latn fastest-way L4 9+6 wrong -> count-on 191/200 ms count-all 
+ok   ar-latn fix-mistake L4 8+5 right -> 1 187/194 ms  
+ok   ar-latn fix-mistake L4 8+5 wrong -> 0 185/194 ms other 
+ok   ar-latn next-step L5 8+5 right -> 3 148/192 ms  
+ok   ar-latn next-step L5 8+5 wrong -> 4 176/226 ms other 
+ok   ar-latn order-steps L4 steps:8+5 right -> 2,0,1 154/321 ms  
+ok   ar-latn order-steps L4 steps:8+5 wrong -> 0,2,1 153/311 ms other 
+ok   ar-latn fact-family L4 family:13,8,5 right -> 0,0,1,0 165/1160 ms  
+ok   ar-latn fact-family L4 family:13,8,5 wrong -> 1,0,1,0 154/1140 ms other 
+ok   ar-latn balance L5 4+3=5+? right -> 2 160/210 ms  
+ok   ar-latn balance L5 4+3=5+? wrong -> 3 162/255 ms other 
+ok   ar-latn color-array L3 4*6 right -> 4x6 152/333 ms  
+ok   ar-latn color-array L3 4*6 wrong -> 5x6 151/335 ms other 
+ok   ar-latn estimate L4 4987+3012 right -> 8000 136/147 ms  
+ok   ar-latn estimate L4 4987+3012 wrong -> 7000 133/148 ms rounded-down 
+ok   ar-latn number-pattern L4 4,8,12,? right -> 16 154/161 ms  
+ok   ar-latn number-pattern L4 4,8,12,? wrong -> 13 141/150 ms counts-by-one 
+ok   ar-latn make-question L4 make:15:+ right -> 1,3 143/260 ms  
+ok   ar-latn make-question L4 make:15:+ wrong -> 0,3 163/278 ms other 
+ok   ar-latn word-problem L6 8+5 right -> 13 178/301 ms  
+ok   ar-latn word-problem L6 8+5 wrong -> 14 151/256 ms other 
+ok   ar-latn written L3 368+257 right -> 625 181/381 ms  
+ok   ar-latn written L3 368+257 wrong -> 6 152/152 ms other 
+ok   ar-latn build-number L4 build:345 right -> 345 158/769 ms  
+ok   ar-latn build-number L4 build:345 wrong -> 346 169/848 ms other 
+ok   ar-latn hear-big L6 hear:2005000 right -> 2005000 171/486 ms  
+ok   ar-latn hear-big L6 hear:2005000 wrong -> 2005001 160/538 ms other 
+ok   ar-latn read-big L4 read:607 right -> 607 177/268 ms  
+ok   ar-latn read-big L4 read:607 wrong -> 670 197/266 ms zero-moved 
+ok   ar-latn round L3 round:46:10 right -> 50 213/227 ms  
+ok   ar-latn round L3 round:46:10 wrong -> 40 163/187 ms rounded-down 
+ok   ar-latn between L4 6*7 right -> 40-50 154/169 ms  
+ok   ar-latn between L4 6*7 wrong -> 30-40 171/182 ms too-small 
+ok   ar-latn missing-digit L6 digit:368+257=6_5 right -> 2 241/304 ms  
+ok   ar-latn missing-digit L6 digit:368+257=6_5 wrong -> 3 174/228 ms other 
+ok   ar-latn fill-box L5 14*6 right -> 60,24,84 195/747 ms  
+ok   ar-latn fill-box L5 14*6 wrong -> 61,24,84 176/764 ms other 
+ok   ar-latn helper-table L5 table:23 right -> 23,46,115,230 268/925 ms  
+ok   ar-latn helper-table L5 table:23 wrong -> 24,46,115,230 193/880 ms other 
+ok   ar-latn build-bar L4 bar:9-4 right -> 1,0,2 163/912 ms  
+ok   ar-latn build-bar L4 bar:9-4 wrong -> 0,1,2 147/912 ms other 
+ok   ar-latn which-first L4 3+4*2 right -> op-3 153/153 ms  
+ok   ar-latn which-first L4 3+4*2 wrong -> op-1 176/176 ms other 
+ok   ar-latn use-remainder L4 50/6 right -> add-one 158/173 ms  
+ok   ar-latn use-remainder L4 50/6 wrong -> drop 174/194 ms dropped-remainder 

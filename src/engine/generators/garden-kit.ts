@@ -68,9 +68,6 @@ export function quantity(n: number, look: Look, thing: Thing, seed: number, touc
 export function bed(n: number, extra: { ghost?: boolean; touch?: boolean; groups?: number[]; beds?: number } = {}): ShapeSpec {
   const beds = extra.beds ?? Math.max(1, Math.ceil(n / 10)); return spec('bed', { n, ...(beds > 1 ? { beds } : {}), ...(n > 5 && n < 10 && !extra.groups ? { groups: [5, n - 5] } : {}), ...(extra.groups ? { groups: extra.groups } : {}), ...(extra.ghost ? { ghost: true } : {}), ...(extra.touch ? { touch: true } : {}) });
 }
-/** the story as a moving group: more come, or some leave */
-export const moving = (a: number, op: '+' | '-', b: number, thing: Thing): ShapeSpec => spec('group', { kind: thing, here: a, ...(op === '+' ? { coming: b } : { leaving: b }) });
-
 /** digits that look alike: ٧ and ٨, 6 and 9, ٢ and ٣ */
 const ALIKE: Record<number, number[]> = { 7: [8], 8: [7], 6: [9], 9: [6], 2: [3], 3: [2], 1: [7] };
 export function gardenWrongs(n: number, [lo, hi]: NumRange): Wrong[] {

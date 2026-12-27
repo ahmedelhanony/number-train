@@ -14,18 +14,18 @@ export function Sort(p: GameStageProps) {
   useEffect(() => { if (p.hint === 1) set((x) => x.map((b, i) => (b === want[i] ? b : null))); if (p.hint === 2 && bad >= 0) put(bad, want[bad]!); }, [p.hint]); // eslint-disable-line react-hooks/exhaustive-deps
   const drag = useDrag(root, { disabled: p.busy, onDown: p.onTouch, onTap: (id) => (bin[+id] !== null ? put(+id, null) : choose(+id)), onDrop: (id, z) => put(+id, z === 'tray' ? null : +z.slice(4)) });
   const wide = items.some((l) => l.t === 'eq' || l.t === 'text');
-  const tile = (i: number, small: boolean) => <Tile key={i} className={`drag thing ${small ? 'in' : ''} ${wide ? 'wide-thing' : ''}`} data-item={i} mark={p.result ?? (!small && i === now ? 'on' : undefined)} off={p.busy} {...drag(String(i))}><LabelView label={items[i]!} lang={p.lang} digits={p.digits} size={small ? 24 : 28} /></Tile>;
+  const tile = (i: number, small: boolean) => <Tile key={i} className={`q-drag q-thing ${small ? 'q-in' : ''} ${wide ? 'q-wide-thing' : ''}`} data-item={i} mark={p.result ?? (!small && i === now ? 'on' : undefined)} off={p.busy} {...drag(String(i))}><LabelView label={items[i]!} lang={p.lang} digits={p.digits} size={small ? 24 : 28} /></Tile>;
   return (
     <div className="qs" ref={root}>
       <Ask p={p} alone={false} replay={tools.replay} />
-      {spec && <div className="qs-mid thin"><Pic p={p} spec={spec} /></div>}
-      <div className={`heap ${wide ? 'wide' : ''} ${spec ? '' : 'grow'}`} data-drop="tray">{waiting.map((i) => tile(i, false))}</div>
-      <div className="bins" style={{ gridTemplateColumns: `repeat(${bins.length}, minmax(0,1fr))` }}>
+      {spec && <div className="qs-mid q-thin"><Pic p={p} spec={spec} /></div>}
+      <div className={`q-heap ${wide ? 'wide' : ''} ${spec ? '' : 'q-grow'}`} data-drop="tray">{waiting.map((i) => tile(i, false))}</div>
+      <div className="q-bins" style={{ gridTemplateColumns: `repeat(${bins.length}, minmax(0,1fr))` }}>
         {bins.map((b, k) => (
-          <div key={k} className="bin" role="button" tabIndex={0} data-drop={`bin:${k}`} data-bin={k} data-glow={p.hint > 0 && bad >= 0 && want[now ?? bad] === k ? '' : undefined}
+          <div key={k} className="q-bin" role="button" tabIndex={0} data-drop={`bin:${k}`} data-bin={k} data-glow={p.hint > 0 && bad >= 0 && want[now ?? bad] === k ? '' : undefined}
             onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && now !== null) { e.preventDefault(); p.onTouch(); put(now, k); } }} {...press(() => { if (now !== null) put(now, k); }, { onDown: p.onTouch, disabled: p.busy })}>
-            <span className="bin-name"><LabelView label={b} lang={p.lang} digits={p.digits} size={24} /></span>
-            <span className="bin-things" onPointerDown={(e) => { if ((e.target as Element).closest('[data-item]')) e.stopPropagation(); }}>{items.map((_, i) => bin[i] === k && tile(i, true))}</span>
+            <span className="q-bin-name"><LabelView label={b} lang={p.lang} digits={p.digits} size={24} /></span>
+            <span className="q-bin-things" onPointerDown={(e) => { if ((e.target as Element).closest('[data-item]')) e.stopPropagation(); }}>{items.map((_, i) => bin[i] === k && tile(i, true))}</span>
           </div>
         ))}
       </div>

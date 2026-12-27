@@ -14,7 +14,7 @@ function plan(k: number, bw: number, parts: number[]): Plan {
   for (let cols = 1; cols <= Math.min(4, Math.max(1, k)); cols++) for (const per of two ? [5] : [5, 10]) {
     const rows = Math.ceil(k / cols), lines = Math.max(1, ...parts.map((p) => Math.ceil(p / per)));
     const cells = two ? sum(parts.map((p) => Math.min(p, per))) : per;
-    const s = Math.min(1.55, (W - 6 - (cols - 1) * 6) / (cols * bw), (W - 20 - (two ? 34 : per === 10 ? 10 : 0)) / (cells * RC), (296 - 30 - Math.max(0, rows - 1) * 8) / (rows * 104 + lines * RH));
+    const s = Math.min(1.55, (W - 14 - (cols - 1) * 6) / (cols * bw), (W - 20 - (two ? 34 : per === 10 ? 10 : 0)) / (cells * RC), (296 - 30 - Math.max(0, rows - 1) * 8) / (rows * 104 + lines * RH));
     const score = s * (1 + 0.08 * (cols - 1));
     if (score > top * 1.01) { top = score; best = { cols, rows, per, lines, s }; }
   }

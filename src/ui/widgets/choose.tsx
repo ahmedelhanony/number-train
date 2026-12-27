@@ -23,7 +23,7 @@ export function withTyped(s: ShapeSpec, v: string): ShapeSpec {
     const b = s.state as ShapeStates['scale'], put = (l: string[]) => l.map((x) => (x === '?' ? v : x)), left = put(b.left), right = put(b.right), a = weigh(left), c = weigh(right);
     return { shape: 'scale', state: { ...b, left, right, tilt: a === null || c === null ? b.tilt : a > c ? -1 : a < c ? 1 : 0 } };
   }
-  if (s.shape === 'house') { const b = s.state as ShapeStates['house']; let used = false; const put = (x: number | null) => (x === null && !used ? ((used = true), Number(v)) : x); return { shape: 'house', state: { ...b, whole: put(b.whole), left: put(b.left), right: put(b.right) } }; }
+  if (s.shape === 'house') { const b = s.state as ShapeStates['house']; if (b.whole !== null && b.left !== null && b.right !== null) return s; let used = false; const put = (x: number | null) => (x === null && !used ? ((used = true), Number(v)) : x); return { shape: 'house', state: { ...b, whole: put(b.whole), left: put(b.left), right: put(b.right) } }; }
   if (s.shape === 'column') { const b = s.state as ShapeStates['column'], i = b.result.indexOf(null); return i < 0 ? s : { shape: 'column', state: { ...b, result: b.result.map((x, k) => (k === i ? v : x)) } }; }
   return s;
 }
@@ -35,16 +35,18 @@ export function Choose(p: GameStageProps) {
   return (
     <>
       <Ask p={p} alone={!spec && !pictures} replay={tools.replay} values={signs} />
-      {spec && <div className={`qs-mid ${pictures ? 'thin' : ''}`}><Pic p={p} spec={spec} covered={covered} /></div>}
-      <div className={`qs-ans ${pictures ? 'tall' : ''}`}><AnswerArea {...p} onAnswer={(v) => { set(v); p.onAnswer(v); }} /></div>
+      {spec && <div className={`qs-mid ${pictures ? 'q-thin' : ''}`}><Pic p={p} spec={spec} covered={covered} /></div>}
+      <div className={`qs-ans ${pictures ? 'q-tall' : ''}`}><AnswerArea {...p} onAnswer={(v) => { set(v); p.onAnswer(v); }} /></div>
     </>
   );
 }
 export function Type(p: GameStageProps) {
-  const q = p.question, tools = useTools(p.lang, q.ask), { spec, covered } = usePicture(p), [v, set] = useState(''), inside = q.show.tokens?.includes('?');
+  const q = p.question, tools = useTools(p.lang, q.ask), { spec, covered } = usePicture(p), [v, set] = useState('');
+  // what is typed stands in the sum, or in the empty place of the picture
+  const inside = q.show.tokens?.includes('?') || (!!spec && !covered && withTyped(spec, '8') !== spec);
   return (
     <>
-      <Ask p={p} alone={!spec} replay={tools.replay} values={inside ? [v] : undefined} />
+      <Ask p={p} alone={!spec} replay={tools.replay} values={q.show.tokens?.includes('?') ? [v] : undefined} />
       {spec && <div className="qs-mid"><Pic p={p} spec={withTyped(spec, v)} covered={covered} /></div>}
       <div className="qs-ans"><AnswerArea {...p} {...(inside ? { onValue: set } : { onValue: undefined, onAnswer: (x: string) => { set(x); p.onAnswer(x); } })} /></div>
     </>
@@ -59,8 +61,8 @@ function DragTiles(p: GameStageProps) {
     <div className="qs" ref={root}>
       <Ask p={p} alone={!spec} replay={tools.replay} drop values={inPlace ? [last] : undefined} />
       {spec && <div className="qs-mid"><Pic p={p} spec={spec} /></div>}
-      <div className="qs-ans drag-tiles" style={{ gridTemplateColumns: `repeat(${q.choices.length}, minmax(0,1fr))` }}>
-        {q.choices.map((c) => <Tile key={c.value} className="drag" data-choice={c.value} mark={last === c.value && !p.result ? 'tried' : undefined} off={p.busy} style={inPlace && last === c.value ? { visibility: 'hidden' } : undefined} {...drag(c.value)}><LabelView label={labelOf(c)} lang={p.lang} digits={p.digits} /></Tile>)}
+      <div className="qs-ans q-drag-tiles" style={{ gridTemplateColumns: `repeat(${q.choices.length}, minmax(0,1fr))` }}>
+        {q.choices.map((c) => <Tile key={c.value} className="q-drag" data-choice={c.value} mark={last === c.value && !p.result ? 'tried' : undefined} off={p.busy} style={inPlace && last === c.value ? { visibility: 'hidden' } : undefined} {...drag(c.value)}><LabelView label={labelOf(c)} lang={p.lang} digits={p.digits} /></Tile>)}
       </div>
     </div>
   );

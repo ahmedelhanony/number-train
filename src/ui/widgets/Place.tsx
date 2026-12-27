@@ -35,11 +35,11 @@ export function Place(p: GameStageProps) {
       <Ask p={p} alone={false} replay={tools.replay} />
       <div className="qs-mid" data-drop="bed" {...press(add, { onDown: p.onTouch, disabled: p.busy })}>
         <Pic p={p} spec={withPlaced(q.show.shape, n, max)} />
-        {p.hint > 0 && <output className="tally num">{digitsOf(n, p.digits)}</output>}
+        {p.hint > 0 && <output className="q-tally num">{digitsOf(n, p.digits)}</output>}
       </div>
-      <div className="qs-ans tray">
-        <div className="source"><button type="button" className="carry" aria-label={t(who(p), 'lesson.add-one')} {...drag('one')}><Art kind={kind} size={60} /></button><b aria-hidden="true">+</b></div>
-        <button type="button" className="btn quiet minus" aria-label={t(who(p), 'lesson.take-one')} disabled={!n || p.busy} {...press(() => move(n - 1, false), { onDown: p.onTouch, disabled: !n || p.busy })}>−</button>
+      <div className="qs-ans q-tray">
+        <div className="q-source"><button type="button" className="q-carry" aria-label={t(who(p), 'lesson.add-one')} {...drag('one')}><Art kind={kind} size={60} /></button><b aria-hidden="true">+</b></div>
+        <button type="button" className="btn quiet q-minus" aria-label={t(who(p), 'lesson.take-one')} disabled={!n || p.busy} {...press(() => move(n - 1, false), { onDown: p.onTouch, disabled: !n || p.busy })}>−</button>
         <Done p={p} ready={n > 0} onPress={() => once(() => p.onAnswer(String(n)))} />
       </div>
     </div>

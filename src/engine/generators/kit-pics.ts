@@ -8,6 +8,8 @@ export const wagon = (wagons: number[], platform = 0, split?: [number, number]):
 /** two rows one under the other, for doubles, their neighbours and differences */
 export const rows = (a: number, b: number, kind: ThingKind | CritterKind = 'orange'): ShapeSpec => spec('group', { kind, here: a, pair: { kind, n: b } });
 export const leaving = (a: number, b: number, kind: ThingKind | CritterKind = 'bird'): ShapeSpec => spec('group', { kind, here: a, leaving: b });
+/** some come, or some leave */
+export const moving = (a: number, op: '+' | '-', b: number, kind: ThingKind | CritterKind = 'bird'): ShapeSpec => spec('group', { kind, here: a, ...(op === '+' ? { coming: b } : { leaving: b }) });
 /** jumps through these stops; `seen` = how many stops carry their number */
 export function leaps(stops: number[], seen = stops.length): ShapeSpec {
   const jumps: Jump[] = stops.slice(1).map((to, i) => ({ from: stops[i]!, to, label: `${to > stops[i]! ? '+' : '-'}${Math.abs(to - stops[i]!)}` }));

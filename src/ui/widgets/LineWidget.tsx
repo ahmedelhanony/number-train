@@ -35,7 +35,7 @@ export function LineWidget(p: GameStageProps) {
     <>
       <Ask p={p} alone={false} replay={tools.replay} />
       <div className="qs-mid">
-        <div ref={box} className="line" role="slider" tabIndex={0} aria-label={t(who(p), 'lesson.line')} aria-valuemin={w.from} aria-valuemax={w.to} aria-valuenow={at} data-at={at}
+        <div ref={box} className="q-line" role="slider" tabIndex={0} aria-label={t(who(p), 'lesson.line')} aria-valuemin={w.from} aria-valuemax={w.to} aria-valuenow={at} data-at={at}
           onPointerDown={(e) => { if (p.busy || held.current !== null) return; held.current = e.pointerId; e.currentTarget.setPointerCapture?.(e.pointerId); point(e); }}
           onPointerMove={(e) => { if (held.current === e.pointerId) point(e); }} onPointerUp={() => { held.current = null; }} onPointerCancel={() => { held.current = null; }}
           onKeyDown={(e) => { const d = { ArrowRight: w.snap, ArrowUp: w.snap, ArrowLeft: -w.snap, ArrowDown: -w.snap, PageUp: w.step, PageDown: -w.step }[e.key]; if (d) { e.preventDefault(); go(at + d); } }}>
@@ -55,7 +55,7 @@ export function LineWidget(p: GameStageProps) {
           </svg>
         </div>
       </div>
-      <div className="qs-ans steppers" dir="ltr">
+      <div className="qs-ans q-steppers" dir="ltr">
         <button type="button" className="btn quiet" aria-label={t(who(p), 'lesson.step-back')} {...press(() => go(at - w.snap), { onDown: p.onTouch, disabled: p.busy })}><Icon name="back" /></button>
         <Done p={p} ready={moved} onPress={() => once(() => p.onAnswer(String(at)))} />
         <button type="button" className="btn quiet" aria-label={t(who(p), 'lesson.step-on')} {...press(() => go(at + w.snap), { onDown: p.onTouch, disabled: p.busy })}><Icon name="next" /></button>

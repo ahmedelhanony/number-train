@@ -1,18 +1,20 @@
-/** The written cells of long division in the order a child fills them. Owner: SHAPES. */
+/** The written cells of long division in the order a child fills them, with the ids of src/engine/generators/kit-written.ts. Owner: SHAPES. */
 import { longDivision } from '../engine/division';
 import type { Round, WrittenStep } from '../types';
 
 export interface DivCell { id: string; digit: string; step: Extract<WrittenStep, 'divide' | 'multiply' | 'subtract' | 'bring-down'>; round: number; col: number }
 
-/** ids: q<col> quotient, p<round>-<col> product, s<round>-<col> what is left, d<round>-<col> the digit brought down; col 0 = first digit of the dividend */
+/** ids: d<round> the digit brought down for that round, q<round> quotient, p<round>-<col> product, l<round>-<col> what is left (ones first); col 0 = first digit of the dividend.
+ *  A zero in the quotient after the first round writes nothing under it. */
 export function longDivisionCells(dividend: number, divisor: number, rounds: Round[] = longDivision(dividend, divisor).rounds): DivCell[] {
   const digits = String(dividend), first = digits.length - rounds.length, out: DivCell[] = [];
-  const put = (kind: string, v: number, round: number, end: number, step: DivCell['step']) =>
-    [...String(v)].forEach((digit, i, all) => { const col = end - all.length + 1 + i; out.push({ id: kind === 'q' ? `q${col}` : `${kind}${round}-${col}`, digit, step, round, col }); });
-  rounds.forEach((r, i) => {
-    const end = first + i;
-    put('q', r.digit, i, end, 'divide'); put('p', r.product, i, end, 'multiply'); put('s', r.left, i, end, 'subtract');
-    if (i < rounds.length - 1) out.push({ id: `d${i}-${end + 1}`, digit: digits[end + 1]!, step: 'bring-down', round: i, col: end + 1 });
+  rounds.forEach((r, round) => {
+    const end = first + round, places = (v: number) => [...String(v)].map((digit, i, all) => ({ digit, col: end - all.length + 1 + i }));
+    if (round) out.push({ id: `d${round}`, digit: digits[end]!, step: 'bring-down', round, col: end });
+    out.push({ id: `q${round}`, digit: String(r.digit), step: 'divide', round, col: end });
+    if (!r.digit && round) return;
+    for (const p of places(r.product)) out.push({ id: `p${round}-${p.col}`, ...p, step: 'multiply', round });
+    for (const p of places(r.left).reverse()) out.push({ id: `l${round}-${p.col}`, ...p, step: 'subtract', round });
   });
   return out;
 }

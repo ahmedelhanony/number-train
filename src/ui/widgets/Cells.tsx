@@ -20,9 +20,9 @@ export function Cells(p: GameStageProps) {
     <>
       <Ask p={p} alone={false} replay={tools.replay} />
       <div className="qs-mid">
-        <div className="cells-frame">
-          {p.hint > 0 && <><b className="num side-r" data-on={r === wr || undefined}>{digitsOf(r, p.digits)}</b><b className="num side-c" data-on={c === wc || undefined}>{digitsOf(c, p.digits)}</b></>}
-          <div className="cells" dir="ltr" role="grid" tabIndex={0} aria-label={t(who(p), 'lesson.cells')} data-cells={`${r}x${c}`} data-mark={p.result ?? undefined} style={{ gridTemplateColumns: `repeat(${cols}, ${side}px)`, gridAutoRows: side }}
+        <div className="q-cells-frame">
+          {p.hint > 0 && <><b className="num q-side-r" data-on={r === wr || undefined}>{digitsOf(r, p.digits)}</b><b className="num q-side-c" data-on={c === wc || undefined}>{digitsOf(c, p.digits)}</b></>}
+          <div className="q-cells" dir="ltr" role="grid" tabIndex={0} aria-label={t(who(p), 'lesson.cells')} data-cells={`${r}x${c}`} data-mark={p.result ?? undefined} style={{ gridTemplateColumns: `repeat(${cols}, ${side}px)`, gridAutoRows: side }}
             onPointerDown={(e) => { if (p.busy || held.current !== null) return; held.current = e.pointerId; e.currentTarget.setPointerCapture?.(e.pointerId); point(e); }}
             onPointerMove={(e) => { if (held.current === e.pointerId) point(e); }} onPointerUp={() => { held.current = null; }} onPointerCancel={() => { held.current = null; }}
             onKeyDown={(e) => { const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (d) { e.preventDefault(); set(r + d[0]!, c + d[1]!); } }}>

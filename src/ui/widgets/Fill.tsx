@@ -24,9 +24,9 @@ export function Fill(p: GameStageProps) {
   let picture;
   if (shape?.shape === 'helper') {
     const h = shape.state as ShapeStates['helper'];
-    picture = <div className="helper" dir={p.digits === 'arab' ? 'rtl' : 'ltr'}>{[1, 2, 5, 10].map((k) => { const i = slots.findIndex((s) => s.id === String(k)); return (
-      <div key={k} className="helper-row"><span className="num">{digitsOf(k, p.digits)} × {digitsOf(h.divisor, p.digits)}</span><b className="num">=</b>
-        {i < 0 ? <span className="num given-value">{digitsOf(k * h.divisor, p.digits)}</span> : <button type="button" className="num slot-box" data-slot={slots[i]!.id} data-mark={mark(i)} {...press(() => aim(String(k)), { disabled: p.busy })}>{digitsOf(got[i]!, p.digits) || '\u00A0'}</button>}</div>); })}</div>;
+    picture = <div className="q-helper" dir={p.digits === 'arab' ? 'rtl' : 'ltr'}>{[1, 2, 5, 10].map((k) => { const i = slots.findIndex((s) => s.id === String(k)); return (
+      <div key={k} className="q-helper-row"><span className="num">{digitsOf(k, p.digits)} × {digitsOf(h.divisor, p.digits)}</span><b className="num">=</b>
+        {i < 0 ? <span className="num given-value">{digitsOf(k * h.divisor, p.digits)}</span> : <button type="button" className="num q-slot-box" data-slot={slots[i]!.id} data-mark={mark(i)} {...press(() => aim(String(k)), { disabled: p.busy })}>{digitsOf(got[i]!, p.digits) || '\u00A0'}</button>}</div>); })}</div>;
   } else if (shape) {
     const b = shape.state as ShapeStates['box'], value = (id: string) => { const i = slots.findIndex((s) => s.id === id); return i < 0 ? undefined : got[i] ? Number(got[i]) : null; };
     const spec = shape.shape === 'box' ? { shape: 'box', state: { ...b, touch: true, total: undefined, cells: b.cells.map((r, y) => r.map((c, x) => value(`${y}-${x}`) ?? (value(`${y}-${x}`) === null ? null : c))), glow: /^\d-\d$/.test(slot.id) ? slot.id.split('-').map(Number) : null } } : shape;
@@ -35,10 +35,10 @@ export function Fill(p: GameStageProps) {
   const total = slots.findIndex((s) => s.id === 'total'), parts = slots.filter((s) => s.id !== 'total').map((s) => got[slots.indexOf(s)] || '?');
   const onTotal = total >= 0 && at === total;
   return (
-    <div className="qs filling" data-slot-now={slot.id}>
+    <div className="qs q-filling" data-slot-now={slot.id}>
       <Ask p={p} alone={false} replay={tools.replay} />
       <div className="qs-mid">{picture}</div>
-      {total >= 0 && <div className="total-line" data-mark={mark(total)}>{onTotal || got[total] ? <Sum tokens={[...parts.flatMap((v, i) => (i ? ['+', v] : [v])), '=', '?']} values={[got[total] ?? '']} digits={p.digits} lang={p.lang} max={34} mark={p.result ?? undefined} /> : null}</div>}
+      {total >= 0 && <div className="q-total-line" data-mark={mark(total)}>{onTotal || got[total] ? <Sum tokens={[...parts.flatMap((v, i) => (i ? ['+', v] : [v])), '=', '?']} values={[got[total] ?? '']} digits={p.digits} lang={p.lang} max={34} mark={p.result ?? undefined} /> : null}</div>}
       <div className="qs-ans"><AnswerArea key={`${at}:${round}`} {...p} question={{ ...q, id: `${q.id}:${slot.id}:${round}`, choices: [], widget: { w: 'type', maxLen: Math.max(3, slot.answer.length + 1) } }} result={null} onValue={type} onAnswer={done} /></div>
     </div>
   );

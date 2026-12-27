@@ -5,7 +5,7 @@ export type FontRole = 'num' | 'title' | 'body';
 
 export type Prim =
   /** a group; `id` makes it a thing that can move between two states, `hit` makes it touchable */
-  | { k: 'g'; id?: string; x?: number; y?: number; s?: number; r?: number; o?: number; hit?: string; name?: string; items: Prim[] }
+  | { k: 'g'; id?: string; x?: number; y?: number; s?: number; r?: number; o?: number; hit?: string; name?: string; /** where a new part comes from in a movement */ born?: readonly [x: number, y: number]; items: Prim[] }
   | { k: 'rect'; x: number; y: number; w: number; h: number; rx?: number; fill?: string; stroke?: string; sw?: number; o?: number; dash?: number[] }
   | { k: 'circle'; cx: number; cy: number; r: number; fill?: string; stroke?: string; sw?: number; o?: number }
   | { k: 'ellipse'; cx: number; cy: number; rx: number; ry: number; r?: number; fill?: string; stroke?: string; sw?: number; o?: number }
